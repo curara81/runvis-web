@@ -1,6 +1,6 @@
 {
  "version": 4,
- "updated": "2026-11-15",
+ "updated": "2026-11-23",
  "brands": [
   {
    "name": "나이키",
@@ -303,6 +303,9 @@
    "name": "아식스",
    "nameEn": "ASICS",
    "models": [
+    "젤 님버스 29",
+    "트라부코 맥스 6",
+    "트라부코 15",
     "소닉블라스트 2",
     "메타슬릭",
     "GT-2000 15",
@@ -321,10 +324,27 @@
     "GT-2000 14",
     "젤 카야노 32",
     "젤 큐뮬러스 27",
-    "젤 님버스 27",
     "노바블라스트 5"
    ],
    "items": [
+    {
+     "ko": "젤 님버스 29",
+     "en": "GEL-NIMBUS 29",
+     "kind": "max",
+     "plate": "none"
+    },
+    {
+     "ko": "트라부코 맥스 6",
+     "en": "TRABUCO MAX 6",
+     "kind": "trail",
+     "plate": "none"
+    },
+    {
+     "ko": "트라부코 15",
+     "en": "TRABUCO 15",
+     "kind": "trail",
+     "plate": "plate"
+    },
     {
      "ko": "소닉블라스트 2",
      "en": "SONICBLAST 2",
@@ -456,14 +476,6 @@
      "en": "GEL-CUMULUS 27",
      "kind": "daily",
      "g": 265,
-     "plate": "none"
-    },
-    {
-     "ko": "젤 님버스 27",
-     "en": "GEL-NIMBUS 27",
-     "kind": "max",
-     "g": 305,
-     "gSize": "M9",
      "plate": "none"
     },
     {
@@ -895,6 +907,8 @@
    "name": "브룩스",
    "nameEn": "Brooks",
    "models": [
+    "글리세린 맥스 3",
+    "아드레날린 GTS 26",
     "하이페리온 엘리트 6",
     "고스트 맥스 4",
     "고스트 AMP",
@@ -914,6 +928,20 @@
     "글리세린 22"
    ],
    "items": [
+    {
+     "ko": "글리세린 맥스 3",
+     "en": "Glycerin Max 3",
+     "kind": "max",
+     "g": 303,
+     "plate": "none"
+    },
+    {
+     "ko": "아드레날린 GTS 26",
+     "en": "Adrenaline GTS 26",
+     "kind": "stability",
+     "g": 306,
+     "plate": "none"
+    },
     {
      "ko": "하이페리온 엘리트 6",
      "en": "Hyperion Elite 6",
@@ -1039,6 +1067,7 @@
    "name": "미즈노",
    "nameEn": "Mizuno",
    "models": [
+    "네오 다이치 10",
     "하이퍼워프 퓨어 2",
     "하이퍼워프 엘리트 2",
     "웨이브 라이더 30",
@@ -1057,6 +1086,13 @@
     "웨이브 호라이즌 8"
    ],
    "items": [
+    {
+     "ko": "네오 다이치 10",
+     "en": "Neo Daichi 10",
+     "kind": "trail",
+     "g": 290,
+     "plate": "plate"
+    },
     {
      "ko": "하이퍼워프 퓨어 2",
      "en": "Hyperwarp Pure 2",
@@ -1718,6 +1754,7 @@
    "name": "리닝",
    "nameEn": "Li-Ning",
    "models": [
+    "페이디엔 7 엘리트",
     "위에잉 6 프로",
     "위에잉 6",
     "페이디엔 6 엘리트",
@@ -1727,6 +1764,11 @@
     "레드 헤어 9 프로"
    ],
    "items": [
+    {
+     "ko": "페이디엔 7 엘리트",
+     "en": "Feidian 7 Elite",
+     "kind": "race"
+    },
     {
      "ko": "위에잉 6 프로",
      "en": "Yueying 6 Pro",
@@ -1768,14 +1810,27 @@
    "name": "안타",
    "nameEn": "Anta",
    "models": [
+    "C202 8 프로",
+    "C202 8",
     "존 2 90",
     "마하 6 프로",
     "C202 7",
     "C10 프로 2",
-    "C202 6 프로",
-    "C202 6"
+    "C202 6 프로"
    ],
    "items": [
+    {
+     "ko": "C202 8 프로",
+     "en": "C202 8 Pro",
+     "kind": "race",
+     "plate": "carbon"
+    },
+    {
+     "ko": "C202 8",
+     "en": "C202 8",
+     "kind": "tempo",
+     "plate": "carbon"
+    },
     {
      "ko": "존 2 90",
      "en": "Zone 2 90",
@@ -1804,12 +1859,6 @@
      "en": "C202 6 Pro",
      "kind": "race",
      "plate": "carbon"
-    },
-    {
-     "ko": "C202 6",
-     "en": "C202 6",
-     "kind": "tempo",
-     "plate": "carbon"
     }
    ]
   },
@@ -1817,6 +1866,7 @@
    "name": "엑스텝",
    "nameEn": "Xtep",
    "models": [
+    "2000KM 5.5 프로",
     "160X 8.0 울트라",
     "160X 8.0 프로",
     "160X 8.0",
@@ -1825,6 +1875,11 @@
     "160X 7.0 프로"
    ],
    "items": [
+    {
+     "ko": "2000KM 5.5 프로",
+     "en": "2000KM 5.5 Pro",
+     "kind": "daily"
+    },
     {
      "ko": "160X 8.0 울트라",
      "en": "160X 8.0 Ultra",
