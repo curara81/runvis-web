@@ -303,7 +303,7 @@
   // The FAQ rich result has to carry the same questions the page shows, in the
   // language the page is showing them in. Rebuilding it from the same
   // dictionary the tiles read is the only way the two cannot drift apart.
-  // Same walk as tools/i18n-lib.mjs faqLd: the numbering has gaps (q1·2·3·6·8·9
+  // Same walk as tools/i18n-lib.mjs faqLd: the numbering has gaps (q1·2·3·6·8·9·11
   // — four tiles were cut over the rounds), so a gap is skipped, not a stop.
   // Until 2026-11-07 this returned at the first gap and never rewrote #faqld
   // on an in-place language switch (2026-11-06 전문가 검토).
