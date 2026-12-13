@@ -182,6 +182,66 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://runvis.app/de/how-it-works.html"/>
   </url>
   <url>
+    <loc>https://runvis.app/features.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://runvis.app/en/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://runvis.app/features.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://runvis.app/en/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://runvis.app/ja/features.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://runvis.app/es/features.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://runvis.app/zh/features.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://runvis.app/de/features.html"/>
+  </url>
+  <url>
+    <loc>https://runvis.app/en/features.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://runvis.app/en/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://runvis.app/features.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://runvis.app/en/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://runvis.app/ja/features.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://runvis.app/es/features.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://runvis.app/zh/features.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://runvis.app/de/features.html"/>
+  </url>
+  <url>
+    <loc>https://runvis.app/ja/features.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://runvis.app/en/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://runvis.app/features.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://runvis.app/en/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://runvis.app/ja/features.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://runvis.app/es/features.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://runvis.app/zh/features.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://runvis.app/de/features.html"/>
+  </url>
+  <url>
+    <loc>https://runvis.app/es/features.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://runvis.app/en/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://runvis.app/features.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://runvis.app/en/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://runvis.app/ja/features.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://runvis.app/es/features.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://runvis.app/zh/features.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://runvis.app/de/features.html"/>
+  </url>
+  <url>
+    <loc>https://runvis.app/zh/features.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://runvis.app/en/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://runvis.app/features.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://runvis.app/en/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://runvis.app/ja/features.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://runvis.app/es/features.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://runvis.app/zh/features.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://runvis.app/de/features.html"/>
+  </url>
+  <url>
+    <loc>https://runvis.app/de/features.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://runvis.app/en/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://runvis.app/features.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://runvis.app/en/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://runvis.app/ja/features.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://runvis.app/es/features.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://runvis.app/zh/features.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://runvis.app/de/features.html"/>
+  </url>
+  <url>
     <loc>https://runvis.app/privacy.html</loc>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runvis.app/en/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://runvis.app/privacy.html"/>

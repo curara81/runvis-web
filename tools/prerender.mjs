@@ -3,8 +3,8 @@
  *   node tools/prerender.mjs
  *
  * Writes the Korean copy to the root (the x-default) and /en/, /ja/, /es/,
- * /zh/, /de/ — one directory per market, each with index.html, run.html,
- * how-it-works.html, privacy.html and terms.html.
+ * /zh/, /de/ — one directory per market, each with every page in PAGES
+ * (tools/i18n-lib.mjs).
  *
  * Korean used to be the exception: the root pages WERE the source, so the five
  * copies went through stripCss/stripJs and the Korean root did not. The launch
@@ -37,6 +37,7 @@ import {
   loadDicts, attrEscape, findI18nElements, findI18nAttrs, spliceAll,
   faqLd, appLd, pageLd, readLd,
 } from './i18n-lib.mjs';
+import { FEATURES_PAGE, expandFeatureRows } from './features-lib.mjs';
 
 /* ---- 0. the counted numbers in the copy ---------------------------------
  *
@@ -219,6 +220,17 @@ function render(page, code) {
   // rather than tested five times inline.
   const inSubdir = code !== 'ko';
   let html = fs.readFileSync(srcPath(page), 'utf8');
+
+  // ---- 0. features.html: the table rows come from tools/features.json ------
+  // src/features.html holds one <!--features:rows:<group>--> marker per group
+  // and no rows. They are written here, before step 1, as elements whose
+  // data-i18n keys are still empty — so the same dictionary pass that fills
+  // the rest of the page fills them, in Korean exactly as in the other five.
+  // Has to run before 9b strips HTML comments, or the markers would vanish
+  // and the page would ship six empty tables; expandFeatureRows throws on a
+  // missing, repeated or unknown marker. check-content [36] holds the result
+  // against the data file and the six dictionaries.
+  if (page === FEATURES_PAGE) html = expandFeatureRows(html);
 
   // ---- 1. inner text of every [data-i18n] element -------------------------
   // Values are HTML (they carry <b>/<span>/<br>) and go in verbatim, which is

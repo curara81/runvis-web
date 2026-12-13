@@ -35,6 +35,13 @@
  *  16  t-zh.js sets no space between two Han characters
  *  17  every document links an apple-touch-icon and a manifest, and every
  *      file those point at exists
+ *  …
+ *  36  features.html is generated from tools/features.json: the data file,
+ *      the fr.* keys of all six dictionaries and the six built pages agree
+ *      row for row (order, group, free/paid badge, device, link, wording),
+ *      and the page's copy keeps its rules (no other product's name, no
+ *      price, no "only" claim, no medical wording); each language's tier
+ *      badge fits the column the page's CSS gives it
  *
  * And, before all of them, [0]: tools/app-facts.json is a CURRENT measurement
  * of the app repository. [9] only compares the dictionaries against that file,
@@ -50,11 +57,26 @@ import {
   faqLd, appLd, pageLd, readLd,
 } from './i18n-lib.mjs';
 import { locateAppRepo, readFacts, measure, zoneGateFrom } from './app-facts.mjs';
+import {
+  FEATURES_PAGE, FEATURES_JSON, TIER_PILL, validateFeatures, rowKeys, readBuiltRows,
+} from './features-lib.mjs';
 
 const dicts = loadDicts();
 let failures = 0;
 const fail = (m) => { console.log('  FAIL ' + m); failures++; };
 const ok = (m) => console.log('  ok   ' + m);
+
+/** How a ₩ amount is written in each dictionary. `amount` is the Korean form
+ *  ('3,900', as in tools/price-approx.json and [14]'s PRICE). German and
+ *  Spanish read a comma as the decimal mark, so '₩3,900' could be read as 3.9
+ *  and sat in one sentence beside '2,60 €' (2026-12-13, a11y-i18n-14): those
+ *  two write '3.900\u00a0₩' — same amount, dot grouping, symbol after, a
+ *  no-break space so the symbol never wraps alone. The other four keep
+ *  '₩3,900'. Every price comparison below goes through this one function. */
+const WON_DOT_AFTER = new Set(['de', 'es']);
+function won(code, amount) {
+  return WON_DOT_AFTER.has(code) ? `${amount.replace(/,/g, '.')}\u00a0₩` : `₩${amount}`;
+}
 
 /** Every page on the site, with the language it is written in. Since
  *  2026-09-06 the Korean copies are generated too — they live at the root and
@@ -580,9 +602,39 @@ console.log('\n[14] the three prices are identical in all six dictionaries');
 {
   const PRICE = { month: '3,900', year: '29,000', life: '59,000' };  // 가격 D안 (2026-10-18 확정)
   for (const [slot, amount] of Object.entries(PRICE)) {
-    const bad = CODES.filter(c => dicts[c][`pr.${slot}`] !== `₩${amount}`);
-    if (bad.length) fail(`pr.${slot} is not "₩${amount}" in ${bad.join(', ')}`);
-    else ok(`pr.${slot} = ₩${amount} in all six`);
+    const bad = CODES.filter(c => dicts[c][`pr.${slot}`] !== won(c, amount));
+    if (bad.length) fail(`pr.${slot} is not ${bad.map(c => `"${won(c, amount)}" (${c})`).join(', ')}`);
+    else ok(`pr.${slot} = ${CODES.map(c => won(c, amount)).filter((v, i, a) => a.indexOf(v) === i).join(' / ')} in all six`);
+  }
+  // The same amount, one notation per dictionary. A dictionary that still
+  // writes the OTHER notation anywhere — '₩3,900' in German, '3.900 ₩' in
+  // Korean — fails here even if every key above was converted, so a half-done
+  // rewrite cannot pass on the keys this section happens to name.
+  {
+    const bad = [];
+    for (const c of CODES) {
+      const wrong = WON_DOT_AFTER.has(c) ? /₩\s*\d/ : /\d\s*₩/;
+      for (const [key, value] of Object.entries(dicts[c])) {
+        if (wrong.test(String(value))) bad.push(`${c}/${key}`);
+      }
+    }
+    if (bad.length) fail(`a ₩ amount in the other language's notation (${WON_DOT_AFTER.size ? [...WON_DOT_AFTER].join('·') + ' write "3.900\u00a0₩", the rest "₩3,900"' : ''}): ${bad.join(', ')}`);
+    else ok('every ₩ amount is written in its own dictionary’s notation');
+  }
+  // de·es put the symbol after the number, so a plain space there lets a
+  // narrow column break the line between '3.900' and '₩' and strand the
+  // symbol alone on the next line. Only the non-breaking space (U+00A0) is
+  // the notation; won() checks it on the keys above, this holds every other
+  // key that quotes a price (pr.yearn, n.price.h2, r.tier.price …) to it too.
+  {
+    const bad = [];
+    for (const c of WON_DOT_AFTER) {
+      for (const [key, value] of Object.entries(dicts[c] ?? {})) {
+        if (/\d[ \t]₩/.test(String(value))) bad.push(`${c}/${key}`);
+      }
+    }
+    if (bad.length) fail(`a plain space between the amount and ₩ (use U+00A0 so the symbol cannot wrap alone): ${bad.join(', ')}`);
+    else ok(`${[...WON_DOT_AFTER].join('·')}: every "amount ₩" is joined by a non-breaking space`);
   }
   // Sentences that quote a price. Each must carry the amounts listed, so a
   // reworded translation cannot drop or change one.
@@ -594,11 +646,11 @@ console.log('\n[14] the three prices are identical in all six dictionaries');
     const bad = [];
     for (const c of CODES) {
       const v = String(dicts[c][key] ?? '');
-      const missing = amounts.filter(a => !v.includes(`₩${a}`));
-      if (missing.length) bad.push(`${c}: no ${missing.map(a => `₩${a}`).join(' / ')}`);
+      const missing = amounts.filter(a => !v.includes(won(c, a)));
+      if (missing.length) bad.push(`${c}: no ${missing.map(a => won(c, a)).join(' / ')}`);
     }
     if (bad.length) fail(`${key} — ${bad.join('; ')}`);
-    else ok(`${key} quotes ${amounts.map(a => `₩${a}`).join(' · ')} in all six`);
+    else ok(`${key} quotes ${amounts.join(' · ')} in all six (ko "₩${amounts[0]}" · de/es "${won('de', amounts[0])}" notation)`);
   }
   // The hero note is the one price sentence that must NOT carry a figure. It
   // used to say ₩1,900 to all six markets and five of them had no sense of how
@@ -610,7 +662,9 @@ console.log('\n[14] the three prices are identical in all six dictionaries');
   // in prose is maintained by six translators, a number under [22] is
   // maintained in one file.
   {
-    const bad = CODES.filter(c => /₩\s*[\d.,]/.test(String(dicts[c]['n.hero.note'] ?? '')));
+    // Both sides: '₩3,900' and, since de·es write the symbol after the
+    // amount (2026-12-13), '3.900 ₩'.
+    const bad = CODES.filter(c => /₩\s*[\d.,]|[\d.,]\s*₩/.test(String(dicts[c]['n.hero.note'] ?? '')));
     if (bad.length) fail(`n.hero.note carries a ₩ figure in ${bad.join(', ')} — the hero states no amount; the three prices live in the price table (pr.month/year/life)`);
     else ok('n.hero.note states no ₩ figure in any of the six');
   }
@@ -664,6 +718,16 @@ console.log('\n[15] tile names in the copy == the app tile names');
       ['hw.vs.r3a', ['젖산 역치(추정)']],
       ['hw.vs.r12a', ['지구력 훈련량']],
       ['hw.vs.r13a', ['다리 부하']],
+      // features.html lists the eight paid tiles as rows; the row NAME is the
+      // tile's name (2026-12-13).
+      ['fr.lactate-threshold.n', ['젖산 역치(추정)']],
+      ['fr.endurance-volume.n', ['지구력 훈련량']],
+      ['fr.hill-exposure.n', ['언덕 노출']],
+      ['fr.heat-exposure-index.n', ['더위 노출 지수']],
+      ['fr.coach-brake.n', ['코치 브레이크']],
+      ['fr.intensity-distribution.n', ['강도 분포']],
+      ['fr.record-radar.n', ['코치 기록 레이더']],
+      ['fr.leg-load.n', ['다리 부하']],
     ];
     for (const [key, wanted] of BOUND) {
       const bad = [];
@@ -1061,13 +1125,13 @@ console.log('\n[22] price sizes == tools/price-approx.json, in each market’s o
       // there would be the one unchecked price sentence on the page.
       if (c === 'ko') {
         if (ref !== '') fail('ko: pr.approxref should be empty — the Korean page states its own price and carries no size line');
-        else if (!String(dicts.ko['n.hero.b5n'] ?? '').includes(`₩${approx.krw.month}`)) fail(`ko: n.hero.b5n does not state ₩${approx.krw.month}`);
-        else ok('ko: no size line (its own store price), badge states ₩' + approx.krw.month);
+        else if (!String(dicts.ko['n.hero.b5n'] ?? '').includes(won('ko', approx.krw.month))) fail(`ko: n.hero.b5n does not state ${won('ko', approx.krw.month)}`);
+        else ok('ko: no size line (its own store price), badge states ' + won('ko', approx.krw.month));
         continue;
       }
       for (const slot of ['month', 'year', 'life']) {
         if (!ref.includes(m[slot])) bad.push(`pr.approxref has no ${slot} size "${m[slot]}"`);
-        if (!ref.includes(`₩${approx.krw[slot]}`)) bad.push(`pr.approxref does not say which amount it is sizing (₩${approx.krw[slot]})`);
+        if (!ref.includes(won(c, approx.krw[slot]))) bad.push(`pr.approxref does not say which amount it is sizing (${won(c, approx.krw[slot])})`);
       }
       if (!SYMBOL[m.currency]) bad.push(`unknown currency ${m.currency}`);
       else if (!ref.includes(SYMBOL[m.currency])) bad.push(`pr.approxref carries no ${m.currency} figure`);
@@ -1082,8 +1146,8 @@ console.log('\n[22] price sizes == tools/price-approx.json, in each market’s o
         if (!badge.includes(m.month)) bad.push(`n.hero.b5 has no month size "${m.month}"`);
         if (!m.approxWords.some(w => badge.includes(w))) bad.push('n.hero.b5 states the size flatly');
       }
-      if (!String(dicts[c]['n.hero.b5n'] ?? '').includes(`₩${approx.krw.month}`)) {
-        bad.push(`n.hero.b5n does not state ₩${approx.krw.month}`);
+      if (!String(dicts[c]['n.hero.b5n'] ?? '').includes(won(c, approx.krw.month))) {
+        bad.push(`n.hero.b5n does not state ${won(c, approx.krw.month)}`);
       }
       if (bad.length) fail(`${c}: ${bad.join('; ')}`);
       else ok(`${c}: ${m.month} / ${m.year} / ${m.life} (${m.currency}), hedged, from price-approx.json`);
@@ -1263,7 +1327,9 @@ console.log('\n[26] the Siri phrases in the copy == iOSApp/Intents/*.lproj/AppSh
   if (!app) console.log('  skip  no app checkout here (set RUNVIS_APP_REPO)');
   else {
     const LPROJ = { ko: 'ko', en: 'en', ja: 'ja', es: 'es', zh: 'zh-Hant', de: 'de' };
-    const KEYS = ['n.today.siri', 'n.live.siri'];
+    // fr.siri-shortcuts.d is the Siri row of features.html (2026-12-13): it
+    // quotes a phrase too, so it is held to the same table.
+    const KEYS = ['n.today.siri', 'n.live.siri', 'fr.siri-shortcuts.d'];
     // ${applicationName} matches the display name AND the INAlternativeAppNames
     // in iOSApp/Info.plist (2026-09-27: "런비스", so a Korean reader can say the
     // name the way Korean writes it — verified on a device). Those alternates
@@ -1312,13 +1378,16 @@ console.log('\n[26] the Siri phrases in the copy == iOSApp/Intents/*.lproj/AppSh
 //     and the copyright line call it Runvis. That reads as a rule until one
 //     marketing paragraph breaks it, which pr.launch did — "Runvis는 대한민국
 //     App Store에…" sat directly under a paragraph that said 런비스
-//     (2026-09-06 라운드 15, -0.5). Checked only for the keys index.html
-//     actually renders, since that is where the mixing is visible.
+//     (2026-09-06 라운드 15, -0.5). Checked for the keys index.html actually
+//     renders, since that is where the mixing is visible, and for
+//     features.html's own keys (fe.*, fr.*).
 console.log('\n[27] English quotation marks, and 런비스 vs Runvis in Korean prose');
 {
   // (a)
   const QUOTED_FROM_APP = new Set(['n.price.t5', 'n.price.t7', 'n.price.g6', 'n.price.g7',
-                                   'hw.vs.r10a', 'hw.vs.r11a']);
+                                   'hw.vs.r10a', 'hw.vs.r11a',
+                                   // the same two tile names, as rows of features.html
+                                   'fr.coach-brake.n', 'fr.record-radar.n']);
   const straight = [];
   for (const [key, value] of Object.entries(dicts.en)) {
     if (QUOTED_FROM_APP.has(key)) continue;
@@ -1347,6 +1416,19 @@ console.log('\n[27] English quotation marks, and 런비스 vs Runvis in Korean p
   const mixed = [...rendered].filter(k => !EXEMPT(k) && /Runvis/.test(String(dicts.ko[k] ?? '')));
   if (mixed.length) fail(`t-ko.js prose says "Runvis" where index.html renders it — ${mixed.join(', ')} (use 런비스)`);
   else ok(`${rendered.size} keys rendered by index.html: Korean prose says 런비스 throughout`);
+
+  // features.html (2026-12-13) is marketing prose too, 264 keys of it, written
+  // in one sitting and translated by other hands — the same mixing would show
+  // there. Its own keys only (fe.*, fr.*): the chrome it shares with the legal
+  // pages (tm.back, "← Runvis 홈으로") keeps their spelling. fe.meta.title is
+  // the <title>, where the brand is the searchable token, like meta.* above.
+  // The Siri row needs no exemption in Korean: its quoted phrase says 런비스,
+  // which [26] accepts because Info.plist lists it as an alternative app name.
+  const FE_EXEMPT = (k) => k === 'fe.meta.title';
+  const feKeys = Object.keys(dicts.ko).filter(k => /^(fe|fr)\./.test(k));
+  const feMixed = feKeys.filter(k => !FE_EXEMPT(k) && /Runvis/.test(String(dicts.ko[k])));
+  if (feMixed.length) fail(`t-ko.js prose says "Runvis" on features.html — ${feMixed.join(', ')} (use 런비스)`);
+  else ok(`${feKeys.length} features.html keys: Korean prose says 런비스 throughout`);
 }
 
 // ---- 28. the intensity-mix sentence == the app's arithmetic ---------------
@@ -1769,6 +1851,317 @@ console.log('\n[35] motion: loops can be stopped, nothing blurs over the video')
   }
   if (bad.length) fail(bad.join('\n       '));
   else ok(`${ALL_DOCS.length} documents: no unstoppable loop; the hero video is script-attached, pausable and unblurred`);
+}
+
+// ---- 36. features.html: data == dictionaries == the six built pages --------
+// features.html lists every feature with a free/paid badge and a device, and
+// it is the one page on the site whose body is GENERATED: tools/features.json
+// says which rows exist, the six dictionaries say what each row says
+// (fr.<id>.n / .d / .t), and tools/prerender.mjs writes the <tr>s. Three
+// sources that have to agree, and a wrong badge here is not a typo — it tells
+// a reader a paid feature is free. So, in order:
+//
+//   (a) the data file is structurally sound (ids, tiers, devices, group order,
+//       the 90–110 row window)
+//   (b) data → dictionaries: every row has .n and .d in all six, and .t exactly
+//       when its tier is "mixed"
+//   (c) dictionaries → data: no fr.* key belongs to a row that is not there
+//   (d) data → pages: each built features.html holds every row once, in data
+//       order, under its own group, with the tier, device, badge key, device
+//       key and how-it-works link the data gives — and the words in the row are
+//       the dictionary's words. (This last part is what [3] cannot do for
+//       Korean: [3] reads src/, and src/features.html has no rows.)
+//   (e) links: every how-it-works anchor a row points at exists in that
+//       language's how-it-works.html; the nav, the two footers, the demo's
+//       "see all features" button and 404.html all reach this page
+//   (f) words: the copy rules this page was written under, held for all six —
+//       no other company's feature name or product, no price, no "the only"
+//       claim, nothing that reads as diagnosis, treatment or prevention
+//   (g) layout: each language's tier badge fits the column the page's CSS
+//       gives it (English and Spanish "free + subscription" badges once ran
+//       over the device column — a word count cannot see that, a width can)
+//   (h) the free / subscription summary above the tables (2026-12-13): every
+//       item names, in data-rows, the rows it summarises, and those rows carry
+//       the tier of the column the item sits in — a free-column item may name
+//       free and mixed rows, a subscription-column item paid and mixed ones.
+//       The summary is hand-written prose over generated tables; without this
+//       it is the one place on the page where a subscription row could be
+//       promised as free and nothing would compare the two.
+//
+// The app's own list of other companies' feature names (tools/check-i18n.py
+// BANNED_TERMS) is read out of the app repo when it is there, so a name the
+// app learns to avoid is avoided here without a second list to keep.
+console.log('\n[36] features.html: tools/features.json == dictionaries == the six built pages');
+{
+  let data = null;
+  try { data = JSON.parse(fs.readFileSync(FEATURES_JSON, 'utf8')); }
+  catch (e) { fail(`tools/features.json cannot be read — ${e.message}`); }
+  if (data) {
+    // (a)
+    const structure = validateFeatures(data);
+    if (structure.length) fail(`tools/features.json — ${structure.join('; ')}`);
+    else ok(`tools/features.json: ${data.rows.length} rows in ${data.groups.length} groups, ids unique, tiers and devices valid`);
+
+    const rows = Array.isArray(data.rows) ? data.rows.filter(r => r && typeof r.id === 'string') : [];
+
+    // (b) + (c)
+    {
+      const bad = [];
+      const expected = new Set(rows.flatMap(rowKeys));
+      for (const c of CODES) {
+        const missing = [...expected].filter(k => !String(dicts[c][k] ?? '').trim());
+        if (missing.length) bad.push(`${c}: ${missing.length} row key(s) missing or empty — ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ' …' : ''}`);
+        const orphan = Object.keys(dicts[c]).filter(k => /^fr\./.test(k) && !expected.has(k));
+        if (orphan.length) bad.push(`${c}: ${orphan.length} fr.* key(s) with no row in tools/features.json (or a .t on a row that is not "mixed") — ${orphan.slice(0, 5).join(', ')}${orphan.length > 5 ? ' …' : ''}`);
+      }
+      if (bad.length) fail(bad.join('\n       '));
+      else ok(`${expected.size} row keys × ${CODES.length} dictionaries: all present, none orphaned, .t only on mixed rows`);
+    }
+
+    // (d)
+    {
+      const bad = [];
+      let pages = 0;
+      for (const c of CODES) {
+        const rel = c === 'ko' ? FEATURES_PAGE : `${c}/${FEATURES_PAGE}`;
+        const at = path.join(ROOT, rel);
+        if (!fs.existsSync(at)) { bad.push(`${rel}: not built — run node tools/prerender.mjs (it stops at the first language whose dictionary lacks a key)`); continue; }
+        const html = fs.readFileSync(at, 'utf8');
+        pages++;
+        if (html.includes('features:rows')) bad.push(`${rel}: an unexpanded rows marker is in the built page`);
+        const built = readBuiltRows(html);
+        const ids = built.map(r => r.id);
+        const want = rows.map(r => r.id);
+        const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
+        if (dup.length) bad.push(`${rel}: row(s) appear more than once — ${[...new Set(dup)].join(', ')}`);
+        const absent = want.filter(id => !ids.includes(id));
+        const unknown = ids.filter(id => !want.includes(id));
+        if (absent.length) bad.push(`${rel}: ${absent.length} data row(s) not on the page — ${absent.slice(0, 5).join(', ')}`);
+        if (unknown.length) bad.push(`${rel}: ${unknown.length} page row(s) not in the data — ${unknown.slice(0, 5).join(', ')}`);
+        if (!absent.length && !unknown.length && !dup.length && ids.join() !== want.join()) bad.push(`${rel}: rows are not in tools/features.json order`);
+        for (const b of built) {
+          const r = rows.find(x => x.id === b.id);
+          if (!r) continue;
+          const pill = TIER_PILL[r.tier];
+          if (b.tier !== r.tier) bad.push(`${rel}: ${r.id} is data-tier="${b.tier}", data says ${r.tier}`);
+          if (b.device !== r.device) bad.push(`${rel}: ${r.id} is data-dev="${b.device}", data says ${r.device}`);
+          if (b.group !== r.group) bad.push(`${rel}: ${r.id} sits under group "${b.group}", data says ${r.group}`);
+          if (pill && b.pillKey !== pill.key) bad.push(`${rel}: ${r.id} wears the ${b.pillKey} badge, its tier (${r.tier}) wears ${pill.key}`);
+          if (b.devKey !== `fe.dev.${r.device}`) bad.push(`${rel}: ${r.id} names its device with ${b.devKey}, data says fe.dev.${r.device}`);
+          if (b.how !== (r.how || '')) bad.push(`${rel}: ${r.id} links to how-it-works.html#${b.how || '(nothing)'}, data says ${r.how || '(nothing)'}`);
+          if (b.keys.join() !== rowKeys(r).join()) bad.push(`${rel}: ${r.id} carries keys ${b.keys.join(' ')}, expected ${rowKeys(r).join(' ')}`);
+        }
+        // The words. Every [data-i18n] node of the BUILT page against this
+        // language's dictionary — rows, badges, device names, headings.
+        const off = [];
+        for (const el of findI18nElements(html)) {
+          const say = dicts[c][el.key];
+          if (say == null) { off.push(`${el.key} (no such key)`); continue; }
+          if (squash(html.slice(el.innerStart, el.innerEnd)) !== squash(say)) off.push(el.key);
+        }
+        if (off.length) bad.push(`${rel}: ${off.length} node(s) do not say what t-${c}.js says — ${off.slice(0, 6).join(', ')}`);
+        // Each group section holds exactly the rows the data puts in it.
+        for (const g of data.groups || []) {
+          const n = built.filter(b => b.group === g).length, w = rows.filter(r => r.group === g).length;
+          if (n !== w) bad.push(`${rel}: group ${g} shows ${n} row(s), data has ${w}`);
+        }
+      }
+      if (bad.length) fail(bad.slice(0, 24).join('\n       ') + (bad.length > 24 ? `\n       … and ${bad.length - 24} more` : ''));
+      else ok(`${pages} built pages × ${rows.length} rows: order, group, tier, badge, device, link and wording all equal the data and the dictionary`);
+    }
+
+    // (e)
+    {
+      const bad = [];
+      const read = (rel) => (fs.existsSync(path.join(ROOT, rel)) ? fs.readFileSync(path.join(ROOT, rel), 'utf8') : null);
+      const anchors = [...new Set(rows.map(r => r.how).filter(Boolean))];
+      for (const c of CODES) {
+        const pre = c === 'ko' ? '' : `${c}/`;
+        const how = read(`${pre}how-it-works.html`);
+        if (how == null) { bad.push(`${pre}how-it-works.html does not exist`); continue; }
+        const lost = anchors.filter(a => !new RegExp(`\\bid="${a}"`).test(how));
+        if (lost.length) bad.push(`${pre}how-it-works.html has no id="${lost.join('", "')}" — a features row links there`);
+        const index = read(`${pre}index.html`);
+        if (index == null) { bad.push(`${pre}index.html does not exist`); continue; }
+        const nav = /<nav\b[\s\S]*?<\/nav>/.exec(index)?.[0] ?? '';
+        if (!/<a\b[^>]*data-i18n="n\.nav\.feat"[^>]*href="features\.html"|<a\b[^>]*href="features\.html"[^>]*data-i18n="n\.nav\.feat"/.test(nav)) bad.push(`${pre}index.html: the top menu has no n.nav.feat link to features.html`);
+        const foot = index.slice(index.lastIndexOf('<footer'));
+        if (!/href="features\.html"/.test(foot)) bad.push(`${pre}index.html: the footer does not link to features.html`);
+        const howFoot = how.slice(how.lastIndexOf('<footer'));
+        if (!/href="features\.html"/.test(howFoot)) bad.push(`${pre}how-it-works.html: the footer does not link to features.html`);
+        const run = read(`${pre}run.html`);
+        const r62 = run && /<a\b[^>]*data-i18n="r62"[^>]*>/.exec(run)?.[0];
+        if (!r62) bad.push(`${pre}run.html: no r62 ("see all features") link`);
+        else if (!/href="features\.html"/.test(r62)) bad.push(`${pre}run.html: the r62 button does not go to features.html`);
+      }
+      const nf = read('404.html');
+      if (nf && !/data-page="features\.html"/.test(nf)) bad.push('404.html: no recovery link to features.html');
+      if (bad.length) fail(bad.join('\n       '));
+      else ok(`${anchors.length} how-it-works anchors resolve in all six; nav, both footers, the demo button and 404.html reach features.html`);
+    }
+
+    // (f)
+    {
+      // Other companies' feature names, as the app lists them. [term, mode]:
+      // sub = substring, ci / cs = whole Latin word, case-insensitive / exact.
+      const terms = [];
+      const app = locateAppRepo();
+      const py = app && path.join(app, 'tools/check-i18n.py');
+      let fromApp = 0;
+      if (py && fs.existsSync(py)) {
+        const src = fs.readFileSync(py, 'utf8');
+        const block = /BANNED_TERMS\s*=\s*\(([\s\S]*?)\n\)/.exec(src)?.[1] ?? '';
+        for (const m of block.matchAll(/^\s*\(\s*"((?:[^"\\]|\\.)+)"\s*,\s*"(sub|ci|cs)"\s*,/gm)) { terms.push([m[1], m[2]]); fromApp++; }
+        if (!fromApp) fail('could not read BANNED_TERMS out of the app’s tools/check-i18n.py — its format changed; update the parser in [36]');
+      }
+      // Names the site keeps itself: not app UI vocabulary, so the app's list
+      // does not carry them — earlier names of our own features that were
+      // other people's trademarks, and other products and companies.
+      const SITE_TERMS = [
+        ['VDOT', 'ci'], ['Race Predictor', 'ci'], ['Stamina', 'cs'], ['Performance Condition', 'ci'],
+        ['Body Battery', 'ci'], ['Training Readiness', 'ci'], ['at a glance', 'ci'], ['한눈에', 'sub'],
+        ['Garmin', 'ci'], ['가민', 'sub'], ['ガーミン', 'sub'], ['佳明', 'sub'],
+        ['COROS', 'ci'], ['코로스', 'sub'], ['カロス', 'sub'], ['高馳', 'sub'],
+        ['Suunto', 'ci'], ['순토', 'sub'], ['スント', 'sub'], ['Polar', 'cs'], ['폴라', 'sub'],
+        ['Strava', 'ci'], ['스트라바', 'sub'], ['ストラバ', 'sub'], ['WHOOP', 'ci'], ['Oura', 'ci'], ['오우라', 'sub'],
+        ['Fitbit', 'ci'], ['핏빗', 'sub'], ['Firstbeat', 'ci'], ['TrainingPeaks', 'ci'], ['Stryd', 'ci'],
+        ['Nike Run Club', 'ci'], ['Runkeeper', 'ci'], ['런데이', 'sub'],
+      ];
+      for (const t of SITE_TERMS) if (!terms.some(x => x[0] === t[0])) terms.push(t);
+      const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const TERM_RX = terms.map(([term, mode]) => [term,
+        mode === 'sub' ? new RegExp(esc(term)) : new RegExp(`(?<![A-Za-z])${esc(term)}(?![A-Za-z])`, mode === 'ci' ? 'i' : '')]);
+      // {key: [terms]} — a hit that is not another company's feature name.
+      // Say why when adding one.
+      const TERM_OK = {};
+
+      // A price is a number the store sets; this page says where to read it.
+      const PRICE = /[₩$€£¥]|\d\s*(원|円|元)(?![가-힣一-龥ぁ-ん])|\b(KRW|USD|EUR|JPY|TWD)\b/;
+      // "The only one that …" cannot be shown, and one counter-example makes
+      // it false (the claim hw.vs.p made was withdrawn on 2026-10-25).
+      // German and Spanish need the article: "eine einzige Datei" and "un
+      // único archivo" (one single file) are not claims.
+      const ONLY = /유일|최초|하는 곳이 없|어디에도 없|\bthe only\b|\bonly app\b|\bno other (app|watch|product)\b|\bfirst app\b|\b(der|die|das)\s+einzige[rsn]?\b|\bals erste\b|\b(el|la|los|las)\s+[úu]nic[oa]s?\b|\bla primera app\b|唯一|業界初|世界初|史上初/i;
+      // Observation and guidance only. The disclaimers themselves ("not
+      // medical advice", "의학적 판단이 아니에요") are removed before looking.
+      const DISCLAIMER = /의학적\s*(조언|판단|진단|치료)[이가은는도]?\s*아니|not\s+(a\s+)?(medical\s+)?(advice|diagnosis|treatment)|kein(e|en)?\s+(medizinische[rsn]?\s+)?(Rat|Beratung|Diagnose|Behandlung)|no\s+(es|son|constituyen?)\s+(un\s+)?(consejo|diagn[oó]stico|tratamiento)\s*(m[eé]dico)?|医学的な?(助言|診断|判断|アドバイス)ではありません|並?非醫療(建議|診斷|判斷)|不是醫療(建議|診斷|判斷)|不構成醫療(建議|診斷)/gi;
+      const MEDICAL = {
+        ko: /부상\s*예방|부상을\s*(막|예방)|과훈련|치료|진단|질환|질병|재활/,
+        en: /prevent(s|ing)?\s+(an?\s+)?injur|injury\s+prevention|overtrain|diagnos|\btreatment\b|\bcures?\b|\bdisease\b|\brehab/i,
+        de: /Verletzungen\s+(vorbeug|verhinder|vermeid)|Verletzungspr[aä]vention|[ÜU]bertraining|Diagnose|Behandlung|Krankheit/i,
+        es: /prevenir\s+lesiones|prevenci[oó]n\s+de\s+lesiones|sobreentrenamiento|diagn[oó]stic|tratamiento|enfermedad/i,
+        ja: /(怪我|ケガ|けが|故障)(の|を)?(予防|防)|オーバートレーニング|診断|治療|疾患|病気/,
+        zh: /預防(運動)?(受傷|傷害)|避免受傷|過度訓練|診斷|治療|疾病/,
+      };
+      const bad = [];
+      let scanned = 0;
+      for (const c of CODES) {
+        for (const [key, value] of Object.entries(dicts[c])) {
+          if (!/^(fe|fr)\./.test(key) && key !== 'n.nav.feat') continue;
+          scanned++;
+          const text = String(value).replace(/<[^>]*>/g, ' ');
+          for (const [term, rx] of TERM_RX) {
+            if (rx.test(text) && !(TERM_OK[key] || []).includes(term)) bad.push(`${c}/${key}: "${term}" — another product's or company's name`);
+          }
+          if (PRICE.test(text)) bad.push(`${c}/${key}: a price or currency — this page names no amount`);
+          if (ONLY.test(text)) bad.push(`${c}/${key}: an "only / first" claim`);
+          const m = MEDICAL[c].exec(text.replace(DISCLAIMER, ' '));
+          if (m) bad.push(`${c}/${key}: "${m[0]}" reads as diagnosis, treatment or prevention`);
+        }
+      }
+      if (bad.length) fail(bad.slice(0, 24).join('\n       ') + (bad.length > 24 ? `\n       … and ${bad.length - 24} more` : ''));
+      else ok(`${scanned} fe.* / fr.* values: no other product's name (${TERM_RX.length} terms, ${fromApp} read from the app${fromApp ? '' : ' — no app checkout here, site list only'}), no price, no "only" claim, no medical wording`);
+    }
+
+    // (g)
+    {
+      // The badge is one line (white-space:nowrap) in a fixed-width column
+      // (table-layout:fixed), so a long translation does not wrap — it paints
+      // over the next column. No browser runs here, so the width is an
+      // estimate from the badge's own CSS (11.5px/800, letter-spacing .04em,
+      // 9px padding each side): 6.7 px a Latin character, 10.5 px a CJK one.
+      // Against the six measured badges (2026-12-13: ko 75, zh 75, ja 96,
+      // de 97, en 143, es 147 px) it runs 2–8% wide, never narrow.
+      // CSS comments out first: a comment's commas would split into fake selectors.
+      const src = fs.readFileSync(path.join(ROOT, 'src', FEATURES_PAGE), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+      const widths = { '*': null };
+      for (const m of src.matchAll(/(^|[};])\s*([^{};]*thead th:nth-child\(3\)[^{};]*)\{width:(\d+)px\}/gm)) {
+        for (const sel of m[2].split(',')) {
+          const lang = /:lang\(([a-z-]+)\)/i.exec(sel)?.[1];
+          widths[lang ? lang.toLowerCase() : '*'] = Number(m[3]);
+        }
+      }
+      const cellPad = 12, pillPad = 18;
+      const estimate = (text) => [...text].reduce((w, ch) => w + (/[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]/.test(ch) ? 10.5 : 6.7), pillPad);
+      const HTML_LANG = { zh: 'zh-hant' };
+      const bad = [];
+      if (!widths['*']) bad.push('src/features.html: no "thead th:nth-child(3){width:…px}" rule — the badge column has no width to hold a badge to');
+      else {
+        for (const c of CODES) {
+          const col = widths[HTML_LANG[c] || c] ?? widths[c] ?? widths['*'];
+          for (const key of new Set(Object.values(TIER_PILL).map(p => p.key))) {
+            const text = String(dicts[c][key] ?? '');
+            const need = Math.ceil(estimate(text)) + cellPad;
+            if (need > col) bad.push(`${c}/${key} "${text}" needs about ${need}px, its column is ${col}px — shorten it or widen the column for :lang(${HTML_LANG[c] || c}) in src/features.html`);
+          }
+        }
+      }
+      if (bad.length) fail(bad.join('\n       '));
+      else ok(`tier badges fit their column in all ${CODES.length} languages (default ${widths['*']}px${Object.entries(widths).filter(([k]) => k !== '*').map(([k, v]) => `, ${k} ${v}px`).join('')})`);
+    }
+
+    // (h)
+    {
+      // Which tiers a column may summarise. "mixed" is in both: a mixed row
+      // has a free half and a subscription half, and each column may name its
+      // own half (the row's .t line on the page says where the boundary is).
+      const ALLOWED = { free: ['free', 'mixed'], paid: ['paid', 'mixed'] };
+      const PREFIX = { free: 'f', paid: 'p' };
+      const byId = new Map(rows.map(r => [r.id, r]));
+      const bad = [];
+      let items = 0, named = 0, pages = 0;
+      for (const c of CODES) {
+        const rel = c === 'ko' ? FEATURES_PAGE : `${c}/${FEATURES_PAGE}`;
+        const at = path.join(ROOT, rel);
+        if (!fs.existsSync(at)) { bad.push(`${rel}: not built`); continue; }
+        const html = fs.readFileSync(at, 'utf8');
+        const start = html.search(/<section\b[^>]*\bclass="sum"/);
+        if (start < 0) { bad.push(`${rel}: no summary block (<section class="sum">)`); continue; }
+        const firstGroup = html.search(/<section\b[^>]*\bdata-group="/);
+        const intro = html.search(/<p\b[^>]*data-i18n="fe\.intro"/);
+        if (!(intro >= 0 && intro < start && (firstGroup < 0 || start < firstGroup))) bad.push(`${rel}: the summary block is not between the intro paragraph and the first table`);
+        const block = html.slice(start, html.indexOf('</section>', start));
+        pages++;
+        if (!/<h2\b[^>]*data-i18n="fe\.sum\.h"/.test(block)) bad.push(`${rel}: the summary has no <h2 data-i18n="fe.sum.h">`);
+        if (!/<p\b[^>]*data-i18n="fe\.sum\.note"[^>]*>[\s\S]*?href="index\.html#price"/.test(block)) bad.push(`${rel}: the summary's closing line does not link to the price table (index.html#price)`);
+        const cols = [...block.matchAll(/<div\b[^>]*\bclass="sumcol"[^>]*\bdata-sum="([a-z]+)"[^>]*>([\s\S]*?)<\/ul>/g)];
+        const seen = cols.map(m => m[1]);
+        if (seen.join() !== 'free,paid') { bad.push(`${rel}: the summary's columns are [${seen.join(', ')}], expected [free, paid]`); continue; }
+        for (const [, tier, body] of cols) {
+          if (!new RegExp(`<h3\\b[^>]*data-i18n="fe\\.sum\\.${tier}\\.h"`).test(body)) bad.push(`${rel}: the ${tier} column has no <h3 data-i18n="fe.sum.${tier}.h">`);
+          const lis = [...body.matchAll(/<li\b([^>]*)>/g)].map(m => m[1]);
+          if (lis.length < 5 || lis.length > 8) bad.push(`${rel}: the ${tier} column has ${lis.length} item(s) — the summary is 5 to 8 a column`);
+          for (const attrs of lis) {
+            items++;
+            const key = /\bdata-i18n="([^"]+)"/.exec(attrs)?.[1] ?? '(no key)';
+            if (!new RegExp(`^fe\\.sum\\.${PREFIX[tier]}\\d+$`).test(key)) bad.push(`${rel}: ${key} sits in the ${tier} column — its key should be fe.sum.${PREFIX[tier]}<n>`);
+            const ids = (/\bdata-rows="([^"]*)"/.exec(attrs)?.[1] ?? '').split(/\s+/).filter(Boolean);
+            if (!ids.length) { bad.push(`${rel}: ${key} names no row (data-rows) — a summary item has to point at the rows it summarises`); continue; }
+            const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
+            if (dup.length) bad.push(`${rel}: ${key} names ${[...new Set(dup)].join(', ')} twice`);
+            for (const id of ids) {
+              named++;
+              const r = byId.get(id);
+              if (!r) { bad.push(`${rel}: ${key} names "${id}", which is not a row of tools/features.json`); continue; }
+              if (!ALLOWED[tier].includes(r.tier)) bad.push(`${rel}: ${key} is in the ${tier} column but names ${id}, whose tier is ${r.tier}`);
+            }
+          }
+        }
+      }
+      if (bad.length) fail(bad.slice(0, 24).join('\n       ') + (bad.length > 24 ? `\n       … and ${bad.length - 24} more` : ''));
+      else ok(`summary block on ${pages} built pages: ${items} items, ${named} row references — every named row exists and carries its column's tier (free column: free/mixed, subscription column: paid/mixed)`);
+    }
+  }
 }
 
 console.log(failures ? `\nFAILED — ${failures} problem(s)` : '\nPASS — no drift');

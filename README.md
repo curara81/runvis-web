@@ -1,9 +1,9 @@
 # Runvis — Landing Page
 
 Runvis (런비스) 공식 랜딩/베타모집 페이지. 정적 사이트, 런타임 의존성 0.
-**소스는 `src/` 5페이지**(`index.html` · `run.html` · `how-it-works.html` ·
-`privacy.html` · `terms.html`)뿐이고, 프리렌더가 그것을 6개 언어로 구워 30페이지를
-만든다 — 한국어는 루트(`/`), 나머지 다섯은 `/en/ /ja/ /es/ /zh/ /de/`.
+**소스는 `src/` 7페이지**(`index.html` · `run.html` · `how-it-works.html` ·
+`features.html` · `privacy.html` · `terms.html` · `about.html`)뿐이고, 프리렌더가 그것을
+6개 언어로 구워 42페이지를 만든다 — 한국어는 루트(`/`), 나머지 다섯은 `/en/ /ja/ /es/ /zh/ /de/`.
 빌드는 Node 스크립트 두 개(프리렌더 + 드리프트 검사)이고, 에셋을 새로 만들 때만
 파이썬 두 개가 더 붙는다.
 
@@ -14,7 +14,7 @@ Runvis (런비스) 공식 랜딩/베타모집 페이지. 정적 사이트, 런�
 번째 산출물로 만든 뒤 33.6 KB 대 31.6 KB(1.06배)다. 주석은 `src/`에 그대로 있고,
 `check-content` 31번이 그 비율을 1.30배 상한으로 잠근다.
 
-그 30페이지 밖에 `404.html`이 하나 더 있다. GitHub Pages가 못 찾은 **모든** 경로에
+그 42페이지 밖에 `404.html`이 하나 더 있다. GitHub Pages가 못 찾은 **모든** 경로에
 이 파일을 돌려주므로 깊이가 정해져 있지 않고, 그래서 URL이 전부 절대 경로이며
 `RunvisBase`가 항상 `"/"`다. 언어별 사본도 hreflang도 sitemap 항목도 없다 —
 보낼 `/de/404.html`이 없기 때문이다. 대신 `check-content.mjs`의 `EXTRA` 목록에
@@ -25,6 +25,29 @@ Runvis (런비스) 공식 랜딩/베타모집 페이지. 정적 사이트, 런�
 한 제목 밑에 쌓여 있었다. 접는 것(`<details>`)으로는 계층이 늘지 않아서, 참고
 자료와 가져갈 도구를 한 단계 아래로 내렸다. 홈에는 한 문장과 링크만 남는다.
 문자열 키는 옮기기 전 그대로라 6개 사전에 새로 번역할 것이 없었다.
+
+`features.html`(기능 전체 보기, 2026-12-13)은 앱이 하는 일을 기능마다 한 줄로 적은
+색인이다 — 이름 · 한두 문장 · 무료/구독 배지 · 워치/아이폰 · 계산 방식 링크.
+**본문 표를 손으로 쓰지 않는 유일한 페이지**다. 어떤 행이 있는지는
+`tools/features.json`(행 id · 묶음 · tier · device · how 앵커 · 판정 근거)이 정하고,
+문구는 6개 사전의 `fr.<id>.n`(이름) · `.d`(설명) · `.t`(무료와 구독이 섞인 행의 경계
+한 줄) 키에 있고, `tools/prerender.mjs`가 `src/features.html`의
+`<!--features:rows:<묶음>-->` 자리에 행을 써 넣는다(`tools/features-lib.mjs`).
+
+행을 더하거나 고치려면:
+1. `tools/features.json`의 `rows`에 한 줄 — 배열 순서가 페이지 순서다. 같은 묶음은 붙여
+   둔다. `id`는 앵커(`#f-<id>`)와 키 이름에 들어가므로 공개 뒤에는 바꾸지 않는다.
+   무료/구독은 앱의 `planVisible` · `canExecutePlan` · `canSeeDeepAnalysis`와 페이월이
+   정본이다 — 근거(파일:줄)를 `evidence`에 적는다.
+2. 6개 사전에 `fr.<id>.n` · `.d`(tier가 `mixed`면 `.t`도)를 넣는다. 사전은 한 줄짜리라
+   손으로 고치지 않는다: `{키: 값}` JSON을 만들어
+   `node tools/dict-merge.mjs <ko|en|ja|es|zh|de> 파일.json` (`--replace`는 있는 값 덮어쓰기,
+   `--dry-run`은 미리 보기). 기능 이름은 앱 화면의 이름(`Localizable.strings` 값) 그대로.
+3. `node tools/prerender.mjs` → `node tools/check-content.mjs`. 36번 검사가 데이터 ·
+   사전 · 여섯 산출물이 행마다 같은지(순서 · 묶음 · 배지 · 기기 · 링크 · 문구)와 문구
+   규칙(다른 제품·기능명, 가격, '유일' 주장, 의료 표현 없음), 그리고 언어마다 무료/구독 배지가
+   표의 배지 칸 폭에 들어가는지를 본다(배지 문구를 다시 옮기면 `src/features.html`의
+   `:lang(…) thead th:nth-child(3)` 폭도 함께 본다). 행 수는 90~110 안에서 유지한다.
 
 ## 특징
 - 실제 앱 UI를 재현한 SVG 목업 (심박존 아크·대시보드·GPS 지도)

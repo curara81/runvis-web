@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<!-- SOURCE FILE, Korean inline defaults, like src/index.html — six copies are
+     built from it and the Korean one is the site root.
+
+     THE TABLE ROWS ARE NOT IN THIS FILE. Each group below holds one marker,
+     <!- -features:rows:<group>- -> (written here with spaces so this comment is
+     not itself a marker), and tools/prerender.mjs replaces it with that
+     group's rows from tools/features.json before it fills the dictionaries in.
+     To add, move or re-tier a feature, edit tools/features.json and the six
+     dictionaries (tools/dict-merge.mjs) — never a built features.html.
+     check-content [36] holds data == dictionaries == the six built pages. -->
+<title data-i18n="fe.meta.title">기능 전체 보기: 무료와 구독, 워치와 아이폰 | Runvis</title>
+<meta name="description" content="런비스의 기능을 묶음별로 정리했어요. 기능마다 무료인지 구독인지, 애플워치에서 되는지 아이폰에서 되는지 표시합니다." data-i18n-attr="content:fe.meta.desc">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="기능 전체 보기: 무료와 구독, 워치와 아이폰 | Runvis" data-i18n-attr="content:fe.meta.title">
+<meta property="og:description" content="런비스의 기능을 묶음별로 정리했어요. 기능마다 무료인지 구독인지, 애플워치에서 되는지 아이폰에서 되는지 표시합니다." data-i18n-attr="content:fe.meta.desc">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://runvis.app/features.html">
+<meta property="og:site_name" content="Runvis">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://runvis.app/assets/og-card.png?v=3">
+<meta property="og:image:alt" content="Runvis 공유 카드 — You run. We coach." data-i18n-attr="content:meta.ogalt">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://runvis.app/assets/og-card.png?v=3">
+<link rel="canonical" href="https://runvis.app/features.html">
+<!-- x-default ends at English, like every other page (see src/about.html). -->
+<link rel="alternate" hreflang="x-default" href="https://runvis.app/en/features.html">
+<link rel="alternate" hreflang="ko" href="https://runvis.app/features.html">
+<link rel="alternate" hreflang="en" href="https://runvis.app/en/features.html">
+<link rel="alternate" hreflang="ja" href="https://runvis.app/ja/features.html">
+<link rel="alternate" hreflang="es" href="https://runvis.app/es/features.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://runvis.app/zh/features.html">
+<link rel="alternate" hreflang="de" href="https://runvis.app/de/features.html">
+<style>
+  /* Tokens, base type, the skip link, the top bar and the language menu are
+     the same rules as src/how-it-works.html — one sub-page look. */
+  .langsel button{display:inline-flex;align-items:center;gap:5px}
+  .langsel .lsi{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  :root{
+    --green:#3DDC84; --cyan:#4CCBD9; --bg:#07090a; --card:#16191e; --line:#24282e;
+    --text:#f2f3f5; --dim:#a7aeb5; --dim2:#959ca4; color-scheme:dark;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  /* The filter hides rows and whole groups with the hidden attribute, and a
+     row is display:grid on a phone — an author display rule beats the UA's
+     [hidden]{display:none}, so say it once, with weight. */
+  [hidden]{display:none!important}
+  body{background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;overflow-wrap:break-word;word-break:normal;line-break:normal}
+  /* keep-all keeps Korean words whole; scoped to Korean because it stops
+     Japanese and Chinese from breaking at all. */
+  :lang(ko) body,body:lang(ko){word-break:keep-all}
+  .wrap{max-width:1040px;margin:0 auto;padding:56px 24px 80px}
+  a{color:var(--green);text-decoration:none}
+  /* Links inside running text are underlined, not colour-only (WCAG 1.4.1). */
+  .wrap p a,.wrap td a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200}
+  .skip:focus{left:12px;top:12px;background:var(--green);color:#04120c;
+    padding:10px 16px;border-radius:8px;font-weight:800;font-size:14px}
+  h1{font-size:1.7rem;letter-spacing:-.02em;margin-bottom:10px}
+  h2{font-size:22px;font-weight:800;color:var(--text);letter-spacing:-.01em;margin:0 0 4px}
+  h1,h2{line-height:1.3;text-wrap:balance}
+  p{color:var(--dim);font-size:.95rem;text-wrap:pretty}
+  .intro{max-width:68ch}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+  .topbar .lead{display:flex;align-items:center;gap:14px;min-width:0}
+  .logo{font-weight:900;font-size:18px;letter-spacing:-.02em;color:var(--text)}
+  .logo b{color:var(--green)}
+  .back{color:var(--dim);font-size:.9rem}
+  .legalnote{color:var(--dim2);font-size:.8rem;margin-top:36px;max-width:76ch}
+  .langsel{position:relative;display:inline-block}
+  .langsel button{background:rgba(22,25,30,.7);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+  .langsel button:hover{border-color:var(--green)}
+  .langsel ul{position:absolute;right:0;top:calc(100% + 6px);background:#12161b;border:1px solid var(--line);border-radius:12px;padding:6px;margin:0;list-style:none;min-width:150px;display:none;z-index:50;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  .langsel.open ul{display:block}
+  .langsel li{padding:0;border-radius:8px;font-size:14px;cursor:pointer;color:var(--text);margin:0}
+  .langsel li:hover{background:rgba(61,220,132,.15)}
+  .langsel li a{display:block;padding:8px 12px;border-radius:8px;color:inherit;text-decoration:none}
+  .langsel a[aria-checked="true"]{color:var(--green);font-weight:700}
+
+  /* ---- 무료·구독 요약 --------------------------------------------------------
+     머리 문단과 묶음 바로가기 사이. 두 열(무료 / 구독)이고 820px 아래에서는 한 열로
+     쌓인다. 색과 모서리는 이 페이지에 이미 있는 것만 쓴다: 카드는 거르기 줄(.ftools)과
+     같은 바탕·테두리, 구독 열 제목은 구독 배지와 같은 초록. */
+  .sum{margin-top:30px}
+  .sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+  .sumcol{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-width:0}
+  .sumcol h3{font-size:1rem;font-weight:800;line-height:1.35;color:var(--text);margin:0 0 10px}
+  .sumcol[data-sum="paid"] h3{color:var(--green)}
+  .sumcol ul{margin:0;padding:0 0 0 1.15em;font-size:.92rem;color:var(--dim)}
+  .sumcol li{margin:0 0 8px}
+  .sumcol li:last-child{margin-bottom:0}
+  .sumcol li b{color:var(--text);font-weight:700}
+  .sumnote{margin:14px 0 0;font-size:.88rem;color:var(--dim2);max-width:76ch}
+
+  /* ---- group jump links ---------------------------------------------------
+     Six links, one per group, in the order a reader looks for things. They
+     wrap on a wide screen and scroll sideways on a phone, where each is a
+     44 px target. */
+  .jump{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+  .jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);
+    border-radius:999px;color:var(--text);font-size:.88rem;font-weight:600;white-space:nowrap;background:rgba(22,25,30,.6)}
+  .jump a:hover{border-color:var(--green);color:var(--green)}
+
+  /* ---- legend + tools ----------------------------------------------------- */
+  .legend{margin:22px 0 0;font-size:.88rem;color:var(--dim2);max-width:76ch}
+  /* The tools row ships hidden and the script below un-hides it: with no
+     script every row is on the page and there is nothing to filter. */
+  .ftools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:18px 0 0;padding:12px 14px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .fseg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .fbtn{appearance:none;background:transparent;border:0;border-right:1px solid var(--line);color:var(--dim);
+    font:inherit;font-size:.88rem;font-weight:600;min-height:40px;padding:0 16px;cursor:pointer}
+  .fbtn:last-child{border-right:0}
+  .fbtn:hover{color:var(--text)}
+  /* Pressed is said three ways: aria-pressed for a screen reader, a filled
+     background, and heavier text — not colour alone. */
+  .fbtn[aria-pressed="true"]{background:rgba(61,220,132,.16);color:var(--green);font-weight:800}
+  .fbtn:focus-visible{outline-offset:-2px}
+  .fsearch{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:0;font-size:.88rem;color:var(--dim)}
+  .fsearch span{white-space:nowrap}
+  .fsearch input{flex:1;min-width:0;background:#0d1013;border:1px solid var(--line);color:var(--text);
+    border-radius:10px;min-height:40px;padding:0 12px;font:inherit;font-size:16px}
+  .fsearch input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .fcount{font-size:.85rem;color:var(--dim2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .fempty{margin-top:28px;color:var(--text)}
+
+  /* ---- the tables ---------------------------------------------------------- */
+  section{margin-top:44px;scroll-margin-top:16px}
+  .tablewrap{margin-top:10px}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;table-layout:fixed}
+  thead th{font-size:.75rem;font-weight:700;color:var(--dim2);text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+  tbody th,tbody td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+  tbody th{color:var(--text);font-weight:700;overflow-wrap:anywhere}
+  tbody td{color:var(--dim)}
+  thead th:nth-child(1){width:23%}
+  thead th:nth-child(3){width:118px}
+  /* "Free + Subscription" and "Gratis + Suscripción" are 143 and 147 px wide
+     as a badge; in a 118 px column they ran over the device column beside
+     them (2026-12-13 review, measured at 641–1280 px). The badge keeps one
+     line, the column gets the room. check-content [36] holds every
+     language's badge to its column — retranslate fe.pill.mixed and it says so. */
+  :lang(en) thead th:nth-child(3),:lang(es) thead th:nth-child(3){width:170px}
+  thead th:nth-child(4){width:124px}
+  tbody tr{scroll-margin-top:16px}
+  /* The row a link pointed at (features.html#f-…), marked without motion. */
+  tbody tr:target th{color:var(--green)}
+  .fdesc{overflow-wrap:anywhere}
+  /* A mixed row's boundary line: where free stops and the subscription starts. */
+  .tiernote{display:block;margin-top:6px;font-size:.86rem;color:var(--text)}
+  /* Its own line, as wide as its words: glued to the sentence it read as part
+     of it ("…계산해요.계산 방식 보기"). */
+  .how{display:block;width:fit-content;margin-top:6px;font-size:.84rem}
+  .fdev{font-size:.84rem;color:var(--dim2)}
+  /* Badges say the tier in words; colour only repeats it. Same shapes as the
+     price card's pills on index.html, plus one for a row that holds both. */
+  .pill{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .pill.free{background:rgba(255,255,255,.08);color:var(--dim)}
+  .pill.pro{background:rgba(61,220,132,.16);color:var(--green)}
+  .pill.mix{background:rgba(76,203,217,.16);color:var(--cyan)}
+
+  /* ---- phone and narrow tablet: each row becomes a block ------------------
+     name / badge + device / sentence. No sideways scroll at 375 px. The
+     elements keep their table roles in the markup (role="row", "cell", …)
+     because a browser drops table semantics once display is not table-*.
+     The switch is at 820 px, not 640: between 641 and 760 the badge and device
+     columns took 242 px of a 600-odd px table and left the sentence 215 px —
+     three or four words a line, rows 500 px tall in German. And English and
+     Spanish give the badge column 52 px more (above), which would leave their
+     sentence 255 px at 761. At 821 every language has 300 px or more for it.
+     iPad portrait (744–820 px) reads the list; landscape reads the table. */
+  @media(max-width:820px){
+    .wrap{padding:40px 18px 64px}
+    h1{font-size:1.6rem}
+    .sumgrid{grid-template-columns:1fr}
+    .sumcol{padding:16px 16px}
+    .jump{flex-wrap:nowrap;overflow-x:auto;margin-right:-18px;padding-right:18px;scrollbar-width:none}
+    .jump::-webkit-scrollbar{display:none}
+    .jump a{min-height:44px;flex:none}
+    .fbtn,.fsearch input{min-height:44px}
+    .fseg{flex:1 1 100%}
+    .fbtn{flex:1}
+    table,tbody{display:block}
+    thead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0)}
+    tbody tr{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"name name" "tier dev" "desc desc";
+      gap:6px 10px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+    tbody th,tbody td{display:block;padding:0;border:0}
+    tbody th{grid-area:name;font-size:1rem}
+    .ftier{grid-area:tier}
+    .fdev{grid-area:dev}
+    .fdesc{grid-area:desc;margin-top:2px}
+    .how{display:flex;align-items:center;min-height:44px;margin-top:0}
+  }
+  @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+  .sitefoot{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+  .sitefoot .links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem}
+  .sitefoot .links a{color:var(--dim)}
+  .sitefoot .links a:hover{color:var(--green)}
+  .sitefoot p{font-size:.8rem;color:var(--dim2);margin-top:10px}
+  .sitefoot p a{color:var(--dim)}
+</style>
+<!-- Language boot — same script as index.html. Runs before the body is parsed
+     so <html lang>, the canonical and og:locale are already right at first
+     paint, and pulls a dictionary only when the reader asked for a language
+     this file is not written in (라운드 14, -0.6). -->
+<script>
+(function(){
+  var L=["ko","en","ja","es","zh","de"];
+  function norm(v){ if(!v) return null; v=String(v).toLowerCase();
+    v = v.indexOf("zh")===0 ? "zh" : v.slice(0,2);
+    return L.indexOf(v)>=0 ? v : null; }
+  // The BROWSER's language is the one source that must not fold every zh-*
+  // onto our table, because our zh table is Traditional (LANGS label 繁體中文,
+  // tts zh-TW, <html lang="zh-Hant">) and norm() above sent zh-Hans / zh-CN /
+  // zh-SG straight to it. Being handed the other script automatically reads as
+  // an accident, not a choice (2026-09-06 라운드 13, -0.3). Those visitors fall
+  // through to the x-default, English, and 繁體中文 is still one pick away in
+  // the language menu. An EXPLICIT zh — ?lang=zh, /zh/, the menu — still goes
+  // through norm() and still resolves, which is why this is a second function
+  // and not a change to the first.
+  function navLang(v){ var s=v?String(v).toLowerCase():"";
+    return (s.indexOf("zh")===0 && !/^zh-(hant|tw|hk|mo)\b/.test(s)) ? null : norm(s); }
+  var q=null; try{ q=new URLSearchParams(location.search).get("lang"); }catch(e){}
+  // On a prerendered page (/en/, /ja/ …) the directory IS the language and
+  // RunvisPageLang is set just above; it outranks the saved choice and the
+  // browser's. ?lang= still wins over it.
+  var saved=null; try{ saved=norm(localStorage.getItem("runvis_lang")); }catch(e){}
+  // ---- what language does THIS document render in? -----------------------
+  // The root IS the Korean page: hreflang="ko" names "/", sitemap.xml lists
+  // "/" as the Korean URL, and the canonical here is "/". So the root has to
+  // still be Korean when it is rendered by a visitor who brought nothing but a
+  // browser language — and a crawler is exactly that visitor. Googlebot runs
+  // this script with navigator.language="en-US" and empty storage, so the line
+  // that used to stand here resolved the ROOT to English and the block below
+  // then replaced the location with /en/, while the same document went on
+  // declaring "/" as the Korean original (2026-09-06 라운드 14, -4). Render
+  // and declaration cannot both be right, and the declaration is the one
+  // sitemap.xml, robots.txt and thirty hreflang clusters are built out of.
+  //
+  // So navigator.language no longer decides what is RENDERED. It decides what
+  // is OFFERED: i18n.js puts a banner at the top of the page linking to this
+  // reader's own market page. That is also what Google documents for a site
+  // that cannot redirect server-side (GitHub Pages cannot), and it is the only
+  // "send the visitor onward" that a person and a crawler can both be handed
+  // without one of them being told something the other is not.
+  var pageLang=norm(window.RunvisPageLang)||"ko";   // "ko" at the root; the directory name under /en/ …
+  // What to OFFER — never what to render. English for a browser outside the
+  // six (fr, pt, it, ru …), which is also what hreflang="x-default" points at,
+  // so the banner and the search engine send that reader to the same place.
+  var prefer=navLang(navigator.language)||"en";
+  var urlLang=norm(q), code=urlLang||norm(window.RunvisPageLang)||saved||pageLang;
+  // The one automatic navigation that is left, and the reason the five market
+  // pages are not "five pages nobody is sent to" again (라운드 9). It fires on
+  // a SAVED choice only: i18n.js writes runvis_lang when the URL or the
+  // language menu NAMED a language, never when the page merely fell back to
+  // its own (applyLang's `remember` argument). So this acts on something this
+  // reader did, not on a header that arrived unasked — and a crawler, whose
+  // localStorage is empty, can never reach it, which is what keeps the root's
+  // rendered language equal to its declared one.
+  // Only a ROOT url can send: under /en/ … the directory is the language.
+  // replace() keeps the back button working, and the sessionStorage flag makes
+  // a second hop impossible even if the target failed to set RunvisPageLang.
+  try{
+    if(!window.RunvisPageLang && !urlLang && saved && saved!=="ko"
+       && /(^|\.)runvis\.app$/.test(location.hostname)
+       && !sessionStorage.getItem("runvis_sent")){
+      sessionStorage.setItem("runvis_sent","1");
+      var file=location.pathname.split("/").pop()||"";
+      if(file==="index.html") file="";      // /de/, the URL hreflang and canonical name
+      location.replace("/"+saved+"/"+file+location.hash);
+      return;
+    }
+  }catch(e){}
+  window.RunvisLang=code; window.RunvisUrlLang=urlLang;
+  // Published for i18n.js: the document's own language and the one to offer.
+  window.RunvisDocLang=pageLang; window.RunvisPrefer=prefer;
+  var html=document.documentElement;
+  html.lang = code==="zh" ? "zh-Hant" : code;
+  html.className += (html.className?" ":"") + "js";
+  var BASE=window.RunvisBase||"";              // "" at the root, "/" under /en/ …
+  // The dictionary is fetched only when it would CHANGE something. Every
+  // [data-i18n] node, every data-i18n-attr, both JSON-LD blocks and every
+  // RunvisT() fallback in this file are already written in `pageLang` — and
+  // check-content [3], [4] and [10] hold all of them to that same dictionary
+  // byte for byte. So for the reader who is already on their own language,
+  // t-<code>.js (57-73 KB) was being downloaded to repaint the page with what
+  // it already said (2026-09-06 라운드 14, -0.6). i18n.js fetches one on demand
+  // if the reader switches language in place; the language MENU navigates to
+  // the market page, which arrives with its own.
+  if(code!==pageLang){
+    var d=document.createElement("script");
+    d.src=BASE+"t-"+code+".js?v=20261025a"; d.async=false; document.head.appendChild(d);
+    window.RunvisDictLoaded=code;                     // i18n.js: "one is already in flight"
+  }
+  function meta(a,k,v){ if(v==null) return; var e=document.querySelector("meta["+a+'="'+k+'"]'); if(e) e.setAttribute("content",v); }
+  // The canonical follows the language ON SCREEN, not the spelling of the URL.
+  // /?lang=de and /de/ show the same German page, so both have to name /de/ or
+  // one market's signal is split between two addresses. Until round 14 this
+  // rewrite fired for ?lang= only, which left the OTHER way German reaches a
+  // root URL — a saved choice — rendering German under canonical "/" and
+  // og:url "/" (라운드 14, -1.5). One rule, "shown language ≠ this document's
+  // own language", covers ?lang=, a saved choice and an in-place switch alike.
+  // The old narrow rule was there to stop the root canonicalising to /en/ for
+  // an English browser; that case no longer exists, because a browser header
+  // no longer changes what the root renders.
+  var link=document.querySelector('link[rel="canonical"]');
+  if(link){
+    // Remember the page's OWN address before rewriting it. i18n.js recomputes
+    // the canonical on every language switch and would otherwise read back the
+    // value this script just wrote and prefix it a second time (/ja/ja/).
+    var base=link.getAttribute("data-base")||(link.getAttribute("href")||"").split("?")[0].split("#")[0];
+    link.setAttribute("data-base",base);
+    var url=base;
+    if(code!==pageLang){
+      try{ var u=new URL(base), p=u.pathname;
+           if(window.RunvisPageLang && p.indexOf("/"+pageLang+"/")===0) p=p.slice(pageLang.length+1);
+           u.pathname=(code==="ko"?"":"/"+code)+p; url=u.href; }catch(e){}
+    }
+    link.setAttribute("href",url); meta("property","og:url",url); }
+  var OGL={ko:"ko_KR",en:"en_US",ja:"ja_JP",es:"es_ES",zh:"zh_TW",de:"de_DE"};
+  meta("property","og:locale",OGL[code]);
+})();
+</script>
+<script defer src="i18n.js?v=20261025a"></script>
+<!-- WebPage + BreadcrumbList, built from the dictionary by tools/i18n-lib.mjs
+     pageLd; tools/prerender.mjs rewrites it per language and check-content [4]
+     compares it. -->
+<script id="pageld" type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"기능 전체 보기: 무료와 구독, 워치와 아이폰 | Runvis","description":"런비스의 기능을 묶음별로 정리했어요. 기능마다 무료인지 구독인지, 애플워치에서 되는지 아이폰에서 되는지 표시합니다.","inLanguage":"ko","url":"https://runvis.app/features.html","isPartOf":{"@type":"WebSite","name":"Runvis","url":"https://runvis.app/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Runvis","item":"https://runvis.app/"},{"@type":"ListItem","position":2,"name":"기능 전체 보기: 무료와 구독, 워치와 아이폰 | Runvis","item":"https://runvis.app/features.html"}]}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">본문 바로가기</a>
+<main class="wrap">
+  <div class="topbar">
+    <div class="lead"><span class="logo" aria-hidden="true">Run<b>vis</b></span><a class="back" href="index.html" data-i18n="tm.back">← Runvis 홈으로</a></div>
+    <div class="langsel" id="langsel">
+      <button type="button" id="langbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langmenu"><svg class="lsi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/></svg><span class="sr-only" data-i18n="a11y.langmenu">표시 언어</span> <span id="langlabel" data-i18n="a11y.langname">한국어</span><svg class="lsi" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></button>
+      <ul id="langmenu" role="menu" aria-labelledby="langbtn" tabindex="-1"></ul>
+    </div>
+  </div>
+  <h1 id="main" tabindex="-1" data-i18n="fe.h1">기능 전체 보기</h1>
+  <p class="intro" data-i18n="fe.intro">런비스가 하는 일을 기능마다 한 줄씩 적었어요. 먼저 무료로 되는 것과 구독하면 더해지는 것을 간추렸고, 아래 표에는 기능마다 무료인지 구독인지 적었어요.</p>
+
+  <!-- 무료·구독 요약 (2026-12-13). 두 열의 항목은 tools/features.json 의 행을 간추린 것이다:
+       항목마다 data-rows 에 근거 행 id 를 적고, check-content [36](h) 가 그 행이 실제로 그 열의
+       등급(무료 열 = free·mixed, 구독 열 = paid·mixed)인지 여섯 언어 빌드에서 본다. 가격은 적지
+       않는다 — 가격표로 가는 링크만. 스크립트 없이 보인다. -->
+  <section class="sum" aria-labelledby="sum-h">
+    <h2 id="sum-h" data-i18n="fe.sum.h">무료와 구독 요약</h2>
+    <div class="sumgrid">
+    <div class="sumcol" data-sum="free">
+      <h3 data-i18n="fe.sum.free.h">무료로 되는 것</h3>
+      <ul>
+        <li data-rows="gps-record history export-gpx-tcx" data-i18n="fe.sum.f1"><b>기록:</b> GPS·페이스·심박·랩, Apple 건강 저장, 지난 기록, GPX·TCX 내보내기</li>
+        <li data-rows="today-decision readiness weekly-plan" data-i18n="fe.sum.f2"><b>오늘의 결정과 플랜 보기:</b> 오늘 달릴지 쉴지, 러닝 준비도, 이번 주 플랜</li>
+        <li data-rows="split-voice target-pace-voice zone-alert off-course guided-runs" data-i18n="fe.sum.f3"><b>달리는 중 기본 음성:</b> 스플릿, 목표 페이스, 심박존 알림, 코스 이탈, 입문 가이드</li>
+        <li data-rows="start-briefing warmup cooldown" data-i18n="fe.sum.f4"><b>출발 전과 끝난 뒤:</b> 브리핑 글, 준비운동·마무리 운동의 화면과 타이머</li>
+        <li data-rows="run-detail route-map training-stimulus" data-i18n="fe.sum.f5"><b>러닝 후 리포트:</b> 운동 상세 리포트, 경로 지도, 훈련 자극</li>
+        <li data-rows="body-report sleep-score hrv-rhr vo2max-age recovery-time" data-i18n="fe.sum.f6"><b>몸·러닝 리포트:</b> 준비도, 수면, HRV, 안정시 심박, VO₂max, 회복 시간</li>
+        <li data-rows="race-prediction" data-i18n="fe.sum.f7"><b>레이스 예측:</b> 5K부터 풀코스까지 예상 기록과 페이스. 예측이고 보장은 아니에요</li>
+        <li data-rows="shoes course-import widget-today siri-shortcuts" data-i18n="fe.sum.f8"><b>그 밖:</b> 신발, GPX 코스 가져오기, 위젯, 시리</li>
+      </ul>
+    </div>
+    <div class="sumcol" data-sum="paid">
+      <h3 data-i18n="fe.sum.paid.h">구독하면 더해지는 것</h3>
+      <ul>
+        <li data-rows="form-voice hill-recovery-voice phone-only-run" data-i18n="fe.sum.p1"><b>달리는 중 코치 음성:</b> 자세, 언덕 주행법, 회복, 격려. 아이폰만 들고 달리면 페이스 코칭과 격려</li>
+        <li data-rows="plan-execution plan-score" data-i18n="fe.sum.p2"><b>플랜 실행 코칭:</b> 코치가 구간마다 이끌고, 끝나면 계획 대비 점수</li>
+        <li data-rows="lactate-threshold endurance-volume hill-exposure heat-exposure-index coach-brake intensity-distribution record-radar leg-load body-report" data-i18n="fe.sum.p3"><b>심층 분석 8가지:</b> 젖산 역치(추정), 강도 분포, 다리 부하 등</li>
+        <li data-rows="fitness-index race-strategy coach-rehearsal race-prediction" data-i18n="fe.sum.p4"><b>체력 지수와 대회 준비:</b> 체력 지수 숫자와 Apple Watch 추정 비교, 레이스 전략, 코치 리허설</li>
+        <li data-rows="start-briefing warmup cooldown" data-i18n="fe.sum.p5"><b>출발 전과 끝난 뒤 코치 음성:</b> 브리핑, 준비운동, 마무리 운동을 목소리로 안내</li>
+        <li data-rows="weekly-recap next-week-limit" data-i18n="fe.sum.p6"><b>주간 코치 요약의 분석:</b> 계획 대비 점수, 구간 최속, 다음 주 참고 한도</li>
+        <li data-rows="cycle-coaching pace-insight hr-decoupling-point" data-i18n="fe.sum.p7"><b>그 밖:</b> 주기 맞춤 코칭, 페이스 인사이트, 심박 분리 지점</li>
+      </ul>
+    </div>
+    </div>
+    <p class="sumnote" data-i18n="fe.sum.note">요금은 <a href="index.html#price">가격</a>에서 볼 수 있어요.</p>
+  </section>
+
+  <nav class="jump" aria-label="묶음 바로가기" data-i18n-attr="aria-label:fe.jump">
+    <a href="#g-today" data-i18n="fe.g.today">오늘의 결정</a>
+    <a href="#g-run" data-i18n="fe.g.run">달리는 동안</a>
+    <a href="#g-after" data-i18n="fe.g.after">러닝 후</a>
+    <a href="#g-plan" data-i18n="fe.g.plan">플랜·대회 준비</a>
+    <a href="#g-body" data-i18n="fe.g.body">몸·러닝 리포트</a>
+    <a href="#g-more" data-i18n="fe.g.more">그 밖</a>
+  </nav>
+
+  <p class="legend" data-i18n="fe.legend">'무료'는 구독 없이 쓰는 기능, '구독'은 코치 구독에 들어 있는 기능이에요. '무료 + 구독'은 한 기능 안에 둘이 섞여 있다는 뜻이고, 어디까지 무료인지 한 줄로 적어 뒀어요.</p>
+
+  <!-- Progressive enhancement: hidden until the script at the end of the page
+       runs. Every row is in the document without it. -->
+  <div class="ftools" id="ftools" hidden>
+    <div class="fseg" role="group" aria-label="무료·구독으로 거르기" data-i18n-attr="aria-label:fe.filter.label">
+      <button type="button" class="fbtn" data-filter="all" aria-pressed="true" data-i18n="fe.filter.all">전체</button>
+      <button type="button" class="fbtn" data-filter="free" aria-pressed="false" data-i18n="fe.filter.free">무료</button>
+      <button type="button" class="fbtn" data-filter="paid" aria-pressed="false" data-i18n="fe.filter.paid">구독</button>
+    </div>
+    <label class="fsearch" for="fq"><span data-i18n="fe.search">기능 찾기</span><input type="search" id="fq" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
+    <p class="fcount" id="fcount" role="status" aria-live="polite"></p>
+    <span id="fcount-tpl" hidden data-i18n="fe.count">{n}개 기능</span>
+  </div>
+  <p class="fempty" id="fempty" hidden data-i18n="fe.empty">맞는 기능이 없어요. 다른 낱말로 찾아보세요.</p>
+
+  <section id="g-today" data-group="today" aria-labelledby="h-today">
+    <h2 id="h-today" data-i18n="fe.g.today">오늘의 결정</h2>
+    <div class="tablewrap"><table role="table" aria-labelledby="h-today">
+      <thead role="rowgroup"><tr role="row">
+        <th scope="col" role="columnheader" data-i18n="fe.th.name">기능</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.desc">설명</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.tier">무료·구독</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.dev">기기</th>
+      </tr></thead>
+      <tbody role="rowgroup">
+<!--features:rows:today-->
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="g-run" data-group="run" aria-labelledby="h-run">
+    <h2 id="h-run" data-i18n="fe.g.run">달리는 동안</h2>
+    <div class="tablewrap"><table role="table" aria-labelledby="h-run">
+      <thead role="rowgroup"><tr role="row">
+        <th scope="col" role="columnheader" data-i18n="fe.th.name">기능</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.desc">설명</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.tier">무료·구독</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.dev">기기</th>
+      </tr></thead>
+      <tbody role="rowgroup">
+<!--features:rows:run-->
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="g-after" data-group="after" aria-labelledby="h-after">
+    <h2 id="h-after" data-i18n="fe.g.after">러닝 후</h2>
+    <div class="tablewrap"><table role="table" aria-labelledby="h-after">
+      <thead role="rowgroup"><tr role="row">
+        <th scope="col" role="columnheader" data-i18n="fe.th.name">기능</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.desc">설명</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.tier">무료·구독</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.dev">기기</th>
+      </tr></thead>
+      <tbody role="rowgroup">
+<!--features:rows:after-->
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="g-plan" data-group="plan" aria-labelledby="h-plan">
+    <h2 id="h-plan" data-i18n="fe.g.plan">플랜·대회 준비</h2>
+    <div class="tablewrap"><table role="table" aria-labelledby="h-plan">
+      <thead role="rowgroup"><tr role="row">
+        <th scope="col" role="columnheader" data-i18n="fe.th.name">기능</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.desc">설명</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.tier">무료·구독</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.dev">기기</th>
+      </tr></thead>
+      <tbody role="rowgroup">
+<!--features:rows:plan-->
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="g-body" data-group="body" aria-labelledby="h-body">
+    <h2 id="h-body" data-i18n="fe.g.body">몸·러닝 리포트</h2>
+    <div class="tablewrap"><table role="table" aria-labelledby="h-body">
+      <thead role="rowgroup"><tr role="row">
+        <th scope="col" role="columnheader" data-i18n="fe.th.name">기능</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.desc">설명</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.tier">무료·구독</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.dev">기기</th>
+      </tr></thead>
+      <tbody role="rowgroup">
+<!--features:rows:body-->
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="g-more" data-group="more" aria-labelledby="h-more">
+    <h2 id="h-more" data-i18n="fe.g.more">그 밖</h2>
+    <div class="tablewrap"><table role="table" aria-labelledby="h-more">
+      <thead role="rowgroup"><tr role="row">
+        <th scope="col" role="columnheader" data-i18n="fe.th.name">기능</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.desc">설명</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.tier">무료·구독</th>
+        <th scope="col" role="columnheader" data-i18n="fe.th.dev">기기</th>
+      </tr></thead>
+      <tbody role="rowgroup">
+<!--features:rows:more-->
+      </tbody>
+    </table></div>
+  </section>
+
+  <p class="legalnote" data-i18n="fe.note">모든 지표와 안내는 참고 정보이고 의학적 조언이 아니에요. 무료와 구독의 경계는 앱의 구독 화면이 기준이에요. 대한민국 App Store에 먼저 나오고 다른 나라는 차례로 출시합니다.</p>
+
+  <footer class="sitefoot">
+    <div class="links">
+      <a data-i18n="hw.h1" href="how-it-works.html">계산 방식과 도구</a>
+      <a data-i18n="t163" href="privacy.html">개인정보처리방침</a>
+      <a data-i18n="t164" href="terms.html">이용약관</a>
+      <a data-i18n="ab.link" href="about.html">만든 사람</a>
+      <a data-i18n="t165" href="mailto:help@runvis.app">help@runvis.app</a>
+    </div>
+    <p data-i18n="ft.biz">쿠라라 스튜디오 · 대표 정동호 · 사업자등록번호: 267-25-02206 · 서울특별시 서초구 · <a href="mailto:help@runvis.app">help@runvis.app</a></p>
+    <p data-i18n="ft.copy">© 2026 쿠라라 스튜디오 · 런비스</p>
+  </footer>
+</main>
+<script>
+/* Filter and search — progressive enhancement over a table that is complete
+   without it. Tier buttons: 'free' and 'paid' both keep the mixed rows, since
+   a mixed feature is partly each. Search matches the row's own visible text —
+   name, sentence, boundary line, badge and device — so it works in whichever
+   language the page is showing and needs no strings of its own. The link
+   label ("see how it's calculated") is left out: it is the same words on
+   sixteen rows and says nothing about the feature. The query is split on
+   spaces and every word must be in the row, in any order, so "잠금 화면 위젯"
+   finds "위젯 · 잠금 화면". The count sentence is read from the hidden
+   [data-i18n="fe.count"] template, which the dictionary fills. */
+(function(){
+  var tools=document.getElementById('ftools'), q=document.getElementById('fq');
+  var count=document.getElementById('fcount'), tpl=document.getElementById('fcount-tpl');
+  var empty=document.getElementById('fempty');
+  if(!tools||!q||!count||!tpl||!empty) return;
+  var rows=[].slice.call(document.querySelectorAll('tr[data-tier]'));
+  var secs=[].slice.call(document.querySelectorAll('section[data-group]'));
+  var jumps=[].slice.call(document.querySelectorAll('.jump a'));
+  var btns=[].slice.call(tools.querySelectorAll('button[data-filter]'));
+  var mode='all', timer=0;
+  function norm(s){ s=String(s||'').toLowerCase(); return s.normalize?s.normalize('NFC'):s; }
+  /* The words a row is found by. Read at filter time, not cached: i18n.js
+     may have repainted the row in another language since. */
+  function hay(r){
+    var parts=r.querySelectorAll('th,.fdesc span,.ftier,.fdev'), out=[], i;
+    for(i=0;i<parts.length;i++) out.push(parts[i].textContent);
+    return norm(out.join(' '));
+  }
+  function apply(){
+    var term=norm(q.value).replace(/\s+/g,' ').trim(), words=term?term.split(' '):[], shown=0, i, w, r, t, ok, text;
+    for(i=0;i<rows.length;i++){
+      r=rows[i]; t=r.getAttribute('data-tier');
+      ok=(mode==='all'||t===mode||t==='mixed');
+      if(ok && words.length){
+        text=hay(r);
+        for(w=0;w<words.length;w++){ if(text.indexOf(words[w])<0){ ok=false; break; } }
+      }
+      r.hidden=!ok; if(ok) shown++;
+    }
+    for(i=0;i<secs.length;i++){
+      ok=!!secs[i].querySelector('tr[data-tier]:not([hidden])');
+      secs[i].hidden=!ok;
+      if(jumps[i]) jumps[i].hidden=!ok;
+    }
+    count.textContent=(tpl.textContent||'{n}').replace('{n}', String(shown));
+    empty.hidden=shown>0;
+  }
+  for(var b=0;b<btns.length;b++){
+    btns[b].addEventListener('click', function(){
+      mode=this.getAttribute('data-filter');
+      for(var k=0;k<btns.length;k++) btns[k].setAttribute('aria-pressed', btns[k]===this?'true':'false');
+      apply();
+    });
+  }
+  /* A short wait so the live region announces the count once the reader
+     pauses, not on every keystroke. */
+  q.addEventListener('input', function(){ clearTimeout(timer); timer=setTimeout(apply,120); });
+  q.addEventListener('search', apply);
+  /* i18n.js announces a language change with this event after it has
+     repainted every [data-i18n] node (?lang= on the Korean root): recount
+     then, so the sentence is in that language. */
+  window.addEventListener('runvis:lang', apply);
+  tools.hidden=false;
+  apply();
+})();
+</script>
+</body>
+</html>

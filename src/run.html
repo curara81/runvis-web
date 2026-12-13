@@ -258,10 +258,12 @@
      stylesheet — a fling at ~120 px/frame left 65 of 137 sampled frames with
      more than half the viewport at opacity 0. A block that only SLIDES is
      legible from its first frame and the settle still reads as motion. Same
-     rule, same duration, same easing as index.html's .reveal. The no-script
+     rule, same duration, same easing as index.html's .reveal — 16 px and .5s
+     without the .985 scale since 2026-12-13 (web-motion-11): a block that grows
+     as it slides blurs its own text for the length of the settle. The no-script
      and reduced-motion rules (lines 34 and below) are untouched — they neutral
      both properties, so they keep working with one of them gone. */
-  html.js .rv{transform:translateY(28px) scale(.985);transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+  html.js .rv{transform:translateY(16px);transition:transform .5s cubic-bezier(.22,.61,.36,1)}
   html.js .rv.in{transform:none}
 
   /* hero */
@@ -338,7 +340,11 @@
   .dsign button.btn{border:none;cursor:pointer;font-family:inherit;line-height:1}
   .dsign button.btn:disabled{opacity:.6;cursor:default;transform:none}
   .dsign #demoStatus{font-size:14px;font-weight:700;margin-top:12px}
-  .dsign .consent{margin-top:14px;font-size:11.5px;color:var(--dim2);line-height:1.9}
+  /* The consent block now sits inside the flex form, between the address and
+     the button, so it takes the whole row and the button takes the next one
+     (2026-12-13, conversion-05). */
+  .dsign .consent{flex:0 0 100%;margin-top:4px;font-size:11.5px;color:var(--dim2);line-height:1.9}
+  .dsign form .btn{flex:1 1 100%;justify-content:center;margin-top:4px}
   .dsign .consent label{display:flex;gap:8px;align-items:flex-start;margin-top:6px;cursor:pointer}
   .dsign .consent input{margin-top:4px;accent-color:var(--green)}
 
@@ -395,6 +401,27 @@
   .dsign input[type=email]:focus-visible{outline:2px solid var(--green);outline-offset:2px}
   .btn:active,button:active{transform:scale(.98)}
   @media (prefers-reduced-motion:reduce){.btn:active,button:active{transform:none}}
+  /* ---- 2026-12-13 (web-visual-13) — legibility only, the HUD look stays ----
+     1) On a phone the section padding is 80 px 20 px, so the top-left bracket
+        (top 84, left 20) sat on the first glyph of every heading ('오', '뛰').
+        Below 820 px both brackets move into the padding, clear of the text.
+     2) The sentence-length notes (the quiet-stretch line, every WHY line, the
+        footnotes, the price note) were set in the monospace stack with extra
+        tracking. SF Mono has no Hangul, kana or Han glyphs, so in ko·ja·zh
+        those sentences fell back to a system face stretched by the tracking
+        and ran 1040 px on one line. CJK prose now uses the page's own sans
+        with no tracking; Latin languages keep the mono voice. Labels, the HUD,
+        the rail and the data strips are untouched in every language.
+     3) The footnotes had no measure at all; they share the 560 px the lead
+        and the voice boxes already use. */
+  @media(max-width:820px){
+    .c-tl{top:52px;left:8px}
+    .c-br{bottom:48px;right:8px}
+  }
+  .footnote{max-width:600px}
+  :is(:lang(ko),:lang(ja),:lang(zh)) :is(.silence,.voice .why,.footnote,.tier .note){
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans","PingFang TC","Segoe UI",Roboto,sans-serif;
+    letter-spacing:0}
 </style>
 <!-- Language boot — same script as index.html. Runs before the body is parsed
      so <html lang>, the canonical and og:locale are already right at first
@@ -648,11 +675,11 @@
       <svg viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="앞으로 1.5킬로미터 고도 프로필 — 300미터 앞에서 오르막이 시작되고 누적 상승 34미터" data-i18n-attr="aria-label:r.alt.elev">
         <defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3DDC84" stop-opacity=".5"/><stop offset="1" stop-color="#3DDC84" stop-opacity="0"/></linearGradient></defs>
         <path d="M0,95 L80,93 L150,88 L220,62 L300,38 L370,34 L430,52 L520,80 L600,84 L600,120 L0,120 Z" fill="url(#eg)"/>
-        <path d="M0,95 L80,93 L150,88 L220,62 L300,38 L370,34 L430,52 L520,80 L600,84" fill="none" stroke="#3DDC84" stroke-width="2"/>
-        <circle cx="130" cy="89" r="5" fill="#fff"/>
-        <text x="130" y="75" fill="#EDF2EE" font-size="11" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">YOU</text>
+        <path id="elevLine" d="M0,95 L80,93 L150,88 L220,62 L300,38 L370,34 L430,52 L520,80 L600,84" fill="none" stroke="#3DDC84" stroke-width="2"/>
+        <circle id="elevYou" cx="130" cy="89" r="5" fill="#fff"/>
+        <text id="elevYouT" x="130" y="75" fill="#EDF2EE" font-size="11" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">YOU</text>
         <line x1="220" y1="20" x2="220" y2="110" stroke="#FFA633" stroke-dasharray="3 4" stroke-width="1"/>
-        <text x="228" y="28" fill="#FFA633" font-size="10" font-family="ui-monospace,Menlo,monospace">CLIMB +300m</text>
+        <text id="elevClimb" x="228" y="28" fill="#FFA633" font-size="10" font-family="ui-monospace,Menlo,monospace">CLIMB +300m</text>
       </svg>
     </div>
     <div class="voice rv">
@@ -729,8 +756,8 @@
       <div class="row"><span class="k" data-i18n="r59">내보내기</span><span class="v" data-i18n="r60">AI 분석용 · GPX</span></div>
     </div>
     <div class="tier rv">
-      <p><span class="pill free" data-i18n="n.pill.free">무료</span><span data-i18n="r.tier.free">GPS 기록·랩·Apple 건강 저장·모든 기록 열람 · 훈련 플랜 보기 · 운동 상세 리포트 · 준비운동 화면 · 워치로 달릴 때 km(또는 마일) 스플릿, 심박존, 페이스, 코스 언덕 예고, 경로 이탈 경보 음성 (아이폰만 들고 달리면 무료 음성은 스플릿, 시작·일시정지·마무리 안내, 입문 가이드 구령, 심박 밴드 연결 시 심박존 경고) · 입문 가이드 음성 3가지(달리기·걷기 전환 구령, 워치와 아이폰) · 러닝 후 팁 카드 · 레이스 모드와 고스트 표시</span></p>
-      <p><span class="pill pro" data-i18n="n.pill.pro">구독</span><span data-i18n="r.tier.pro">훈련 플랜을 구간마다 실행하고 끝나면 계획 대비 점수 · 심층 분석 8가지 · 레이스 전략(리허설·구간 페이스 플랜·보급 스케줄) · 주간 코치 요약 카드 · 자세 코칭 음성과 언덕 달리는 법·회복·격려 음성</span></p>
+      <p><span class="pill free" data-i18n="n.pill.free">무료</span><span data-i18n="r.tier.free">GPS 기록·랩·Apple 건강 저장·모든 기록 열람 · 훈련 플랜 보기 · 레이스 예측(예상 기록과 페이스) · 운동 상세 리포트와 몸·러닝 리포트 · 준비운동 화면 · 워치로 달릴 때 km(또는 마일) 스플릿, 심박존, 페이스, 코스 언덕 예고, 경로 이탈 경보 음성 (아이폰만 들고 달리면 무료 음성은 스플릿, 시작·일시정지·마무리 안내, 입문 가이드 구령, 심박 밴드 연결 시 심박존 경고) · 입문 가이드 음성 3가지(달리기·걷기 전환 구령, 워치와 아이폰) · 러닝 후 팁 카드 · 레이스 모드와 고스트 표시 · GPX 내보내기와 AI 분석용 리포트</span></p>
+      <p><span class="pill pro" data-i18n="n.pill.pro">구독</span><span data-i18n="r.tier.pro">훈련 플랜을 구간마다 실행하고 끝나면 계획 대비 점수 · 런비스 체력 지수와 심층 분석 8가지 · 레이스 전략(리허설·구간 페이스 플랜·보급 스케줄) · 주간 코치 요약의 분석(계획 대비 점수·구간 최속·다음 주 참고 한도) · 자세 코칭 음성과 언덕 달리는 법·회복·격려 음성 (아이폰만 들고 달리면 페이스 코칭과 격려)</span></p>
       <p class="note" data-i18n="r.tier.price">월 ₩3,900 · 연 ₩29,000 · 평생 ₩59,000 중에서 고르세요(App Store 기준). 계정도 서버도 없고, 데이터는 기기와 Apple 건강에만 남습니다.</p>
     </div>
     <!-- The demo used to end in two links back to the home page, so the reader
@@ -745,19 +772,25 @@
         <input id="demoEmail" name="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required type="email">
         <input type="hidden" name="entry" value="run">
         <input type="hidden" name="lang" value="ko">
+        <!-- Consent sat below the button and outside the form (linked only by
+             form="demoForm"), so the most motivated reader on the site typed an
+             address, pressed the button and was refused for a box they had not
+             reached yet. Same order index.html moved to in 라운드 13: address →
+             what is collected and for how long → the boxes → the button
+             (2026-12-13, conversion-05). Keys unchanged. -->
+        <div class="consent">
+          <div>· <b data-i18n="t161">수집 목적</b><span data-i18n="cs.purpose">: 베타 여는 날짜 안내와 TestFlight 초대장 발송</span></div>
+          <div>· <b data-i18n="t162">보관 기간</b><span data-i18n="cs.retain">: 베타 초대 발송 등 수집 목적 달성 시 지체 없이 파기 · 늦어도 수집일로부터 1년 이내</span></div>
+          <label><input name="privacy_consent" type="checkbox" value="yes" required> <span data-i18n="n.beta.required">(필수) 베타 여는 날짜 안내와 초대장 발송을 위한 이메일 수집·이용에 동의합니다.</span></label>
+          <label><input name="marketing_consent" type="checkbox" value="yes"> <span data-i18n="cs.marketing">(선택) 출시 소식·업데이트 등 마케팅 정보 수신에 동의합니다.</span></label>
+          <div style="margin-top:8px">· <a href="privacy.html" style="color:var(--green)" data-i18n="n.priv.link">개인정보처리방침</a></div>
+        </div>
         <button class="btn" id="demoSubmit" type="submit" data-i18n="t160">베타 초대 받기</button>
       </form>
       <p id="demoStatus" role="status" aria-live="polite" style="display:none"></p>
-      <div class="consent">
-        <div>· <b data-i18n="t161">수집 목적</b><span data-i18n="cs.purpose">: 베타 여는 날짜 안내와 TestFlight 초대장 발송</span></div>
-        <div>· <b data-i18n="t162">보관 기간</b><span data-i18n="cs.retain">: 베타 초대 발송 등 수집 목적 달성 시 지체 없이 파기 · 늦어도 수집일로부터 1년 이내</span></div>
-        <label><input form="demoForm" name="privacy_consent" type="checkbox" value="yes" required> <span data-i18n="n.beta.required">(필수) 베타 여는 날짜 안내와 초대장 발송을 위한 이메일 수집·이용에 동의합니다.</span></label>
-        <label><input form="demoForm" name="marketing_consent" type="checkbox" value="yes"> <span data-i18n="cs.marketing">(선택) 출시 소식·업데이트 등 마케팅 정보 수신에 동의합니다.</span></label>
-        <div style="margin-top:8px">· <a href="privacy.html" style="color:var(--green)" data-i18n="n.priv.link">개인정보처리방침</a></div>
-      </div>
     </div>
     <div class="btns rv">
-      <a class="btn ghost" href="index.html" data-i18n="r62">기능 전체 보기</a>
+      <a class="btn ghost" href="features.html" data-i18n="r62">기능 전체 보기</a>
       <a class="btn ghost" href="index.html#price" data-i18n="r.signup.price">가격 보기</a>
     </div>
     <p class="footnote rv" data-i18n="r63">이 페이지의 수치와 대사는 실제 앱 동작을 보여 드리기 위한 시연용 예시예요. 모든 지표와 안내는 일반적인 운동과학 공식에 기반한 참고 정보이며, 의학적 조언이 아닙니다.<br>문의: <a href="mailto:help@runvis.app" style="color:var(--dim)">help@runvis.app</a> · © 2026 Runvis · Apple Watch는 Apple Inc.의 상표입니다</p>
@@ -824,7 +857,42 @@ function hudTick() {
   const z = t > .5 ? b.dataset.z : a.dataset.z;
   hZ.textContent = z;
   hZ.style.color = z === 'Z4' ? 'var(--red)' : z === 'Z3' ? 'var(--orange)' : z === 'Z2' ? 'var(--green)' : 'var(--dim)';
+  elevTick();
   hudPending = false;
+}
+// ---------- the climb chart follows the scroll too (2026-12-13, web-motion-08) ----------
+// The HUD below moved with the page while the one picture that shows "the
+// course ahead" stood still: YOU pinned at x 130, CLIMB +300m forever. The
+// progress comes from the chart's OWN position, not from hudTick's t — t runs
+// over the whole #s3 section (heading, lead, chart, voice box), so it sits near
+// 0-0.3 the entire time the chart is on screen. p goes 0 → 1 while the chart's
+// top travels from 85% to 30% of the viewport; YOU walks from x≈130 (the
+// static drawing, so p=0 changes nothing) to the crest, and the distance to the
+// climb counts down from the same 300 m the cue in this section speaks. Same
+// listener as the HUD, attributes only — no layout shift — and it stays put
+// under reduced motion, where the static drawing is the whole message.
+const elevBox = document.querySelector('.elev'), elevLine = document.getElementById('elevLine'),
+      elevYou = document.getElementById('elevYou'), elevYouT = document.getElementById('elevYouT'),
+      elevClimb = document.getElementById('elevClimb');
+const elevLen = elevLine && elevLine.getTotalLength ? elevLine.getTotalLength() : 0;
+const elevStill = matchMedia('(prefers-reduced-motion: reduce)');
+let elevLastP = -1;
+function elevTick() {
+  if (!elevLen || !elevBox || elevStill.matches) return;
+  const r = elevBox.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;            // off screen: leave it where it is
+  const p = Math.min(Math.max((innerHeight * .85 - r.top) / (innerHeight * .55), 0), 1);
+  if (Math.abs(p - elevLastP) < .002) return;
+  elevLastP = p;
+  const pt = elevLine.getPointAtLength(elevLen * (.21 + .42 * p));
+  elevYou.setAttribute('cx', pt.x.toFixed(1)); elevYou.setAttribute('cy', pt.y.toFixed(1));
+  // Between x 205 and 335 the label above the dot would sit on the CLIMB
+  // readout (x 228 onward, y 28), so there it goes under the dot instead.
+  const under = pt.x > 205 && pt.x < 335;
+  elevYouT.setAttribute('x', pt.x.toFixed(1)); elevYouT.setAttribute('y', (pt.y + (under ? 22 : -14)).toFixed(1));
+  // 90 drawing units = the 300 m between x 130 and the climb at x 220.
+  const left = Math.max(0, Math.round(300 * (220 - pt.x) / 90 / 10) * 10);
+  elevClimb.textContent = left > 0 ? `CLIMB +${left}m` : 'CLIMB ▲ 4%';
 }
 // The HUD only changes when the page scrolls or resizes, so it recomputes on
 // those events instead of every frame — a permanent rAF loop kept the CPU (and
