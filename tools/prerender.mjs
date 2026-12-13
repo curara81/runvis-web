@@ -232,6 +232,19 @@ function render(page, code) {
   // against the data file and the six dictionaries.
   if (page === FEATURES_PAGE) html = expandFeatureRows(html);
 
+  // ---- 0b. Korean-only blocks ---------------------------------------------
+  // <!--ko-only:start--> … <!--ko-only:end--> is kept in the Korean build and
+  // cut from the other five (2026-12-14). First use: the feature-by-feature
+  // table against dedicated running watches on how-it-works.html. It names
+  // other companies' products cell by cell, every cell rests on that maker's
+  // own Korean- or English-language material read on one date, and the app
+  // ships in Korea first — so it is published where it was checked and where
+  // the comparison-advertising rules were read, and nowhere else until that
+  // market launches. The block carries no data-i18n keys (nothing to
+  // translate, nothing for the other dictionaries to miss); on the Korean root
+  // with ?lang=xx the `.ko-only` rule in the page's CSS hides it.
+  html = html.replace(/\n?[ \t]*<!--ko-only:start-->[\s\S]*?<!--ko-only:end-->/g, (m) => (code === 'ko' ? m : ''));
+
   // ---- 1. inner text of every [data-i18n] element -------------------------
   // Values are HTML (they carry <b>/<span>/<br>) and go in verbatim, which is
   // exactly what i18n.js does with innerHTML at runtime.

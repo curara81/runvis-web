@@ -129,6 +129,31 @@
     tr:first-child th:last-child{font-weight:400;color:var(--dim2);font-size:.85rem}
     td:first-child{color:var(--text);font-weight:600}
   }
+  /* 기능별 비교표 — 한국어 빌드에만 있다(prerender 0b). 루트에서 ?lang= 으로 다른 언어를
+     고르면 i18n.js 가 html[lang] 을 바꾸고, 그때는 이 규칙이 감춘다. */
+  html:not([lang="ko"]) .ko-only{display:none}
+  .cmpsec h3{font-size:1.02rem;color:var(--text);margin:26px 0 8px}
+  .cmpwrap{overflow-x:auto;margin:14px 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  .cmpwrap:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  table.cmp{display:table;min-width:640px;font-size:.84rem;table-layout:fixed}
+  .cmp thead{display:table-header-group}.cmp tbody{display:table-row-group}.cmp tr{display:table-row;padding:0}
+  .cmp th,.cmp td{display:table-cell;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45;font-size:inherit}
+  .cmp tr{border-bottom:0}
+  .cmp thead th{color:var(--text);font-weight:700;vertical-align:bottom;font-size:inherit}
+  .cmp thead th:nth-child(2){color:var(--green)}
+  .cmp th:first-child{width:23%;color:var(--text);font-weight:600;position:sticky;left:0;background:var(--card);z-index:1}
+  .cmp tbody td:nth-child(2){background:rgba(61,220,132,.05)}
+  .cmp small{display:block;font-size:.76rem;font-weight:400;color:var(--dim2);margin-top:2px}
+  .cmp .cg th{color:var(--dim2);font-size:.74rem;font-weight:700;letter-spacing:.04em;padding-top:14px;background:#12151a}
+  .cmp td.y{color:var(--text)}
+  .cmp td.y::before,.cmp td.n::before,.cmp td.u::before{display:inline-block;width:1.15em;font-weight:700}
+  .cmp td.y::before{content:"✓";color:var(--green)}
+  .cmp td.n::before{content:"✕";color:#e5846a}
+  .cmp td.u{color:var(--dim2)}.cmp td.u::before{content:"?"}
+  @media(max-width:600px){.cmp th:first-child{width:128px}table.cmp{min-width:620px;font-size:.8rem}.cmp th,.cmp td{padding:8px 9px}}
+  .cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+  .cmpnotes{font-size:.82rem;color:var(--dim2);margin:8px 0}.cmpnotes li{font-size:inherit;color:inherit;margin:4px 0}
+  .cmpsrc{font-size:.82rem;margin:8px 0}.cmpsrc summary{cursor:pointer;color:var(--dim)}.cmpsrc li{font-size:inherit}
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
   .back{color:var(--dim);font-size:.9rem}
   .legalnote{color:var(--dim2);font-size:.8rem;margin-bottom:22px}
@@ -429,6 +454,71 @@
        says it is one. -->
   <h2 id="versus" data-i18n="hw.vs.h">가민 포러너·코로스 같은 전용 러닝 시계와 무엇이 같고 무엇이 다를까요</h2>
   <p data-i18n="hw.vs.p">훈련 부하, 회복 시간, 젖산 역치 추정, 레이스 페이스 플랜. 가민 포러너나 코로스 같은 러닝 시계가 있어야 볼 수 있다고들 하는 값이에요. 이런 값을 계산해 주는 시계와 앱은 이미 여럿 있어요. 런비스는 같은 종류의 값을 애플워치가 이미 기록한 심박·GPS·고도로 계산합니다. 전용 시계의 계산식은 공개돼 있지 않아서 '같은 식'이라고 말하지는 않을게요. 대신 공개 공식을 쓴 지표는 그 공식 이름을, 런비스가 정한 기준은 그 숫자를 아래에 그대로 밝혀 두었어요. 앱에서는 지표마다 뜻과 계산 근거, 내 평소 범위를 눌러서 볼 수 있습니다.</p>
+  <!--ko-only:start-->
+  <!-- 기능별 비교표 (2026-12-14). 한국어 빌드에만 실린다 — tools/prerender.mjs 0b.
+       칸마다 그 회사 공식 자료가 근거다: 가민 = Forerunner 70·170·570·970 사용 설명서(EN-US)와
+       한국 뉴스룸 권장가, 코로스 = coros.com/comparison 과 support.coros.com, 순토 = Run 2·Race 2
+       사용 설명서와 릴리스 노트, Apple Watch 배터리 = apple.com/kr/watch/battery. 공식 자료에서
+       찾지 못한 칸은 '안 됨'이 아니라 '확인 안 됨'이다(없다고 쓴 문서가 없으므로). 런비스 칸은
+       tools/features.json 의 무료·구독 등급과 같아야 한다. 분기마다(팁 업데이트 때) 다시 읽고
+       기준일을 고칠 것 — 시계는 펌웨어로 기능이 늘어난다. 폴라는 뺐다: 공식 비교표에서 모델과
+       열을 맞추지 못해 확인 못 한 칸이 절반을 넘었다. 타사 기능명은 쓰지 않고 풀어 썼다. -->
+  <section class="ko-only cmpsec" id="compare" aria-labelledby="cmp-h" lang="ko">
+    <h3 id="cmp-h">기능별로 나란히 보기</h3>
+    <p>전용 러닝 시계가 더 잘하는 것과 Runvis가 다른 것을 한 표에 적었어요. 2026년 12월 14일에 각 회사의 공식 자료를 읽고 정리했습니다.</p>
+    <div class="cmpwrap" tabindex="0" role="region" aria-labelledby="cmp-h"><table class="cmp">
+      <thead><tr>
+        <th scope="col">기능</th>
+        <th scope="col">Runvis <small>Apple Watch</small></th>
+        <th scope="col">가민 <small>Forerunner 70·170·570·970</small></th>
+        <th scope="col">코로스 <small>PACE 4 ~ VERTIX 4</small></th>
+        <th scope="col">순토 <small>Run 2 · Race 2</small></th>
+      </tr></thead>
+      <tbody>
+      <tr class="cg"><th scope="colgroup" colspan="5">오늘 뭘 할지</th></tr>
+      <tr><th scope="row">아침 준비도 <small>수면·HRV·최근 부하를 합친 값</small></th><td class="y">됨 · 무료</td><td class="y">전 모델</td><td class="u">확인 안 됨 <small>회복 %와 수면 점수는 따로 있음</small></td><td class="p">회복 % <small>Run 2는 HRV·수면·부하 종합</small></td></tr>
+      <tr><th scope="row">오늘의 훈련 제안</th><td class="y">됨 · 무료</td><td class="y">전 모델</td><td class="u">확인 안 됨 <small>플랜에 잡힌 훈련은 안내</small></td><td class="u">확인 안 됨 <small>날짜를 정해 둔 운동은 안내</small></td></tr>
+      <tr class="cg"><th scope="colgroup" colspan="5">달리는 동안</th></tr>
+      <tr><th scope="row">음성 안내</th><td class="y">한국어 <small>km 스플릿은 무료</small></td><td class="y">전 모델 <small>랩·페이스·심박 알림. 워치 스피커는 570·970</small></td><td class="p">전 모델 <small>랩·알림. 한국어 음성 없음</small></td><td class="y">있음 <small>Run 2는 이어폰, Race 2는 휴대폰</small></td></tr>
+      <tr><th scope="row">문장으로 말하는 코칭 <small>자세·오르막·격려</small></th><td class="p">구독</td><td class="u">확인 안 됨</td><td class="u">확인 안 됨</td><td class="u">확인 안 됨</td></tr>
+      <tr><th scope="row">목표 페이스를 벗어나면 알림</th><td class="y">됨 · 무료</td><td class="y">전 모델</td><td class="y">전 모델</td><td class="y">됨</td></tr>
+      <tr><th scope="row">인터벌을 단계별로 진행</th><td class="p">구독 <small>만들기는 무료</small></td><td class="y">전 모델</td><td class="y">전 모델</td><td class="y">됨</td></tr>
+      <tr><th scope="row">코스의 다음 오르막 예고</th><td class="y">됨 · 무료</td><td class="p">970만</td><td class="y">됨</td><td class="p">Race 2</td></tr>
+      <tr><th scope="row">시계 안 지도와 길 안내</th><td class="n">안 됨 <small>코스 진행과 이탈 경고만</small></td><td class="p">970만</td><td class="y">전 모델</td><td class="y">됨</td></tr>
+      <tr><th scope="row">손목만으로 접지 시간·수직 진폭</th><td class="p">이 값을 재는 Apple Watch에서</td><td class="y">전 모델</td><td class="n">안 됨 <small>별도 센서 필요</small></td><td class="y">됨</td></tr>
+      <tr><th scope="row">트랙 모드 · 트레드밀 거리 보정</th><td class="n">안 됨</td><td class="y">전 모델</td><td class="y">전 모델</td><td class="p">트랙은 Run 2, 보정은 Race 2</td></tr>
+      <tr><th scope="row">시계에 음악 저장</th><td class="p">Apple Watch의 음악 앱과 함께 사용 <small>안내할 때만 음악 소리를 낮춤</small></td><td class="p">170&nbsp;Music, 570, 970</td><td class="y">전 모델</td><td class="p">Run 2</td></tr>
+      <tr class="cg"><th scope="colgroup" colspan="5">달린 뒤</th></tr>
+      <tr><th scope="row">훈련 부하 추세 · 회복 시간</th><td class="y">됨 · 무료</td><td class="y">전 모델</td><td class="y">전 모델</td><td class="p">부하 추세 됨 <small>회복은 %로 표시</small></td></tr>
+      <tr><th scope="row">레이스 기록 예측</th><td class="y">됨 · 무료</td><td class="y">전 모델</td><td class="y">전 모델</td><td class="y">됨</td></tr>
+      <tr><th scope="row">코스 고도를 반영한 구간 페이스</th><td class="p">구독</td><td class="y">전 모델</td><td class="y">됨</td><td class="p">Race 2</td></tr>
+      <tr><th scope="row">젖산 역치 추정</th><td class="p">구독</td><td class="p">570·970</td><td class="y">전 모델</td><td class="y">됨</td></tr>
+      <tr class="cg"><th scope="colgroup" colspan="5">기기와 데이터</th></tr>
+      <tr><th scope="row">달리기 기록 배터리 <small>제조사 표기</small></th><td class="p">7~18시간 <small>SE&nbsp;3은 7, Series&nbsp;12는 10, Ultra&nbsp;4는 18</small></td><td class="p">18~26시간</td><td class="p">41~75시간</td><td class="p">24~55시간</td></tr>
+      <tr><th scope="row">수영 · 트라이애슬론</th><td class="n">안 됨</td><td class="p">수영 전 모델 <small>트라이애슬론은 570·970</small></td><td class="y">전 모델</td><td class="y">됨</td></tr>
+      <tr><th scope="row">계정 없이 쓰기</th><td class="y">됨 <small>계정·서버 없음</small></td><td class="p">일부 <small>코스·워크아웃·내보내기는 계정 필요</small></td><td class="n">안 됨 <small>설정에 계정 필요</small></td><td class="n">안 됨 <small>앱 사용에 계정 필요</small></td></tr>
+      <tr><th scope="row">웹 대시보드 · FIT 내보내기</th><td class="n">안 됨 <small>내보내기는 GPX·TCX</small></td><td class="y">됨</td><td class="y">됨</td><td class="p">FIT 됨 <small>웹은 확인 안 됨</small></td></tr>
+      <tr><th scope="row">시계 값</th><td class="p">쓰던 Apple Watch <small>앱은 무료, 코치는 <a href="index.html#price">구독</a></small></td><td class="p">₩399,000 ~ ₩1,089,000 <small>출시 권장가</small></td><td class="p">미국 $249 ~ $799</td><td class="p">미국 $399 ~ $499</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="cmpnotes">
+      <li><b>확인 안 됨</b>은 그 회사의 공식 자료에서 찾지 못했다는 뜻이에요. 기능이 없다는 뜻이 아닙니다.</li>
+      <li>표의 가민·코로스·순토 기능은 공식 자료에 구독이 필요하다는 표기가 없었어요. Runvis는 '구독'이라고 적은 줄만 유료입니다.</li>
+      <li>배터리는 회사마다 재는 조건이 달라 그대로 견줄 수 없어요. Apple Watch는 실외 달리기 운동 추적, 가민은 GPS 단독, 코로스는 전체 위성, 순토는 다중대역 기준입니다.</li>
+      <li>가민은 Forerunner 라인만 봤고, 가격은 가민 한국 뉴스룸의 출시 권장가예요. 코로스와 순토는 한국 공식 판매가를 찾지 못해 미국 가격을 적었습니다.</li>
+      <li>시계는 업데이트로 기능이 늘어나요. 틀리거나 바뀐 칸을 <a href="mailto:help@runvis.app">help@runvis.app</a>으로 알려 주시면 고치겠습니다.</li>
+    </ul>
+    <details class="cmpsrc"><summary>근거로 읽은 공식 자료</summary>
+      <ul>
+        <li>가민: Forerunner <a rel="noopener" href="https://www8.garmin.com/manuals/webhelp/GUID-E3AB50C9-691D-4482-8387-7EEB3961CA87/EN-US/Forerunner_70_OM_EN-US.pdf">70</a> · <a rel="noopener" href="https://www8.garmin.com/manuals/webhelp/GUID-4A2FC8FE-7025-4AEC-946E-097B31131B45/EN-US/Forerunner_170_Series_OM_EN-US.pdf">170</a> · <a rel="noopener" href="https://www8.garmin.com/manuals/webhelp/GUID-25E3235D-44D2-4384-A591-DD1D71BEBCB1/EN-US/Forerunner_570_OM_EN-US.pdf">570</a> · <a rel="noopener" href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/Forerunner_970_OM_EN-US.pdf">970</a> 사용 설명서, 가민 한국 뉴스룸 <a rel="noopener" href="https://www.garmin.com/ko-KR/newsroom/?p=50336">70·170</a> · <a rel="noopener" href="https://www.garmin.com/ko-KR/newsroom/press-release/news-2025-may-forerunner-570-970/">570·970</a></li>
+        <li>코로스: <a rel="noopener" href="https://coros.com/comparison">제품 비교표</a>, <a rel="noopener" href="https://support.coros.com/hc/en-us">지원 문서</a>(음성 안내, 러닝 자세 지표, 계정 설정, 오르막 알림, 페이스 전략)</li>
+        <li>순토: <a rel="noopener" href="https://www.suunto.com/Support/Product-support/suunto_run_2/suunto_run_2/">Run 2</a> · <a rel="noopener" href="https://www.suunto.com/Support/Product-support/suunto_race_2/suunto_race_2/">Race 2</a> 사용 설명서, <a rel="noopener" href="https://www.suunto.com/Support/Software-updates/Release-notes/suunto-race-2-software-updates/">Race 2 릴리스 노트</a></li>
+        <li>Apple Watch 배터리: <a rel="noopener" href="https://www.apple.com/kr/watch/battery/">apple.com/kr/watch/battery</a></li>
+      </ul>
+    </details>
+    <p class="note">가민(Garmin)·Forerunner, 코로스(COROS), 순토(Suunto), Apple Watch는 각 회사의 상표이고, Runvis는 이 회사들과 관계가 없습니다. 공개된 사실만 적었고 정확도는 비교하지 않습니다.</p>
+  </section>
+  <!--ko-only:end-->
   <div class="tablewrap"><table>
     <tr><th data-i18n="hw.vs.th1">지표</th><th data-i18n="hw.vs.th2">런비스의 계산 방식</th></tr>
     <tr><td data-i18n="hw.vs.r0a">무엇을 더 사야 하나요</td><td data-i18n="hw.vs.r0b">가민 포러너·코로스는 시계 자체가 상품이에요. 런비스는 이미 차고 있는 애플워치를 쓰고, 따로 결제하는 건 코치 기능(구독 또는 평생 이용권)뿐입니다.</td></tr>
