@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="270" viewBox="0 0 440 270">
+<defs>
+<radialGradient id="glow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#3DDC84" stop-opacity=".3"/><stop offset="1" stop-color="#3DDC84" stop-opacity="0"/></radialGradient>
+<linearGradient id="arch" x1="0" y1="30" x2="0" y2="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3DDC84" stop-opacity=".55"/><stop offset="1" stop-color="#4CCBD9" stop-opacity=".12"/></linearGradient>
+</defs>
+<path id="ground" d="M10 250 H430" stroke="#24282e" stroke-width="2" stroke-linecap="round"/>
+<path id="arch-outer" d="M50 250 V200 A170 170 0 0 1 390 200 V250" fill="none" stroke="url(#arch)" stroke-width="3"/>
+<path id="arch-inner" d="M90 250 V200 A130 130 0 0 1 350 200 V250" fill="none" stroke="#3DDC84" stroke-opacity=".18" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+<ellipse id="glow" cx="220" cy="185" rx="150" ry="95" fill="url(#glow)"/>
+<g id="phone"><rect x="160" y="118" width="64" height="122" rx="13" fill="#101418" stroke="#3a444d" stroke-width="2"/><rect x="166" y="126" width="52" height="106" rx="8" fill="#0a0d0f"/>
+<rect x="184" y="130" width="16" height="4" rx="2" fill="#1d2329"/>
+<circle cx="192" cy="160" r="13" fill="none" stroke="#1f2a24" stroke-width="4"/><path d="M192 147 a13 13 0 1 1 -12.4 17" fill="none" stroke="#3DDC84" stroke-width="4" stroke-linecap="round"/>
+<polyline points="173,214 182,206 191,210 200,198 211,202" fill="none" stroke="#4CCBD9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="173" y="186" width="38" height="4" rx="2" fill="#1d2329"/></g>
+<g id="watch"><rect x="250" y="148" width="26" height="14" rx="5" fill="#1a2026"/><rect x="250" y="216" width="26" height="14" rx="5" fill="#1a2026"/>
+<rect x="238" y="158" width="50" height="62" rx="15" fill="#101418" stroke="#3a444d" stroke-width="2"/><rect x="288" y="176" width="4" height="12" rx="2" fill="#3a444d"/>
+<polyline points="246,190 254,190 258,182 263,200 268,176 273,194 276,190 280,190" fill="none" stroke="#FF7A6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="voice" fill="none" stroke="#3DDC84" stroke-width="2" stroke-linecap="round"><path d="M302 178 a14 14 0 0 1 0 22"/><path d="M312 170 a26 26 0 0 1 0 38" stroke-opacity=".6"/></g>
+<g id="cloud"><path d="M372 56 H418 a14 14 0 0 0 -2 -27.8 a20 20 0 0 0 -38 -4 a15 15 0 0 0 -6 31.8 Z" fill="none" stroke="#4a535c" stroke-width="2" stroke-linejoin="round"/></g>
+<g id="cut" fill="none" stroke="#4a535c" stroke-width="2" stroke-linecap="round"><path d="M296 120 L318 100" stroke-dasharray="3 6"/><path d="M344 78 L362 62" stroke-dasharray="3 6"/><path d="M322 84 L338 98 M338 84 L322 98" stroke="#FF7A6B" stroke-opacity=".85"/></g>
+</svg>

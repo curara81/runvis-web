@@ -113,6 +113,50 @@ export function rowHtml(row) {
     + `</tr>`;
 }
 
+
+/* ---- the "at a glance" overview above the summary (2026-12-14) -------------
+ * One card per moment of a runner's day. Holds NO copy and NO numbers typed by
+ * hand: titles are fe.ov.* keys, the three sample features per card are the
+ * rows' own fr.<id>.n names with their tier from the data, and every count
+ * (per tier, per card, "everything else") is counted here from features.json,
+ * so adding a row moves the numbers on all six pages at the next build.
+ * The device pictures are the landing page's framed captures; prerender step 7
+ * swaps in each language's own file. Illustration (route.svg) carries no text. */
+export const OVERVIEW_STATIONS = [
+  { n: 1, groups: ['today'],         jump: 'g-today', img: 'framed-phone-dash',   kind: 'phone', picks: ['today-decision', 'readiness', 'heat-pace-adjust'] },
+  { n: 2, groups: ['run'],           jump: 'g-run',   img: 'framed-watch-pace',   kind: 'watch', picks: ['split-voice', 'form-voice', 'race-mode'] },
+  { n: 3, groups: ['after', 'body'], jump: 'g-after', img: 'framed-phone-detail', kind: 'phone', picks: ['run-detail', 'body-report', 'lactate-threshold'] },
+  { n: 4, groups: ['plan'],          jump: 'g-plan',  img: 'framed-phone-race',   kind: 'phone', picks: ['weekly-plan', 'race-prediction', 'race-strategy'] },
+];
+export const OVERVIEW_MORE = { group: 'more', jump: 'g-more', picks: ['shoes', 'widget-today', 'siri-shortcuts', 'course-import', 'export-gpx-tcx', 'no-account'] };
+const TIER_DOT = { free: 'f', paid: 'p', mixed: 'm' };
+
+export function overviewHtml(data) {
+  const byId = new Map(data.rows.map(r => [r.id, r]));
+  const need = id => { const r = byId.get(id); if (!r) throw new Error(`features overview: no row "${id}"`); return r; };
+  const count = t => data.rows.filter(r => r.tier === t).length;
+  const seg = (t, cls, key) => `<li class="ovseg ${cls}" style="flex-grow:${count(t)}"><i class="ovbar"></i><b>${count(t)}</b><span data-i18n="${key}"></span></li>`;
+  const meter = `<ul class="ovmeter" data-i18n-attr="aria-label:fe.ov.meter">`
+    + seg('free', 'f', TIER_PILL.free.key) + seg('mixed', 'm', TIER_PILL.mixed.key) + seg('paid', 'p', TIER_PILL.paid.key) + `</ul>`;
+  const pic = (base, alt = '') => `<picture><source srcset="assets/${base}.avif" type="image/avif"/><source srcset="assets/${base}.webp" type="image/webp"/><img src="assets/${base}.png" alt="${alt}" decoding="async"/></picture>`;
+  const cards = OVERVIEW_STATIONS.map(st => {
+    const n = data.rows.filter(r => st.groups.includes(r.group)).length;
+    const feats = st.picks.map(id => `<li><i class="ovt ${TIER_DOT[need(id).tier]}" aria-hidden="true"></i><span data-i18n="fr.${id}.n"></span></li>`).join('');
+    return `<li class="ovstop">`
+      + `<div class="ovnode"><span class="ovdot" aria-hidden="true">0${st.n}</span><span class="ovwhen" data-i18n="fe.ov.s${st.n}"></span></div>`
+      + `<div class="ovcard"><div class="ovshot ${st.kind}" aria-hidden="true">${pic(st.img)}</div>`
+      + `<div class="ovbody"><h3 data-i18n="fe.ov.t${st.n}"></h3><p data-i18n="fe.ov.p${st.n}"></p>`
+      + `<ul class="ovfeat">${feats}</ul>`
+      + `<div class="ovcount"><span><b>${n}</b><span data-i18n="fe.ov.n"></span></span><a href="#${st.jump}" data-i18n="fe.ov.all"></a></div>`
+      + `</div></div></li>`;
+  }).join('');
+  const moreN = data.rows.filter(r => r.group === OVERVIEW_MORE.group).length;
+  const chips = OVERVIEW_MORE.picks.map(id => (need(id), `<li data-i18n="fr.${id}.n"></li>`)).join('');
+  const more = `<div class="ovmore"><a class="ovmorel" href="#${OVERVIEW_MORE.jump}"><span data-i18n="fe.g.more"></span> · <b>${moreN}</b><span data-i18n="fe.ov.n"></span></a><ul>${chips}</ul></div>`;
+  return `<section class="ov" aria-labelledby="ov-h"><h2 id="ov-h" class="ovh" data-i18n="fe.ov.h"></h2>${meter}`
+    + `<div class="ovjourney"><img class="ovroute" src="assets/features-route.svg" alt="" aria-hidden="true"/><ol class="ovstops">${cards}</ol></div>${more}</section>`;
+}
+
 const MARKER = /<!--features:rows:([a-z0-9-]+)-->/g;
 
 /** Replace every <!--features:rows:<group>--> in `html` with that group's
@@ -122,6 +166,7 @@ const MARKER = /<!--features:rows:([a-z0-9-]+)-->/g;
  *  and the page would ship a table with no rows. */
 export function expandFeatureRows(html, data = loadFeatures()) {
   const used = new Map();
+  html = html.replace('<!--features:overview-->', () => overviewHtml(data));
   const out = html.replace(MARKER, (whole, group) => {
     if (!data.groups.includes(group)) throw new Error(`features: marker for unknown group "${group}"`);
     used.set(group, (used.get(group) || 0) + 1);

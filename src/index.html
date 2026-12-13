@@ -587,7 +587,18 @@
      at its own height. Nothing is clamped: the cadence card's details exist
      nowhere else on the site. Inside a card the order is play → line → sensor
      (visual order only; the button's accessible name is unchanged). */
-  .voice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px;align-items:start}
+  /* Illustrations (2026-12-14): text-free SVGs in assets/illus-*.svg, so one
+     file serves all six languages. Decorative: the cards and chips beside
+     them carry the words. The two wide ones need the desktop column grid
+     they line up with, so they step aside where that grid stacks. */
+  .illus{display:block;width:100%;height:auto;margin:40px auto 0}
+  .illus-flow+.cards{margin-top:14px}
+  .illus-cues{margin-top:34px}
+  .illus-cues+.voice-grid{margin-top:10px}
+  .illus-priv{width:min(380px,82%);margin:0 auto 14px}
+  @media(max-width:820px){.illus-flow{display:none}.illus-flow+.cards{margin-top:44px}}
+  @media(max-width:560px){.illus-cues{display:none}.illus-cues+.voice-grid{margin-top:40px}}
+  .voice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px;align-items:stretch}
   @media(max-width:560px){.voice-grid{grid-template-columns:minmax(0,1fr)}}
   .vchip{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;font:inherit;color:inherit;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;text-align:left}
   .vchip>span{display:block}
@@ -640,6 +651,13 @@
 
   /* start steps */
   .steps-h{margin-top:56px;font-size:22px;font-weight:800;letter-spacing:-.01em}
+  /* Spot illustrations (2026-12-14, 2차): text-free, one file for all six
+     languages, decorative (alt=""). */
+  #after .tiles{align-items:stretch}
+  #after .tile .tg{display:block;width:120px;height:56px;margin:-2px 0 14px}
+  .paths a .pg{display:block;width:44px;height:44px;margin-bottom:12px}
+  .step .sg{display:block;width:36px;height:36px;margin-bottom:10px}
+  @media(min-width:821px){.step:not(:last-child)::after{content:"";position:absolute;top:39px;right:-17px;width:18px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--green),var(--cyan));opacity:.7}}
   .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
   @media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
   .step{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
@@ -1304,10 +1322,10 @@
 <h2 id="paths-h" data-i18n="n.paths.h2">나는 어떤 러너일까요</h2>
 <p class="sub" data-i18n="n.paths.sub">지금의 나와 가장 가까운 걸 고르세요. 필요한 설명으로 바로 안내해 드릴게요.</p>
 <div class="paths">
-<a href="#today"><b data-i18n="n.paths.c1h">이제 막 달리기 시작했어요</b><span data-i18n="n.paths.c1p">오늘 뛸지 쉴지부터 정해 드려요. 수면·HRV·안정시 심박을 읽고 내리는 오늘의 결정.</span></a>
-<a href="#live"><b data-i18n="n.paths.c2h">꾸준히 달리는데 코치가 없어요</b><span data-i18n="n.paths.c2p">달리는 동안 페이스·언덕·자세를 목소리로 짚어 주는 코칭.</span></a>
-<a href="#race"><b data-i18n="n.paths.c3h">대회를 준비하고 있어요</b><span data-i18n="n.paths.c3p">완주 예측과 구간 페이스 전략, 대회 날 날씨까지 넣은 계산.</span></a>
-<a href="#after"><b data-i18n="n.paths.c4h">기록을 줄이고 싶어요</b><span data-i18n="n.paths.c4p">젖산 역치, 강도 분포, 지구력 훈련량. 구독 지표가 무엇을 재는지 보기.</span></a>
+<a href="#today"><img class="pg" src="assets/spot-path-1.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async"/><b data-i18n="n.paths.c1h">이제 막 달리기 시작했어요</b><span data-i18n="n.paths.c1p">오늘 뛸지 쉴지부터 정해 드려요. 수면·HRV·안정시 심박을 읽고 내리는 오늘의 결정.</span></a>
+<a href="#live"><img class="pg" src="assets/spot-path-2.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async"/><b data-i18n="n.paths.c2h">꾸준히 달리는데 코치가 없어요</b><span data-i18n="n.paths.c2p">달리는 동안 페이스·언덕·자세를 목소리로 짚어 주는 코칭.</span></a>
+<a href="#race"><img class="pg" src="assets/spot-path-3.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async"/><b data-i18n="n.paths.c3h">대회를 준비하고 있어요</b><span data-i18n="n.paths.c3p">완주 예측과 구간 페이스 전략, 대회 날 날씨까지 넣은 계산.</span></a>
+<a href="#after"><img class="pg" src="assets/spot-path-4.svg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async"/><b data-i18n="n.paths.c4h">기록을 줄이고 싶어요</b><span data-i18n="n.paths.c4p">젖산 역치, 강도 분포, 지구력 훈련량. 구독 지표가 무엇을 재는지 보기.</span></a>
 </div>
 <div class="pathjump">
 <a href="#price" data-i18n="n.paths.j1">가격부터 볼게요</a>
@@ -1321,7 +1339,8 @@
 <section id="why" aria-labelledby="why-h">
 <div class="wrap">
 <h2 id="why-h" class="reveal" data-i18n="n.why.h2">러닝 시계를<br/>또 살 필요는 없어요</h2>
-<p class="sub reveal" data-i18n="n.why.sub">훈련 부하나 회복 시간을 보려면 가민, 코로스 같은 전용 시계가 있어야 한다고들 하죠. 그런데 그 계산에 필요한 센서는 이미 손목 위 애플워치에 다 들어 있어요.</p>
+<p class="sub reveal" data-i18n="n.why.sub">훈련 부하나 회복 시간을 보려면 러닝 전용 시계가 있어야 한다고들 하죠. 그런데 그 계산은 애플워치가 이미 모으고 있는 데이터로 다 할 수 있어요.</p>
+<img class="illus illus-flow reveal" src="assets/illus-sensors.svg" alt="" aria-hidden="true" width="1032" height="130" loading="lazy" decoding="async"/>
 <div class="cards">
 <div class="card reveal"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-wrist"/></svg></span><h3 data-i18n="n.why.c1h">센서는 이미 손목에</h3><p data-i18n="n.why.c1p">심박, GPS, 케이던스, 고도. 모델에 따라 접지 시간과 수직 진폭까지 잽니다.</p></div>
 <div class="card reveal"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-formula"/></svg></span><h3 data-i18n="n.why.c2h">스포츠과학 계산식에, 내 기록을 더해</h3><p data-i18n="n.why.c2p">훈련 부하와 역치는 스포츠과학 연구의 계산식으로, 회복 시간은 그 값을 바탕으로 추정합니다. 기준은 모두 내 심박과 기록에 맞춰지고, 계산은 워치와 아이폰 안에서 돕니다.</p></div>
@@ -1382,19 +1401,20 @@
 <h2 id="live-h" class="reveal" data-i18n="n.live.h2">필요한 말만,<br/>필요한 순간에</h2>
 <p class="sub reveal" data-i18n="n.live.sub">아래 안내마다 센서가 잡은 이유가 있어요. 눌러서 실제 안내를 들어 보세요.</p>
 <p class="honest reveal" data-i18n="n.live.siri">"시리야, 런비스에서 러닝 시작"이라고 말하면 러닝 시작 화면이 바로 열려요. 6개 언어 모두 됩니다.</p>
+<img class="illus illus-cues reveal" src="assets/illus-cues.svg" alt="" aria-hidden="true" width="1032" height="220" loading="lazy" decoding="async"/>
 <div class="voice-grid reveal">
 <button class="vchip" type="button" aria-pressed="false" data-say="목표보다 25초 빠릅니다"><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc1s" data-i18n="n.vc1.sensor">목표보다 20초 이상 벗어난 상태가 20초 넘게 이어질 때</span></span><span class="play" id="vc1p"><span data-i18n="n.vc1.play">페이스</span> <span class="pill free" data-i18n="n.pill.free">무료</span></span><span class="line" id="vc1l" data-i18n="n.vc1.line">"목표보다 25초 빠릅니다"</span></button>
 <button class="vchip" type="button" aria-pressed="false" data-say="300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc2s" data-i18n="n.vc2.sensor">코스의 고도를 미리 읽어요. 자주 달리는 길이면 500m쯤 달렸을 때 알아보고 언덕을 예고합니다</span></span><span class="play" id="vc2p"><span data-i18n="n.vc2.play">언덕 예고</span> <span class="pill free" data-i18n="n.pill.free">무료</span></span><span class="line" id="vc2l" data-i18n="n.vc2.line">"300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트."</span></button>
-<button class="vchip" type="button" aria-pressed="false" data-say="케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc3s" data-i18n="n.vc3.sensor">보폭 안내 · 평지에서 일정한 페이스로 달릴 때만 봐요. 케이던스가 분당 130~160보이면서 내 평소보다 5% 낮은 상태가 30초 이어지면 말하고, 접지 시간이 300ms를 넘거나 수직 진폭이 커져도 같은 안내를 해요(이 둘은 케이던스 범위와 무관). 출발 6분 뒤부터, 러닝 한 번에 2번까지. 설정의 ‘자세’ 항목 하나로 이 안내와 폼 안내를 함께 켜고 끕니다.</span></span><span class="play" id="vc3p"><span data-i18n="n.vc3.play">보폭</span> <span class="pill pro" data-i18n="n.pill.pro">구독</span></span><span class="line" id="vc3l" data-i18n="n.vc3.line">"케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요."</span></button>
-<button class="vchip" type="button" aria-pressed="false" data-say="심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc4s" data-i18n="n.vc4.sensor">걸으며 회복하는 동안 심박존이 한 칸 내려올 때 · 화면엔 '존 3', 워치는 '존 쓰리'로 읽어요. 한국어 음성이 '존 일'과 '존 이'를 헷갈리게 들려서 숫자만 영어로 말합니다</span></span><span class="play" id="vc4p"><span data-i18n="n.vc4.play">회복</span> <span class="pill pro" data-i18n="n.pill.pro">구독</span></span><span class="line" id="vc4l" data-i18n="n.vc4.line">"심박이 존 3까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."</span></button>
+<button class="vchip" type="button" aria-pressed="false" data-say="케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc3s" data-i18n="n.vc3.sensor">보폭 안내 · 평지에서 일정한 페이스로 달릴 때만 봐요. 케이던스가 분당 130~160보이면서 이번 러닝 초반(3~4분 무렵)보다 5% 낮은 상태가 30초 이어지면 말하고, 접지 시간이 300ms를 넘거나 수직 진폭이 커진 상태가 12초 이어져도 같은 안내를 해요(이 둘은 160 상한과 무관, 130 아래 걷기에는 나오지 않아요). 출발 6분 뒤부터, 러닝 한 번에 2번까지. 설정의 ‘자세’ 항목 하나로 이 안내와 폼 안내를 함께 켜고 끕니다.</span></span><span class="play" id="vc3p"><span data-i18n="n.vc3.play">보폭</span> <span class="pill pro" data-i18n="n.pill.pro">구독</span></span><span class="line" id="vc3l" data-i18n="n.vc3.line">"케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요."</span></button>
+<button class="vchip" type="button" aria-pressed="false" data-say="심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc4s" data-i18n="n.vc4.sensor">플랜 없이 달리다 걸으며 회복하는 동안 심박존이 한 칸 내려올 때 · 화면엔 '존 3', 워치는 '존 쓰리'로 읽어요. 한국어 음성이 '존 일'과 '존 이'를 헷갈리게 들려서 숫자만 영어로 말합니다</span></span><span class="play" id="vc4p"><span data-i18n="n.vc4.play">회복</span> <span class="pill pro" data-i18n="n.pill.pro">구독</span></span><span class="line" id="vc4l" data-i18n="n.vc4.line">"심박이 존 3까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."</span></button>
 </div>
 <p class="sr-only" id="voiceStatus" role="status" aria-live="polite"></p>
 <h3 class="steps-h reveal"><span data-i18n="n.steps.h">출발 버튼은 한 번이면 돼요</span><span class="pill free" data-i18n="n.pill.free">무료</span></h3>
 <p class="honest reveal" style="margin-top:8px" data-i18n="n.steps.note">화면, 타이머, 자동 시작은 무료예요. 코치가 목소리로 함께 진행하는 부분이 구독입니다.</p>
 <div class="steps reveal">
-<div class="step"><div class="sn">1</div><h4 data-i18n="n.step1h">날씨 브리핑</h4><p class="q" data-i18n="n.step1q">"현재 기온 26도, 습도 78퍼센트입니다. 덥고 습해서 땀 증발이 잘 안 되는 날이에요."</p><p data-i18n="n.step1p">지금 있는 동네의 실시간 날씨로 알려 드려요.</p></div>
-<div class="step"><div class="sn">2</div><h4 data-i18n="n.step2h">준비운동</h4><p class="q" data-i18n="n.step2q">"목 돌리기, 20초. 반대 방향으로. 셋, 둘, 하나."</p><p data-i18n="n.step2p">단계별 타이머가 이끌고, 구독하면 코치 목소리로 함께 세어 줘요.</p></div>
-<div class="step"><div class="sn">3</div><h4 data-i18n="n.step3h">그냥 달리세요</h4><p class="q" data-i18n="n.step3q">"달리기 시작하셨네요. 기록 시작합니다."</p><p data-i18n="n.step3p">손목에서 달리기 리듬이 잡히면 알아서 기록을 시작해요.</p></div>
+<div class="step"><div class="sn">1</div><img class="sg" src="assets/spot-step-1.svg" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async"/><h4 data-i18n="n.step1h">날씨 브리핑</h4><p class="q" data-i18n="n.step1q">"현재 기온 26도, 습도 78퍼센트입니다. 덥고 습해서 땀 증발이 잘 안 되는 날이에요."</p><p data-i18n="n.step1p">지금 있는 동네의 실시간 날씨로 알려 드려요.</p></div>
+<div class="step"><div class="sn">2</div><img class="sg" src="assets/spot-step-2.svg" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async"/><h4 data-i18n="n.step2h">준비운동</h4><p class="q" data-i18n="n.step2q">"목 돌리기, 20초. 반대 방향으로. 셋, 둘, 하나."</p><p data-i18n="n.step2p">단계별 타이머가 이끌고, 구독하면 코치 목소리로 함께 세어 줘요.</p></div>
+<div class="step"><div class="sn">3</div><img class="sg" src="assets/spot-step-3.svg" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async"/><h4 data-i18n="n.step3h">그냥 달리세요</h4><p class="q" data-i18n="n.step3q">"달리기 시작하셨네요. 기록 시작합니다."</p><p data-i18n="n.step3p">손목에서 달리기 리듬이 잡히면 알아서 기록을 시작해요.</p></div>
 </div>
 <p class="reveal" style="text-align:center;margin-top:34px"><a class="btn ghost" data-i18n="n.live.demo" href="run.html">5km 데모에서 코치가 언제 말하고 언제 조용한지 들어 보기</a></p>
 </div>
@@ -1406,18 +1426,18 @@
 <h2 id="after-h" class="reveal" data-i18n="n.after.h2">달리고 나면<br/>숫자보다 이유가 보여요</h2>
 <p class="sub reveal" data-i18n="n.after.sub">구간 기록, 심박존, 러닝 다이내믹스, 한 줄 코칭은 무료예요. 구독하면 러닝 도중 가장 빨랐던 구간을 찾아 주는 코치 기록 레이더, 젖산 역치 추정, 이번 주 거리 예산까지 볼 수 있어요.</p>
 <div class="tiles">
-<div class="tile reveal"><h3><span data-i18n="n.after.t1">운동 상세 리포트</span><span class="pill free" data-i18n="n.pill.free">무료</span></h3><p data-i18n="n.after.t1p">구간별 페이스, 심박존 분포, 케이던스와 접지 시간 평균, 그리고 이번 러닝에 대한 코치의 한 줄.</p></div>
-<div class="tile reveal"><h3><span data-i18n="n.after.t2">몸·러닝 리포트</span><span class="pill free" data-i18n="n.pill.free">무료</span></h3><p data-i18n="n.after.t2p">준비도, 수면, HRV, 안정시 심박, VO₂max. 누르면 추세 차트와 내 28일 평소 범위가 펼쳐져요. 같은 화면의 심층 분석 8가지는 구독이에요.</p></div>
-<div class="tile reveal"><h3><span data-i18n="n.after.t3">코치 기록 레이더 (구간 최속 · 최근 90일)</span><span class="pill pro" data-i18n="n.pill.pro">구독</span></h3><p data-i18n="n.after.t3p">완주 기록이 아니라, 러닝 도중 가장 빨랐던 1K·5K·10K·하프 구간을 최근 90일 기록에서 골라냅니다(경로가 없는 러닝은 평균 페이스로 환산). 지난 기록과 얼마나 차이 나는지도 함께 보여 줘요.</p></div>
+<div class="tile reveal"><img class="tg" src="assets/spot-after-1.svg" alt="" aria-hidden="true" width="120" height="56" loading="lazy" decoding="async"/><h3><span data-i18n="n.after.t1">운동 상세 리포트</span><span class="pill free" data-i18n="n.pill.free">무료</span></h3><p data-i18n="n.after.t1p">구간별 페이스, 심박존 분포, 케이던스와 접지 시간 평균, 그리고 이번 러닝에 대한 코치의 한 줄.</p></div>
+<div class="tile reveal"><img class="tg" src="assets/spot-after-2.svg" alt="" aria-hidden="true" width="120" height="56" loading="lazy" decoding="async"/><h3><span data-i18n="n.after.t2">몸·러닝 리포트</span><span class="pill free" data-i18n="n.pill.free">무료</span></h3><p data-i18n="n.after.t2p">준비도, 수면, HRV, 안정시 심박, VO₂max. 누르면 추세 차트와 내 28일 평소 범위가 펼쳐져요. 같은 화면의 심층 분석 8가지는 구독이에요.</p></div>
+<div class="tile reveal"><img class="tg" src="assets/spot-after-3.svg" alt="" aria-hidden="true" width="120" height="56" loading="lazy" decoding="async"/><h3><span data-i18n="n.after.t3">코치 기록 레이더 (구간 최속 · 최근 90일)</span><span class="pill pro" data-i18n="n.pill.pro">구독</span></h3><p data-i18n="n.after.t3p">완주 기록이 아니라, 러닝 도중 가장 빨랐던 1K·5K·10K·하프 구간을 최근 90일 기록에서 골라냅니다(경로가 없는 러닝은 평균 페이스로 환산). 지난 기록과 얼마나 차이 나는지도 함께 보여 줘요.</p></div>
 <!-- The fallback chain (30 min → 20 min → three whole runs) is a spec, not
      landing copy: five sibling tiles run one or two sentences and this one ran
      a four-clause, three-branch conditional. Folded behind the same <details
      class="gate"> the price card already uses for exactly this kind of text —
      a closed <details> is still in the DOM for crawlers and for Ctrl+F. -->
-<div class="tile reveal"><h3><span data-i18n="n.after.t4">젖산 역치 추정</span><span class="pill pro" data-i18n="n.pill.pro">구독</span></h3><p data-i18n="n.after.t4p">최근 90일 러닝에서 최대심박 85% 이상으로 버틴 30분 최고 구간을 2번 이상 찾아 역치 페이스와 심박을 추정해요. 최대심박을 입력하지 않았으면 나이로 추정한 값이나 기록된 최고 심박을 기준으로 씁니다.</p>
+<div class="tile reveal"><img class="tg" src="assets/spot-after-4.svg" alt="" aria-hidden="true" width="120" height="56" loading="lazy" decoding="async"/><h3><span data-i18n="n.after.t4">젖산 역치 추정</span><span class="pill pro" data-i18n="n.pill.pro">구독</span></h3><p data-i18n="n.after.t4p">최근 90일 러닝에서 최대심박 85% 이상으로 버틴 30분 최고 구간을 2번 이상 찾아 역치 페이스와 심박을 추정해요. 최대심박을 입력하지 않았으면 나이로 추정한 값이나 기록된 최고 심박을 기준으로 씁니다.</p>
 <details class="gate"><summary data-i18n="n.after.t4h">30분 구간이 없으면요?</summary><p data-i18n="n.after.t4g">30분 구간이 없으면 20분 구간으로 계산해요. 그것도 없으면 평균 심박이 최대심박 85% 이상인 20분 넘는 러닝 세 번을 30분 구간과 같은 척도로 환산해 추정해요. 어느 방법으로 계산했는지는 화면에 항상 표시됩니다.</p></details></div>
-<div class="tile reveal"><h3><span data-i18n="n.after.t5">코치 브레이크</span><span class="pill pro" data-i18n="n.pill.pro">구독</span></h3><p data-i18n="n.after.t5p">최근 4주 훈련량으로 이번 주 거리 예산을 잡아요. 통증이 있다고 답하면 그 예산을 줄입니다.</p></div>
-<div class="tile reveal"><h3><span data-i18n="n.after.t6">런비스 체력 지수</span><span class="pill pro" data-i18n="n.pill.pro">구독</span></h3><p data-i18n="n.after.t6p">구간 최속에서 거꾸로 계산한 체력 지수를 숫자로 보여 주고, 애플워치의 VO₂max와 나란히 비교해요. 5K부터 풀코스까지 예상 기록은 같은 식으로 무료 화면에도 나와요.</p></div>
+<div class="tile reveal"><img class="tg" src="assets/spot-after-5.svg" alt="" aria-hidden="true" width="120" height="56" loading="lazy" decoding="async"/><h3><span data-i18n="n.after.t5">코치 브레이크</span><span class="pill pro" data-i18n="n.pill.pro">구독</span></h3><p data-i18n="n.after.t5p">최근 4주 훈련량으로 이번 주 거리 예산을 잡아요. 통증이 있다고 답하면 그 예산을 줄입니다.</p></div>
+<div class="tile reveal"><img class="tg" src="assets/spot-after-6.svg" alt="" aria-hidden="true" width="120" height="56" loading="lazy" decoding="async"/><h3><span data-i18n="n.after.t6">런비스 체력 지수</span><span class="pill pro" data-i18n="n.pill.pro">구독</span></h3><p data-i18n="n.after.t6p">구간 최속에서 거꾸로 계산한 체력 지수를 숫자로 보여 주고, 애플워치의 VO₂max와 나란히 비교해요. 5K부터 풀코스까지 예상 기록은 같은 식으로 무료 화면에도 나와요.</p></div>
 </div>
 <p class="honest reveal" data-i18n="n.after.honest"><b>추정값은 '추정'이라고 밝힙니다.</b> 근거가 부족하면 "학습 중"으로 남겨 둬요. 근거가 약하다고 본 지표와 등급은 점검하면서 덜어 냈습니다.</p>
 <div class="row flip">
@@ -1502,6 +1522,7 @@
 <!-- PRIVACY -->
 <section id="privacy" aria-labelledby="privacy-h">
 <div class="wrap">
+<img class="illus illus-priv reveal" src="assets/illus-privacy.svg" alt="" aria-hidden="true" width="440" height="270" loading="lazy" decoding="async"/>
 <h2 id="privacy-h" class="big reveal" data-i18n="n.priv.big">계정도, 서버도 없어서<br/>터널에서도 코치가 말해요.</h2>
 <p class="reveal"><span data-i18n="n.priv.p">기록과 분석, 코칭은 모두 워치와 아이폰 안에서 끝나고, 런비스는 운동·건강 기록을 어디에도 올리지 않아요. 바깥과 주고받는 건 다음과 같아요. 날씨·코스 예보에는 약 1km, 기록 목록의 동네 이름에는 출발 지점을 약 100m 단위로 반올림한 좌표를, 지금 있는 곳의 동네 이름과 코스 자동 생성에는 현재 좌표를 그대로 Apple에 보내요. 지도는 화면에 보이는 지역만큼 Apple 지도에서 받아 오고, 결제는 App Store가 맡아요. 공개 코스·신발 목록은 내려받기만 하고, 러닝화 검색 페이지는 앱이 한국어일 때 아이폰 신발 화면에서 직접 눌러야 열려요. 무엇이 어디로 가는지는 여기 정리해 두었어요.</span> <a href="privacy.html" data-i18n="n.priv.link">개인정보처리방침</a></p>
 </div>

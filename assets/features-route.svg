@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_1" data-name="레이어 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1072 60">
+  <defs>
+    <linearGradient id="_무제_그라디언트" data-name="무제 그라디언트" x1="0" y1="32" x2="1072" y2="32" gradientTransform="translate(0 62) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3ddc84"/>
+      <stop offset="1" stop-color="#4ccbd9"/>
+    </linearGradient>
+    <radialGradient id="_무제_그라디언트_2" data-name="무제 그라디언트 2" cx="24.07" cy="533.91" fx="24.07" fy="533.91" r=".5" gradientTransform="translate(-1332 29929) scale(56 -56)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3ddc84" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#3ddc84" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="_무제_그라디언트_3" data-name="무제 그라디언트 3" cx="24.07" cy="533.91" fx="24.07" fy="533.91" r=".5" gradientTransform="translate(-1059 29929) scale(56 -56)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3ddc84" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#3ddc84" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="_무제_그라디언트_4" data-name="무제 그라디언트 4" cx="24.07" cy="533.91" fx="24.07" fy="533.91" r=".5" gradientTransform="translate(-786 29929) scale(56 -56)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4ccbd9" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#4ccbd9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="_무제_그라디언트_5" data-name="무제 그라디언트 5" cx="24.07" cy="533.91" fx="24.07" fy="533.91" r=".5" gradientTransform="translate(-513 29929) scale(56 -56)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4ccbd9" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#4ccbd9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path id="route-shadow" d="M16,30c94,0,124-18,184-16s50,16,89,16c91,0,121,18,181,16s50-16,92-16c88,0,128-18,188-16s50,16,85,16c85,0,125,14,175,12s30-12,40-12" fill="none" stroke="rgba(61, 220, 132, .14)" stroke-linecap="round" stroke-width="12"/>
+  <path id="route-line" d="M16,30c94,0,124-18,184-16s50,16,89,16c91,0,121,18,181,16s50-16,92-16c88,0,128-18,188-16s50,16,85,16c85,0,125,14,175,12s30-12,40-12" fill="none" stroke="url(#_무제_그라디언트)" stroke-linecap="round" stroke-width="2.5"/>
+  <g id="glows">
+    <circle cx="16" cy="30" r="28" fill="url(#_무제_그라디언트_2)"/>
+    <circle cx="289" cy="30" r="28" fill="url(#_무제_그라디언트_3)"/>
+    <circle cx="562" cy="30" r="28" fill="url(#_무제_그라디언트_4)"/>
+    <circle cx="835" cy="30" r="28" fill="url(#_무제_그라디언트_5)"/>
+  </g>
+  <path id="ecg" d="M452,45h22l8-14,10,27,10-36,10,30,8-6,20-6" fill="none" stroke="#ff7a6b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <g id="finish">
+    <path d="M1050,30V4" stroke="#4ccbd9" stroke-linecap="round" stroke-width="2"/>
+    <path d="M1050,4l18,5-18,6V4Z" fill="#4ccbd9"/>
+  </g>
+</svg>
