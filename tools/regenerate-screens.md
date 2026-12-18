@@ -191,6 +191,26 @@ v3에서 화면 구성과 이동 경로가 바뀌어 아래 옛 좌표 메모 �
 주의: Apple 베젤은 "무수정 사용" 조건 — 앱 화면을 스크린 영역에 넣는 것은 허용된 용도,
 회전·기울임·색변경 금지. https://developer.apple.com/app-store/marketing/guidelines/
 
+### 워치 밴드·케이스 바꾸기 (2026-12-18: 울트라 4 블랙 티타늄 + 트랜스루센트 블랙 오션 밴드)
+위 3~4단계는 2025년 최초 제작 기록이다. 지금 워치 프레임은 이렇게 만든다:
+1. 베젤 받기: https://devimages-cdn.apple.com/design/resources/download/Bezel-Apple-Watch-Ultra-4-2026.dmg
+   (41.5 MB, 열 때 Apple Design Resources 라이선스 동의 필요 — **동의는 사람이 결정**한다. repo 에 커밋 금지.)
+   들어 있는 조합 6종: Black + Ocean Band Translucent Black / Natural + Ocean Band Translucent Gray /
+   Black·Natural + Alpine Loop / Black·Natural + Trail Loop. 케이스·밴드 짝은 애플이 정한 그대로만 쓴다.
+2. `python3 tools/make_watch_donor.py "<받은 PNG>" [<한국어 히어로 화면 PNG>]`
+   → `tools/bezel-donors/framed-watch-hero.png`(도너) + `watch-glass-mask.png`(유리 모양).
+   베젤은 620×940, 화면 구멍 422×514 이고, 구멍이 캔버스 480×768 의 (79,178)–(404,574) 에 오게
+   0.77배로 놓는다 — 화면 위치·크기가 예전과 같아 페이지 배치는 그대로다(밴드만 캔버스 끝보다 조금 짧다).
+3. `SHOTS_DIR=<캡처 폴더> python3 tools/composite_lang.py` → `python3 tools/encode_shots.py`.
+   원본 캡처가 없으면 기존 `assets/framed-watch-*.png` 에서 화면 상자 (79,178,404,574) 를 잘라
+   `w-<화면>.<언어>.png` 로 두면 된다(2026-12-18에 6종×6개 언어를 이렇게 옮겼다 — 새 유리 구멍이
+   옛 둥근 사각형 안에 다 들어가는 것은 확인했다).
+- 워치 PNG8 은 `png8_smooth`(불투명부 median-cut 224색 + 외곽선 32색)로 줄인다. FASTOCTREE 는
+  어두운 반투명 밴드를 붉은 얼룩으로 만들었다. PNG·WebP 는 한 장 75~87 KB(예전 37~50 KB),
+  브라우저가 실제로 받는 AVIF 는 16~22 KB 로 예전보다 조금 작다.
+- 밴드 고른 이유: 민트색 밴드가 화면 속 그린과 겹쳐 시선을 가져갔다(동호님 지적). 배경이 거의
+  검정이라 블랙 케이스는 윤곽이 약해지지만 화면이 유일한 밝은 면이 된다.
+
 ## 지도 화면 (shotMap) 별도 파이프라인
 GPS 지도 화면은 SVG가 아니라 실지도 합성: `tools/fetch_map.py`(OSM 타일 25장
 스티치+다크 처리, 여의도 한강공원 — 개인 위치 아님) → `tools/draw_route.py`

@@ -1416,6 +1416,25 @@
 <div class="step"><div class="sn">2</div><img class="sg" src="assets/spot-step-2.svg" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async"/><h4 data-i18n="n.step2h">준비운동</h4><p class="q" data-i18n="n.step2q">"목 돌리기, 20초. 반대 방향으로. 셋, 둘, 하나."</p><p data-i18n="n.step2p">단계별 타이머가 이끌고, 구독하면 코치 목소리로 함께 세어 줘요.</p></div>
 <div class="step"><div class="sn">3</div><img class="sg" src="assets/spot-step-3.svg" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async"/><h4 data-i18n="n.step3h">그냥 달리세요</h4><p class="q" data-i18n="n.step3q">"달리기 시작하셨네요. 기록 시작합니다."</p><p data-i18n="n.step3p">손목에서 달리기 리듬이 잡히면 알아서 기록을 시작해요.</p></div>
 </div>
+<!-- 출발 전에 정해 두는 두 가지(2026-12-18): 아이폰 설정의 '워치 시작 화면' + 워치 준비 완료 화면의
+     '오늘 얼마나 달리세요?'(고르면 절반 지점 안내). #today 의 행(.row + .watch3)과 같은 틀을 그대로 쓴다 —
+     새 CSS 없음. 캡처는 tools/watch-capture.md 8절(워치는 DEBUG 실행 옵션, 아이폰은 설정 화면).
+     무료/구독 배지는 붙이지 않았다: 절반 지점 안내의 경계는 동호님 결정 사항이다. -->
+<div class="row" style="margin-top:64px">
+<div class="frame"><picture><source srcset="assets/framed-phone-startscreen.avif" type="image/avif"/><source srcset="assets/framed-phone-startscreen.webp" type="image/webp"/><img alt="iPhone 설정 — '워치 시작 화면' 선택 목록: 기본(페이스·거리), 페이스 상세, 심박수(선택됨), 심박존, 러닝 다이내믹스, 고도, 전체 상세, 지도, 완주 예상" data-i18n-attr="alt:alt.phone.startscreen" loading="lazy" src="assets/framed-phone-startscreen.png" data-shot="framed-phone-startscreen" width="640" height="1308" decoding="async"/></picture></div>
+<div class="desc reveal">
+<h3 data-i18n="n.setup.h3">출발 전에 정해 두는 두 가지</h3>
+<p data-i18n="n.setup.p">운동을 시작하면 워치가 먼저 보여 줄 화면은 아이폰 설정의 '워치 시작 화면'에서 고릅니다. 준비운동이 끝나면 워치가 "오늘 얼마나 달리세요?" 하고 묻고, 고른 거리나 시간의 절반에서 알려 줘요.</p>
+<ul>
+<li data-i18n="n.setup.l1">시작 화면은 기본(페이스·거리), 심박수, 지도 같은 화면 중에서 골라요. 달리는 동안에는 크라운으로 다른 화면도 넘길 수 있어요</li>
+<li data-i18n="n.setup.l2">거리나 시간은 칸을 눌러 고르고, '말로 입력'을 누르면 "5킬로", "30분"처럼 말해서 넣을 수도 있어요</li>
+<li data-i18n="n.setup.l3">5km를 고르면 2.5km에서, 30분을 고르면 15분에서 진동과 음성으로 절반 지점을 알려 줘요. 고르지 않고 바로 달려도 됩니다</li>
+</ul>
+</div>
+</div>
+<div class="watch3">
+<div class="w3"><div class="frame"><picture><source srcset="assets/framed-watch-goal.avif" type="image/avif"/><source srcset="assets/framed-watch-goal.webp" type="image/webp"/><img alt="Apple Watch Ultra — Runvis 준비 완료 화면: '오늘 얼마나 달리세요?' 아래에 거리 칸(3·5·7 km)과 시간 칸(20·30·40분), 30분이 선택돼 '15분 지점에서 알려 드려요'라고 나오고 그 아래 '말로 입력' 버튼" data-i18n-attr="alt:alt.watch.goal" loading="lazy" src="assets/framed-watch-goal.png" data-shot="framed-watch-goal" width="480" height="768" decoding="async"/></picture></div><b class="reveal" data-i18n="n.setup.w1">오늘 얼마나 달리세요?</b><span class="reveal" data-i18n="n.setup.w1p">준비운동이 끝나면 워치가 물어봐요. 30분을 고르면 15분 지점에서 알려 줍니다.</span></div>
+</div>
 <p class="reveal" style="text-align:center;margin-top:34px"><a class="btn ghost" data-i18n="n.live.demo" href="run.html">5km 데모에서 코치가 언제 말하고 언제 조용한지 들어 보기</a></p>
 </div>
 </section>

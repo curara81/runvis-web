@@ -55,6 +55,8 @@ export const SHOTS = new Set([
   'framed-phone-plan', 'framed-phone-race',
   'framed-watch-hero',
   'framed-watch-pace', 'framed-watch-hr', 'framed-watch-map',
+  // 2026-12-18: 아이폰 설정의 '워치 시작 화면' · 워치 준비 완료 화면의 목표 고르기
+  'framed-phone-startscreen', 'framed-watch-goal',
 ]);
 
 /** Markets whose hero loop has its own runner (assets/hero-loop.<code>.mp4/.webm

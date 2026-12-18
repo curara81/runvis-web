@@ -66,7 +66,7 @@ watchOS 시뮬레이터. Ultra 시뮬레이터는 없다). 화면 **208×248pt**
 ## 6. 합성·인코딩
     SHOTS_DIR=<캡처 폴더> python3 tools/composite_lang.py
     python3 tools/encode_shots.py
-`composite_lang.py` 는 `tools/bezel-donors/` 의 Ultra 베젤 유리에 캡처를 칠한다. 46mm 캡처는
+`composite_lang.py` 는 `tools/bezel-donors/` 의 Ultra 베젤 유리에 캡처를 칠한다(2026-12-18부터 울트라 4 블랙 + 트랜스루센트 블랙 오션 밴드, 유리 모양은 `watch-glass-mask.png` — 밴드를 바꾸는 법은 `regenerate-screens.md` 5절 끝). 46mm 캡처는
 화면비(0.839)가 유리(0.821)와 달라 **cover-fit**(높이 맞춤, 좌우 약 4px 잘림)으로 넣는다 —
 `fit()`. 같은 화면비인 아이폰 캡처는 예전 경로 그대로라 바이트가 같다.
 캡처 폴더에 폰 파일(`dash.ko.png` 등)이 있으면 폰 프레임도 다시 만드니, 워치만 만들 땐 `w-*.png` 만 둔다.
@@ -75,3 +75,19 @@ watchOS 시뮬레이터. Ultra 시뮬레이터는 없다). 화면 **208×248pt**
 화면 구성이 바뀌었으면 `t-*.js`의 `alt.watch.*` 6개 언어를 맞추고,
 `node tools/sync-inline.mjs && node tools/prerender.mjs && node tools/check-content.mjs`.
 `SHOTS`(i18n-lib.mjs)와 `i18n.js`의 `SHOTS` 는 같이 유지한다.
+
+## 8. 출발 전 두 장 — `goal`(워치) · `startscreen`(아이폰) (2026-12-18)
+홈 '달리는 동안'의 "출발 전에 정해 두는 두 가지" 블록에 쓰는 캡처다.
+- **`w-goal.<lang>.png`** — 준비운동 완료 화면의 '오늘 얼마나 달리세요?'(30분 선택 → '15분 지점에서 알려 드려요').
+  준비운동 7단계를 손으로 넘기지 않게 DEBUG 실행 옵션을 쓴다(앱 `DashboardView`·`WarmupView` 의 `#if DEBUG`):
+
+      SIMCTL_CHILD_RUNVIS_SHOT_SCREEN=warmup-goal xcrun simctl launch <워치 UDID> com.curara.SportsDashboard.watchkitapp \
+        -AppleLanguages "(<lang>)" -AppleLocale <locale>
+
+  준비운동 화면이 완료 상태로 뜨고 1.5초 뒤 목표 고르기 자리로 스크롤된다. 3초쯤 기다렸다 `simctl io … screenshot`.
+  영어(en_US)는 마일 칸(2·3·5 mi)이 나온다 — 문구(`n.setup.l2`·`l3`)도 마일 예시다.
+- **`startscreen.<lang>.png`** — 아이폰 설정 → '단위 및 운동 시작' → '워치 시작 화면' 메뉴를 연 상태.
+  실행 옵션이 없다: 홈의 톱니 → 해당 행을 탭해 메뉴를 연 뒤 찍는다. 체크 표시를 '심박수'에 두려면
+  컨테이너 prefs 의 `workoutPinnedScreen` 을 2로 쓰고(2절대로 cfprefsd 를 죽인다) 끝나면 0으로 되돌린다.
+  상태 표시줄은 `simctl status_bar … override --time 9:41`.
+- 합성은 6절 그대로(`PHONE_SCREENS` 의 `startscreen`, `WATCH_SCREENS` 의 `goal`). 이 두 장만 만들 땐 캡처 폴더에 이 12개만 둔다.

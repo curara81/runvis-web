@@ -151,6 +151,7 @@
     'framed-phone-plan': 1, 'framed-phone-race': 1,
     'framed-watch-hero': 1,
     'framed-watch-pace': 1, 'framed-watch-hr': 1, 'framed-watch-map': 1,
+    'framed-phone-startscreen': 1, 'framed-watch-goal': 1,
     'framed-duo-detail': 1
   };
   function applyShots(code) {

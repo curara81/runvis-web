@@ -19,7 +19,11 @@ agree on the same answer:
     Watch    422x514  -> 325x396  at (79, 178)  in the 480x768  frame
     (46 mm captures, 416x496, are cover-fitted into the same box — fit())
 
-The screen mask is a rounded rect, and the top band is re-lightened from the
+Watch (since 2026-12-18): the donor is rebuilt from the bezel by
+tools/make_watch_donor.py, which also writes the glass shape the captures are
+painted through (`watch-glass-mask.png`) — see WATCH below.
+
+The iPhone screen mask is a rounded rect, and the top band is re-lightened from the
 donor afterwards so the bezel's glass-reflection streak (drawn ON TOP of the
 screen in Apple's PNG) survives the repaint. iOS/watchOS draw black there, so
 `max()` can only restore the bezel, never erase app pixels.
@@ -46,11 +50,20 @@ SHOTS = pathlib.Path(os.environ.get(
 # donor frame, screen box (l, t, r, b) in donor pixels, corner radius, top band
 PHONE = dict(donor="framed-phone-dash.png", box=(40, 64, 600, 1282), radius=50,
              lighten_to=106)
+# The watch glass is not a rounded rectangle: the Ultra 4 bezel's display opening
+# is a squircle, far rounder at the corners than radius 58, and a bright page
+# (pace, heart rate, map) painted through a rounded-rect mask would spill onto
+# the black rim. `mask` is the opening itself, written next to the donor by
+# tools/make_watch_donor.py (2026-12-18, black Ultra 4 + Translucent Black Ocean
+# Band). That bezel draws nothing over the glass, so there is no top band to
+# re-lighten either.
 WATCH = dict(donor="framed-watch-hero.png", box=(79, 178, 404, 574), radius=58,
-             lighten_to=200)
+             lighten_to=None, mask="watch-glass-mask.png", palette="smooth")
 
-PHONE_SCREENS = ["dash", "detail", "glance", "plan", "race"]
-WATCH_SCREENS = ["hero", "evidence", "start", "pace", "hr", "map"]
+# startscreen = 아이폰 설정의 '워치 시작 화면' 선택 목록, goal = 워치 준비 완료 화면의 '오늘 얼마나 달리세요?'
+# (2026-12-18, tools/watch-capture.md 8절).
+PHONE_SCREENS = ["dash", "detail", "glance", "plan", "race", "startscreen"]
+WATCH_SCREENS = ["hero", "evidence", "start", "pace", "hr", "map", "goal"]
 # capture-side locale -> site language code (t-*.js / ?lang=). The site calls
 # Traditional Chinese "zh"; the app bundle calls it "zh-Hant".
 LANGS = {"en": "en", "ja": "ja", "es": "es", "zh-Hant": "zh", "de": "de", "ko": ""}
@@ -120,17 +133,64 @@ def compose(shot_path, spec, out_path):
     shot = fit(Image.open(shot_path).convert("RGBA"), r - l, b - t)
     canvas = Image.new("RGBA", donor.size, (0, 0, 0, 255))
     canvas.paste(shot, (l, t))
-    out = Image.composite(canvas, donor, rounded_mask(donor.size, (l, t, r - 1, b - 1),
-                                                      spec["radius"]))
+    if spec.get("mask"):
+        mask = Image.open(DONORS / spec["mask"]).convert("L")
+    else:
+        mask = rounded_mask(donor.size, (l, t, r - 1, b - 1), spec["radius"])
+    out = Image.composite(canvas, donor, mask)
     # Restore bezel detail drawn over the glass (reflection streak). Only the
     # top band, where the OS paints black anyway, so this cannot hide app UI.
-    band = (l, t, r, spec["lighten_to"])
-    out.paste(ImageChops.lighter(out.crop(band), donor.crop(band)), band)
+    if spec.get("lighten_to"):
+        band = (l, t, r, spec["lighten_to"])
+        out.paste(ImageChops.lighter(out.crop(band), donor.crop(band)), band)
     # Ship PNG8 like the Korean originals (58KB, not 300KB): FASTOCTREE is the
     # one PIL quantizer that carries alpha into the palette, which the bezel's
     # anti-aliased outline needs.
-    out.quantize(colors=256, method=Image.FASTOCTREE).save(out_path, optimize=True)
+    if spec.get("palette") == "smooth":
+        png8_smooth(out).save(out_path, optimize=True)
+    else:
+        out.quantize(colors=256, method=Image.FASTOCTREE).save(out_path, optimize=True)
     return out_path.stat().st_size
+
+
+def png8_smooth(im, opaque_colors=224, edge_colors=32):
+    """PNG8 for a frame whose bezel is a dark gradient.
+
+    FASTOCTREE (above) is the only PIL quantizer that keeps alpha, but it splits
+    colour space evenly, and a near-black translucent band next to a saturated
+    screen got a handful of shades — the band came out in reddish blotches
+    (2026-12-18, black Ultra 4). The mint band before it was one flat colour, so
+    it never showed.
+
+    Alpha only matters on the watch's outline, so the two jobs are split: every
+    opaque pixel gets a median-cut palette (which follows where the pixels are,
+    so the band's gradient gets its share), and the few anti-aliased outline
+    pixels get a small FASTOCTREE palette of their own, alpha included. No
+    dithering: it adds noise the AVIF encoder then spends bytes on.
+    """
+    alpha = im.getchannel("A")
+    opaque = alpha.point(lambda a: 255 if a == 255 else 0)
+    rgb = Image.new("RGB", im.size, (0, 0, 0))
+    rgb.paste(im.convert("RGB"), (0, 0), opaque)
+    q = rgb.quantize(colors=opaque_colors, method=Image.MEDIANCUT, dither=Image.Dither.NONE)
+
+    rest = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    rest.paste(im, (0, 0), ImageChops.invert(opaque))
+    e = rest.quantize(colors=edge_colors, method=Image.FASTOCTREE)
+    edge_rgba = e.getpalette("RGBA")
+    n_edge = len(edge_rgba) // 4
+
+    q_idx = Image.frombytes("L", im.size, q.tobytes())
+    e_idx = Image.frombytes("L", im.size, e.tobytes()).point(lambda i: min(255, i + opaque_colors))
+    out = Image.frombytes("P", im.size, Image.composite(q_idx, e_idx, opaque).tobytes())
+    palette = (q.getpalette() + [0] * (opaque_colors * 3))[:opaque_colors * 3]
+    trns = [255] * opaque_colors
+    for i in range(n_edge):
+        palette += edge_rgba[i * 4:i * 4 + 3]
+        trns.append(edge_rgba[i * 4 + 3])
+    out.putpalette(palette)
+    out.info["transparency"] = bytes(trns)
+    return out
 
 
 def build():
