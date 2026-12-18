@@ -216,3 +216,17 @@ GPS 지도 화면은 SVG가 아니라 실지도 합성: `tools/fetch_map.py`(OSM
 스티치+다크 처리, 여의도 한강공원 — 개인 위치 아님) → `tools/draw_route.py`
 (강변 경로+시작핀+현위치+메트릭바+© OpenStreetMap 표기) → composite_bezels.py.
 OSM 타일은 ODbL — 저작자 표기 필수(이미지에 포함됨), 대량 다운로드 금지(1회 25장 OK).
+
+### 아이폰 듀오 프레임 (2026-12-18: 애플 공식 베젤로 교체)
+직접 그린 둥근 사각형(2026-10-26)을 애플 Product Bezels 의 **iPhone Duo - Night Sky - Inner Open Landscape** 로 바꿨다.
+1. 베젤 받기: https://devimages-cdn.apple.com/design/resources/download/Bezel-iPhone-Duo.dmg
+   (432 MB, 열 때 Apple Design Resources 라이선스 동의 필요 — **동의는 사람이 결정**한다. repo 에 커밋 금지.)
+   들어 있는 것: Night Sky · Star White × Inner Open Landscape/Portrait · Outer Closed Landscape/Portrait · Outer Open
+   (PSD 에만 Inner Partially Open). 안쪽 가로 베젤의 화면 구멍은 캡처와 똑같은 2853×2007.
+2. 캡처 6장(머리말의 명령 — **/bin/bash 로** 돌릴 것, 시뮬레이터는 **다크**로): `duo-detail.<ko|en|ja|es|zh-Hant|de>.png`
+3. `python3 tools/frame_duo.py --donor "<받은 PNG>" duo-detail.ko.png` → `tools/bezel-donors/` 에 프레임·유리 마스크·
+   한국어 화면·좌표. 이 넷이 있으면 베젤 파일 없이 다른 언어를 만든다.
+4. 언어마다 `python3 tools/frame_duo.py duo-detail.en.png framed-duo-detail.en` (한국어는 접미사 없음, 번체는 `.zh`).
+5. `python3 tools/encode_shots.py` — 듀오 PNG 는 트루컬러라 WebP 가 손실(q90)로 나온다(이유는 두 스크립트 머리말).
+- 이미지가 1180×848 → **1180×857** 이 됐다. `src/index.html` 의 `<img width height>` 도 같이 고쳤다.
+- 아이폰 프레임(iPhone 17 블랙, 2025 최초 제작)과 워치 프레임은 이미 애플 공식 베젤이다.

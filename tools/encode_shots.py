@@ -25,6 +25,10 @@ Two formats, for two different reasons:
     costs more bytes than the thing it falls back from is not a fallback, which
     is why this file says which setting was measured and what it measured.
 
+The one exception is a TRUECOLOUR source (the Duo frame — tools/frame_duo.py says why
+it is not PNG8). There the measurement flips: lossless WebP is no smaller than the
+PNG, so that file gets lossy WebP at q90 with its alpha kept exact.
+
 The PNG stays and stays first in the pipeline: it is what <img src> names, what
 og:image points at (link-preview crawlers are not browsers), and what
 tools/composite_lang.py reads and writes. This script only ever ADDS files.
@@ -38,7 +42,8 @@ from PIL import Image
 
 WEB = pathlib.Path(__file__).resolve().parent.parent
 AVIF_QUALITY = 62          # measured: text stays crisp at 640x1308 and 480x768
-WEBP_LOSSLESS = True
+WEBP_LOSSLESS = True      # for palette PNGs; a truecolour PNG gets WEBP_LOSSY_QUALITY
+WEBP_LOSSY_QUALITY = 90
 
 
 def pairs():
@@ -63,9 +68,13 @@ def main(argv):
                 missing.append(os.path.basename(png))
             continue
         if force or stale(png, avif) or stale(png, webp):
-            im = Image.open(png).convert("RGBA")
+            src = Image.open(png)
+            im = src.convert("RGBA")
             im.save(avif, "AVIF", quality=AVIF_QUALITY, speed=4)
-            im.save(webp, "WEBP", lossless=WEBP_LOSSLESS, method=6)
+            if src.mode == "P":
+                im.save(webp, "WEBP", lossless=WEBP_LOSSLESS, method=6)
+            else:
+                im.save(webp, "WEBP", quality=WEBP_LOSSY_QUALITY, alpha_quality=100, method=6)
             wrote += 1
         total_avif += os.path.getsize(avif)
         total_webp += os.path.getsize(webp)
