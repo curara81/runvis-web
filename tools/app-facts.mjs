@@ -610,13 +610,26 @@ export function measure(app = findAppRepo()) {
     return Number((Number(m[1]) * scale).toFixed(6));
   };
   //     evaluate()'s two-signal path, as the percentages the copy writes.
-  const formCadDropSignalPct = fromDrift('cadDrop signal floor', /\(cadDrop > (0\.\d+) \? 1 : 0\)/, 100);
-  const formGctRiseSignalPct = fromDrift('gctRise signal floor', /\(gctRise > (0\.\d+) \? 1 : 0\)/, 100);
-  const formWarnDriftPct = fromDrift('two-signal drift threshold', /driftPct > ([\d.]+) && signals >= 2/);
-  const formStrongDriftPct = fromDrift('one-signal drift threshold', /driftPct > ([\d.]+) && signals >= 1/);
-  const formSustainSeconds = fromDrift('sustained seconds', /gctDriftSustainedSeconds >= (\d+)/);
-  const formCadenceOnlySeconds = fromDrift('cadence-only sustained seconds', /cadDropSustainedSeconds >= (\d+)/);
-  const formCadenceOnlyDropPct = fromDrift('cadence-only drop', /let warn = cadDrop >= (0\.\d+)/, 100);
+  //     2026-12-19: the app moved these numbers into `FormDrift.Thresholds` (named defaults, one place to
+  //     tune — coaching stage 1). Read the defaults, and still hold evaluate() to the same comparisons so a
+  //     flipped operator is caught here, not only in the app's own tests.
+  const formCadDropSignalPct = fromDrift('cadDrop signal floor', /var cadenceWitness = (0\.\d+)/, 100);
+  const formGctRiseSignalPct = fromDrift('gctRise signal floor', /var contactWitness = (0\.\d+)/, 100);
+  const formWarnDriftPct = fromDrift('two-signal drift threshold', /var driftWithTwoWitnesses = ([\d.]+)/);
+  const formStrongDriftPct = fromDrift('one-signal drift threshold', /var driftWithOneWitness = ([\d.]+)/);
+  const formSustainSeconds = fromDrift('sustained seconds', /var contactHoldSeconds = ([\d.]+)/);
+  const formCadenceOnlySeconds = fromDrift('cadence-only sustained seconds', /var cadenceOnlyHoldSeconds = ([\d.]+)/);
+  const formCadenceOnlyDropPct = fromDrift('cadence-only drop', /var cadenceOnlyDrop = (0\.\d+)/, 100);
+  for (const [label, needle] of [
+    ['evaluate() two-signal comparisons', '(cadDrop > t.cadenceWitness ? 1 : 0) + (gctRise > t.contactWitness ? 1 : 0)'],
+    ['evaluate() drift thresholds', 'driftPct > t.driftWithTwoWitnesses && signals >= 2'],
+    ['evaluate() one-signal threshold', 'driftPct > t.driftWithOneWitness && signals >= 1'],
+    ['evaluate() sustain gate', 'i.gctDriftSustainedSeconds >= t.contactHoldSeconds'],
+    ['evaluate() cadence-only gate', 'i.cadDropSustainedSeconds >= t.cadenceOnlyHoldSeconds'],
+    ['cadence-only drop comparison', 'cadDrop >= cadenceOnlyDrop'],
+  ]) {
+    if (!drift.includes(needle)) throw new Error(`${label}: not found in FormDrift.swift — the rule was reworded`);
+  }
   const cueToggles = toggleList[1].split(',').map(t => t.trim()).filter(Boolean).length;
 
   // 6c. how far out the race screen will fold a weather forecast in. The site

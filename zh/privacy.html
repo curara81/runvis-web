@@ -107,7 +107,7 @@ window.RunvisPageLang="zh";window.RunvisBase="/";
   </div>
   <p class="legalnote" data-i18n="pv.legalNote">韓文版為具法律效力的正本。其他語言僅為方便理解的譯本，若解釋有出入，以韓文版為準。聯絡方式: <a href="mailto:help@runvis.app">help@runvis.app</a></p>
   <h1 id="main" tabindex="-1" data-i18n="pv.h1">隱私權政策</h1>
-  <p class="updated" data-i18n="pv.updated">生效日: 2026 年 10 月 31 日 · 版本 1.5</p>
+  <p class="updated" data-i18n="pv.updated">生效日: 2026 年 12 月 19 日 · 版本 1.6</p>
 
   <div class="card">
     <p data-i18n="pv.summary"><b>一段話摘要</b> — Runvis 只在<b>你的裝置內</b>處理跑步與健康資料。Runvis 沒有自己的伺服器，也沒有帳號，你的運動與健康資料不會傳送、販售或分享給任何人，包括開發者。以下毫無保留地說明所有例外（查詢天氣與標示資料來源、Apple 付款、顯示地圖與產生路線、查詢地區名稱與時區、下載公開的路線與跑鞋清單檔案，以及由你自己點擊的跑鞋搜尋連結）。</p>
@@ -131,7 +131,7 @@ window.RunvisPageLang="zh";window.RunvisBase="/";
     <li data-i18n="pv.s2.li1">運動紀錄與路線儲存在 <b>Apple「健康」(HealthKit)</b> — 擁有者是你，是否透過 iCloud 健康同步取決於你的 iOS 設定</li>
     <li data-i18n="pv.s2.li2">App 設定、個人資料輸入值、訓練計畫、路線與徽章計算結果，只儲存在<b>裝置內的 App 儲存空間</b></li>
     <li data-i18n="pv.s2.li3">Runvis 不營運任何自有伺服器、資料庫或帳號系統</li>
-    <li data-i18n="pv.s2.li4">Runvis 沒有自己的備份或同步。換手機時，存在 Apple 健康裡的運動紀錄會跟著走，但只存在 App 內的資料 — 個人資料、跑鞋、課表、徽章與教練建立的基準線 — 不會跟著走。你可以在設定 → 資料用「匯出我的資料」把這些值存成一個檔案，在新裝置用「從備份匯入」還原；那個檔案只會留在你指定的地方，Runvis 不會傳送到任何地方</li>
+    <li data-i18n="pv.s2.li4">Runvis 沒有自己的備份或同步伺服器。換手機時，存在 Apple 健康裡的運動紀錄會跟著走，但只存在 App 內的資料 — 個人資料、跑鞋、課表、徽章與教練建立的基準線 — 不會跟著走。你可以在設定 → 資料用「匯出我的資料」把這些值存成一個檔案，在新裝置用「從備份匯入」還原；那個檔案只會留在你指定的地方。在同一畫面開啟「自動備份到 iCloud」（預設關閉）後，同一個檔案每天最多一次儲存到你自己 iCloud Drive 的「Runvis」資料夾，並保留最新 7 份</li>
   </ul>
 
   <h2 data-i18n="pv.s3.h">3. 會離開裝置的例外（全部）</h2>
@@ -146,9 +146,10 @@ window.RunvisPageLang="zh";window.RunvisBase="/";
     <tr><td data-i18n="pv.s3.r4a">地區名稱與路線當地時間</td><td data-i18n="pv.s3.r4b">在天氣簡報與首頁天氣卡片標上地區名稱時，使用目前座標（僅在查詢當下，且未經四捨五入）；在運動紀錄列表標上地區名稱時，使用已儲存跑步（包含過去紀錄）的起點座標，四捨五入到約 100 公尺。紀錄列表的地區名稱會快取在裝置上，同一地點不會再查詢第二次。為了讓路線預報與賽事當天早晨預報的「上午 9 點」對上該路線的當地時間，也會用路線起點座標（四捨五入到約 1 公里）查詢當地時區 — 只在 App 執行期間記住</td><td data-i18n="pv.s3.r4c">Apple 定位服務（CLGeocoder）</td></tr>
     <tr><td data-i18n="pv.s3.r5a">下載路線與跑鞋清單</td><td data-i18n="pv.s3.r5b"><b>不傳送任何資料</b> — 只是匿名下載公開檔案。路線清單最多每 12 小時一次，跑鞋清單每天一次，路線檔案（GPX）則在你選擇時下載（與瀏覽網站相同，連線 IP 會被對方看到）</td><td data-i18n="pv.s3.r5c">GitHub Pages（靜態檔案代管）</td></tr>
     <tr><td data-i18n="pv.s3.r6a">開啟跑鞋搜尋</td><td data-i18n="pv.s3.r6b"><b>不送出任何資料</b> — 在 iPhone 的跑鞋畫面上，已超過更換距離、但還沒設為退役的跑鞋會出現一個按鈕（只在 App 畫面是韓文時顯示）；只有你自己按下這個按鈕時，才會以含有韓文搜尋字「러닝화」（跑鞋）的網址開啟外部瀏覽器。運動、健康或跑鞋資料都不會一起送出</td><td data-i18n="pv.s3.r6c">外部購物網站（目前是韓國電商 Coupang 的搜尋頁）</td></tr>
+    <tr><td data-i18n="pv.s3.r9a">iCloud 自動備份（僅在你開啟時）</td><td data-i18n="pv.s3.r9b">與「匯出我的資料」相同的備份檔（設定、心率區間、教練狀態、跑鞋清單、個人資料輸入值）— 每天最多一次。不含運動紀錄與訂閱資訊。儲存在你自己的 iCloud 帳號，Runvis 開發者看不到。可在「檔案」App 中刪除，關閉開關後就不再儲存</td><td data-i18n="pv.s3.r9c">你自己的 iCloud Drive（Apple）</td></tr>
   </table>
   </div>
-  <p data-i18n="pv.s3.note">以上情形都不包含姓名、電子郵件等識別資訊，Runvis 也不會另行記錄。Runvis <b>不會上傳</b>所收集記錄的運動與健康資料 — App 內沒有上傳的程式碼，上述通訊都是只帶有查詢所需最少資訊的唯讀請求。</p>
+  <p data-i18n="pv.s3.note">以上情形都不包含姓名、電子郵件等識別資訊，Runvis 也不會另行記錄。Runvis <b>不會將</b>所收集記錄的運動與健康資料<b>上傳給 Runvis 或任何第三方</b> — App 內沒有這樣的程式碼，上述通訊都是只帶有查詢所需最少資訊的唯讀請求。唯一的例外是 iCloud 自動備份：只在你開啟時，寫入你自己的 iCloud。</p>
 
   <h2 data-i18n="pv.s4.h">4. 各項權限的使用目的</h2>
   <ul>
