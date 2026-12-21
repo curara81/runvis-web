@@ -47,7 +47,7 @@
       "country": "KR",
       "km": 2.9,
       "ascentM": 121,
-      "note": "한양도성 인왕산 구간 · 급경사",
+      "note": "한양도성 아랫구간~창의문 · 급경사",
       "file": "gpx/seoul-inwangsan.gpx"
     },
     {
@@ -65,7 +65,7 @@
       "country": "KR",
       "km": 1.6,
       "ascentM": 48,
-      "note": "가파른 계단 인터벌 · 한강 조망",
+      "note": "주택가 오르막 왕복 · 정상 한강 조망",
       "file": "gpx/seoul-eungbong.gpx"
     },
     {
@@ -83,7 +83,7 @@
       "country": "KR",
       "km": 5.0,
       "ascentM": 19,
-      "note": "평지 강변 · 세빛섬~동작대교",
+      "note": "평지 강변 · 세빛섬에서 동작대교 지나 왕복",
       "file": "gpx/seoul-banpo-hangang.gpx"
     },
     {
@@ -101,7 +101,7 @@
       "country": "KR",
       "km": 3.9,
       "ascentM": 5,
-      "note": "평지 하천 · 시민의숲~영동교",
+      "note": "평지 하천 · 영동1교~영동6교",
       "file": "gpx/seoul-yangjaecheon.gpx"
     },
     {
