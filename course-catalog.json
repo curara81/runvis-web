@@ -10,7 +10,7 @@
       "region": "서울",
       "country": "KR",
       "km": 6.7,
-      "ascentM": 123,
+      "ascentM": 118,
       "note": "차 없는 순환 산책로 · 러너들의 남산",
       "file": "gpx/seoul-namsan-bukcheuk.gpx"
     },
@@ -28,7 +28,7 @@
       "region": "서울",
       "country": "KR",
       "km": 5.2,
-      "ascentM": 157,
+      "ascentM": 155,
       "note": "창의문→북악팔각정 · 롱 힐런",
       "file": "gpx/seoul-bukak-skyway.gpx"
     },
@@ -55,7 +55,7 @@
       "region": "서울",
       "country": "KR",
       "km": 2.1,
-      "ascentM": 59,
+      "ascentM": 60,
       "note": "성곽 오르막 · 도심 야경",
       "file": "gpx/seoul-naksan.gpx"
     },
@@ -82,7 +82,7 @@
       "region": "서울",
       "country": "KR",
       "km": 5.0,
-      "ascentM": 22,
+      "ascentM": 19,
       "note": "평지 강변 · 세빛섬~동작대교",
       "file": "gpx/seoul-banpo-hangang.gpx"
     },
@@ -100,7 +100,7 @@
       "region": "서울",
       "country": "KR",
       "km": 3.9,
-      "ascentM": 7,
+      "ascentM": 5,
       "note": "평지 하천 · 시민의숲~영동교",
       "file": "gpx/seoul-yangjaecheon.gpx"
     },
@@ -109,7 +109,7 @@
       "region": "서울",
       "country": "KR",
       "km": 5.5,
-      "ascentM": 8,
+      "ascentM": 5,
       "note": "도심 평지 물길 · 청계광장~고산자교",
       "file": "gpx/seoul-cheonggyecheon.gpx"
     },
@@ -118,7 +118,7 @@
       "region": "서울",
       "country": "KR",
       "km": 2.0,
-      "ascentM": 7,
+      "ascentM": 6,
       "note": "평지 공원 순환",
       "file": "gpx/seoul-seoulsup.gpx"
     }
