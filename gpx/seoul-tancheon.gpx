@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Runvis" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>탄천</name><desc>Route: OpenStreetMap paths. Elevation: Copernicus DEM / NASA SRTMGL1 (public domain).</desc><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/1-0/</license></copyright><link href="https://www.openstreetmap.org/copyright"><text>© OpenStreetMap contributors · ODbL 1.0</text></link></metadata>
 <trk><name>탄천</name><trkseg>
 <trkpt lat="37.488804" lon="127.106754"><ele>15.6</ele></trkpt>
 <trkpt lat="37.488695" lon="127.106850"><ele>15.6</ele></trkpt>
@@ -146,15 +147,4 @@
 <trkpt lat="37.517918" lon="127.066855"><ele>8.0</ele></trkpt>
 <trkpt lat="37.518124" lon="127.066759"><ele>8.0</ele></trkpt>
 <trkpt lat="37.518450" lon="127.066690"><ele>7.4</ele></trkpt>
-<trkpt lat="37.517940" lon="127.068045"><ele>6.3</ele></trkpt>
-<trkpt lat="37.517437" lon="127.068133"><ele>4.0</ele></trkpt>
-<trkpt lat="37.516989" lon="127.068205"><ele>4.8</ele></trkpt>
-<trkpt lat="37.516456" lon="127.068294"><ele>4.8</ele></trkpt>
-<trkpt lat="37.515439" lon="127.068440"><ele>4.8</ele></trkpt>
-<trkpt lat="37.514519" lon="127.068574"><ele>5.0</ele></trkpt>
-<trkpt lat="37.513816" lon="127.068680"><ele>4.8</ele></trkpt>
-<trkpt lat="37.512978" lon="127.068804"><ele>4.0</ele></trkpt>
-<trkpt lat="37.512080" lon="127.068919"><ele>4.2</ele></trkpt>
-<trkpt lat="37.510565" lon="127.069129"><ele>4.5</ele></trkpt>
-<trkpt lat="37.512873" lon="127.067718"><ele>15.0</ele></trkpt>
 </trkseg></trk></gpx>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Runvis" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>인왕산 자락길</name><desc>Route: OpenStreetMap paths. Elevation: Copernicus DEM / NASA SRTMGL1 (public domain).</desc><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/1-0/</license></copyright><link href="https://www.openstreetmap.org/copyright"><text>© OpenStreetMap contributors · ODbL 1.0</text></link></metadata>
 <trk><name>인왕산 자락길</name><trkseg>
 <trkpt lat="37.573658" lon="126.963929"><ele>99.3</ele></trkpt>
 <trkpt lat="37.573814" lon="126.963903"><ele>101.0</ele></trkpt>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Runvis" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>양재천</name><desc>Route: OpenStreetMap paths. Elevation: Copernicus DEM / NASA SRTMGL1 (public domain).</desc><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/1-0/</license></copyright><link href="https://www.openstreetmap.org/copyright"><text>© OpenStreetMap contributors · ODbL 1.0</text></link></metadata>
 <trk><name>양재천</name><trkseg>
 <trkpt lat="37.473351" lon="127.037796"><ele>17.9</ele></trkpt>
 <trkpt lat="37.473555" lon="127.037797"><ele>17.9</ele></trkpt>
