@@ -37,7 +37,9 @@ window.RunvisPageLang="de";window.RunvisBase="/";
 <link rel="alternate" hreflang="es" href="https://runvis.app/es/run.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://runvis.app/zh/run.html">
 <link rel="alternate" hreflang="de" href="https://runvis.app/de/run.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="/assets/icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -289,16 +291,16 @@ window.RunvisPageLang="de";window.RunvisBase="/";
     </div>
     <div class="dsign rv">
       <h3 data-i18n="r.signup.h">Die 5 km hast du geschafft</h3>
-      <p data-i18n="r.signup.p">Du willst die Ansagen, die du gerade gelesen hast, am eigenen Handgelenk hören? Dann trag dich gleich hier ein. Steht der Starttermin fest, erfährst du ihn per Mail an diese Adresse. Die Einladungen gehen in der Reihenfolge der Anmeldungen raus.</p>
+      <p data-i18n="r.signup.p">Du willst die Ansagen, die du gerade gelesen hast, am eigenen Handgelenk hören? Dann trag dich gleich hier ein. Wir suchen gerade Beta-Tester, und die Einladungen gehen in der Reihenfolge der Anmeldungen raus.</p>
       <form action="https://formspree.io/f/xnjeyalr" id="demoForm" method="POST">
         <label class="flabel" for="demoEmail" data-i18n="ph.email">E-Mail-Adresse</label>
         <input id="demoEmail" name="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required type="email">
         <input type="hidden" name="entry" value="run">
         <input type="hidden" name="lang" value="ko">
         <div class="consent">
-          <div>· <b data-i18n="t161">Was wir erfassen</b><span data-i18n="cs.purpose">: Mitteilung des Beta-Starttermins und Versand deiner TestFlight-Beta-Einladung</span></div>
+          <div>· <b data-i18n="t161">Was wir erfassen</b><span data-i18n="cs.purpose">: Infos zur Beta und Versand deiner TestFlight-Beta-Einladung</span></div>
           <div>· <b data-i18n="t162">Aufbewahrungsdauer</b><span data-i18n="cs.retain">: wird unverzüglich gelöscht, sobald der Zweck erfüllt ist (Beta-Einladung versendet), spätestens ein Jahr nach der Erhebung</span></div>
-          <label><input name="privacy_consent" type="checkbox" value="yes" required> <span data-i18n="n.beta.required">(Erforderlich) Ich stimme zu, dass meine E-Mail-Adresse erhoben und genutzt wird, um mir den Beta-Starttermin mitzuteilen und die Beta-Einladung zu schicken.</span></label>
+          <label><input name="privacy_consent" type="checkbox" value="yes" required> <span data-i18n="n.beta.required">(Erforderlich) Ich stimme zu, dass meine E-Mail-Adresse erhoben und genutzt wird, um mir Infos zur Beta und die Beta-Einladung zu schicken.</span></label>
           <label><input name="marketing_consent" type="checkbox" value="yes"> <span data-i18n="cs.marketing">(Optional) Ich möchte Neuigkeiten zum Start und Produkt-Updates erhalten.</span></label>
           <div style="margin-top:8px">· <a href="privacy.html" style="color:var(--green)" data-i18n="n.priv.link">Datenschutzerklärung</a></div>
         </div>
@@ -453,7 +455,7 @@ if (demoForm) demoForm.addEventListener('submit', async e => {
   btn.textContent = RunvisT('form.sending', 'Wird gesendet …');
   try {
     const res = await fetch(demoForm.action, { method: 'POST', body: new FormData(demoForm), headers: { Accept: 'application/json' } });
-    if (res.ok) { show(RunvisT('form.ok', 'Du bist eingetragen. Sobald der Starttermin feststeht, bekommst du eine Mail an diese Adresse. Wenn die Beta öffnet, gehen die Einladungen in der Reihenfolge der Anmeldungen raus. Eine Bestätigungsmail gibt es nicht, schau also kurz nach, ob die Adresse oben stimmt. Soll die Adresse gelöscht werden, schreib jederzeit an help@runvis.app. Bis dahin: Lauf doch schon mal die 5-km-Demo.'), true); demoForm.reset(); }
+    if (res.ok) { show(RunvisT('form.ok', 'Du bist eingetragen. Deine TestFlight-Einladung kommt an diese Adresse, in der Reihenfolge der Anmeldungen. Eine Bestätigungsmail gibt es nicht, schau also kurz nach, ob die Adresse oben stimmt. Soll die Adresse gelöscht werden, schreib jederzeit an help@runvis.app. Bis dahin: Lauf doch schon mal die 5-km-Demo.'), true); demoForm.reset(); }
     else { const d = await res.json().catch(() => null); show(d?.errors?.[0]?.message || RunvisT('form.fail', 'Das Senden hat nicht geklappt. Versuch es bitte gleich noch mal.'), false); }
   } catch { show(RunvisT('form.neterr', 'Netzwerkfehler. Versuch es bitte gleich noch mal.'), false); }
   finally { btn.disabled = false; btn.textContent = original; }

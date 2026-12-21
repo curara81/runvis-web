@@ -3,16 +3,21 @@
 <metadata><name>서울숲 순환</name><desc>Route: OpenStreetMap paths. Elevation: Copernicus DEM / NASA SRTMGL1 (public domain).</desc><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/1-0/</license></copyright><link href="https://www.openstreetmap.org/copyright"><text>© OpenStreetMap contributors · ODbL 1.0</text></link></metadata>
 <trk><name>서울숲 순환</name><trkseg>
 <trkpt lat="37.544900" lon="127.041826"><ele>15.8</ele></trkpt>
+<trkpt lat="37.545116" lon="127.041919"><ele>15.8</ele></trkpt>
 <trkpt lat="37.545332" lon="127.042011"><ele>15.7</ele></trkpt>
+<trkpt lat="37.545473" lon="127.041629"><ele>15.6</ele></trkpt>
 <trkpt lat="37.545613" lon="127.041247"><ele>15.5</ele></trkpt>
 <trkpt lat="37.545652" lon="127.041101"><ele>15.5</ele></trkpt>
+<trkpt lat="37.545871" lon="127.041199"><ele>15.6</ele></trkpt>
 <trkpt lat="37.546090" lon="127.041297"><ele>15.6</ele></trkpt>
 <trkpt lat="37.546186" lon="127.040957"><ele>15.4</ele></trkpt>
 <trkpt lat="37.546516" lon="127.040995"><ele>15.3</ele></trkpt>
 <trkpt lat="37.546615" lon="127.040626"><ele>15.3</ele></trkpt>
+<trkpt lat="37.546740" lon="127.040151"><ele>15.1</ele></trkpt>
 <trkpt lat="37.546865" lon="127.039675"><ele>14.8</ele></trkpt>
 <trkpt lat="37.546935" lon="127.039391"><ele>14.7</ele></trkpt>
 <trkpt lat="37.546683" lon="127.039292"><ele>14.7</ele></trkpt>
+<trkpt lat="37.546431" lon="127.039135"><ele>15.3</ele></trkpt>
 <trkpt lat="37.546180" lon="127.038978"><ele>15.9</ele></trkpt>
 <trkpt lat="37.546180" lon="127.038811"><ele>15.9</ele></trkpt>
 <trkpt lat="37.546173" lon="127.038666"><ele>16.2</ele></trkpt>
@@ -47,16 +52,26 @@
 <trkpt lat="37.541850" lon="127.036242"><ele>22.0</ele></trkpt>
 <trkpt lat="37.541629" lon="127.036651"><ele>21.4</ele></trkpt>
 <trkpt lat="37.541491" lon="127.037000"><ele>21.3</ele></trkpt>
+<trkpt lat="37.541392" lon="127.037281"><ele>20.6</ele></trkpt>
 <trkpt lat="37.541293" lon="127.037562"><ele>20.0</ele></trkpt>
+<trkpt lat="37.541201" lon="127.038007"><ele>18.8</ele></trkpt>
 <trkpt lat="37.541110" lon="127.038453"><ele>17.6</ele></trkpt>
+<trkpt lat="37.541125" lon="127.038854"><ele>16.7</ele></trkpt>
 <trkpt lat="37.541139" lon="127.039255"><ele>15.8</ele></trkpt>
 <trkpt lat="37.541181" lon="127.039542"><ele>16.0</ele></trkpt>
+<trkpt lat="37.541198" lon="127.039835"><ele>16.0</ele></trkpt>
 <trkpt lat="37.541215" lon="127.040128"><ele>16.0</ele></trkpt>
+<trkpt lat="37.541476" lon="127.040298"><ele>16.1</ele></trkpt>
 <trkpt lat="37.541737" lon="127.040467"><ele>16.1</ele></trkpt>
+<trkpt lat="37.542013" lon="127.040583"><ele>16.1</ele></trkpt>
 <trkpt lat="37.542290" lon="127.040700"><ele>16.1</ele></trkpt>
 <trkpt lat="37.542583" lon="127.040829"><ele>16.1</ele></trkpt>
 <trkpt lat="37.542735" lon="127.040895"><ele>16.1</ele></trkpt>
 <trkpt lat="37.542983" lon="127.040999"><ele>16.3</ele></trkpt>
 <trkpt lat="37.542864" lon="127.041424"><ele>16.3</ele></trkpt>
+<trkpt lat="37.543271" lon="127.041504"><ele>16.4</ele></trkpt>
+<trkpt lat="37.543678" lon="127.041585"><ele>16.6</ele></trkpt>
+<trkpt lat="37.544086" lon="127.041665"><ele>16.7</ele></trkpt>
+<trkpt lat="37.544493" lon="127.041746"><ele>16.9</ele></trkpt>
 <trkpt lat="37.544900" lon="127.041826"><ele>17.0</ele></trkpt>
 </trkseg></trk></gpx>

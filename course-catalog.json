@@ -19,7 +19,7 @@
       "region": "서울",
       "country": "KR",
       "km": 4.0,
-      "ascentM": 176,
+      "ascentM": 178,
       "note": "소월로→남산공원길 · 정상 N서울타워",
       "file": "gpx/seoul-namsan-summit.gpx"
     },
@@ -73,7 +73,7 @@
       "region": "서울",
       "country": "KR",
       "km": 8.8,
-      "ascentM": 4,
+      "ascentM": 7,
       "note": "평지 하천길 · 관악~신도림",
       "file": "gpx/seoul-dorimcheon.gpx"
     },
@@ -91,7 +91,7 @@
       "region": "서울",
       "country": "KR",
       "km": 5.9,
-      "ascentM": 18,
+      "ascentM": 20,
       "note": "평지 하천 · 수서~한강 합수부",
       "file": "gpx/seoul-tancheon.gpx"
     },
@@ -109,7 +109,7 @@
       "region": "서울",
       "country": "KR",
       "km": 5.5,
-      "ascentM": 5,
+      "ascentM": 7,
       "note": "도심 평지 물길 · 청계광장~고산자교",
       "file": "gpx/seoul-cheonggyecheon.gpx"
     },

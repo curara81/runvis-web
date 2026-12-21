@@ -37,7 +37,9 @@ window.RunvisPageLang="en";window.RunvisBase="/";
 <link rel="alternate" hreflang="es" href="https://runvis.app/es/run.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://runvis.app/zh/run.html">
 <link rel="alternate" hreflang="de" href="https://runvis.app/de/run.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="/assets/icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -289,16 +291,16 @@ window.RunvisPageLang="en";window.RunvisBase="/";
     </div>
     <div class="dsign rv">
       <h3 data-i18n="r.signup.h">You made it through the full 5K</h3>
-      <p data-i18n="r.signup.p">Want to hear what you just read on your own wrist? Sign up right here. We’ll email this address once the beta date is set, and invites go out in sign-up order.</p>
+      <p data-i18n="r.signup.p">Want to hear what you just read on your own wrist? Sign up right here. We’re taking beta testers now, and invites go out in sign-up order.</p>
       <form action="https://formspree.io/f/xnjeyalr" id="demoForm" method="POST">
         <label class="flabel" for="demoEmail" data-i18n="ph.email">Email address</label>
         <input id="demoEmail" name="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required type="email">
         <input type="hidden" name="entry" value="run">
         <input type="hidden" name="lang" value="ko">
         <div class="consent">
-          <div>· <b data-i18n="t161">What we collect</b><span data-i18n="cs.purpose">: telling you the beta date and sending your TestFlight beta invite</span></div>
+          <div>· <b data-i18n="t161">What we collect</b><span data-i18n="cs.purpose">: sending you beta updates and your TestFlight beta invite</span></div>
           <div>· <b data-i18n="t162">Retention period</b><span data-i18n="cs.retain">: deleted without delay once its purpose is fulfilled (the beta invitation has been sent), and in any case within one year of collection</span></div>
-          <label><input name="privacy_consent" type="checkbox" value="yes" required> <span data-i18n="n.beta.required">(Required) I agree to my email being collected and used to tell me the beta date and send the beta invite.</span></label>
+          <label><input name="privacy_consent" type="checkbox" value="yes" required> <span data-i18n="n.beta.required">(Required) I agree to my email being collected and used to send me beta updates and the beta invite.</span></label>
           <label><input name="marketing_consent" type="checkbox" value="yes"> <span data-i18n="cs.marketing">(Optional) I agree to receive launch news and product updates.</span></label>
           <div style="margin-top:8px">· <a href="privacy.html" style="color:var(--green)" data-i18n="n.priv.link">Privacy Policy</a></div>
         </div>
@@ -453,7 +455,7 @@ if (demoForm) demoForm.addEventListener('submit', async e => {
   btn.textContent = RunvisT('form.sending', 'Sending…');
   try {
     const res = await fetch(demoForm.action, { method: 'POST', body: new FormData(demoForm), headers: { Accept: 'application/json' } });
-    if (res.ok) { show(RunvisT('form.ok', 'You’re on the list. We’ll email this address once we set a date for the beta, and when it opens, invites go out in sign-up order. We don’t send a confirmation email, so take a second to check that the address above is right. Want it deleted? Just tell us at help@runvis.app, anytime. While you wait, try the 5K demo.'), true); demoForm.reset(); }
+    if (res.ok) { show(RunvisT('form.ok', 'You’re on the list. We’ll send a TestFlight invite to this address, in sign-up order. We don’t send a confirmation email, so take a second to check that the address above is right. Want it deleted? Just tell us at help@runvis.app, anytime. While you wait, try the 5K demo.'), true); demoForm.reset(); }
     else { const d = await res.json().catch(() => null); show(d?.errors?.[0]?.message || RunvisT('form.fail', 'That didn’t go through. Please try again in a moment.'), false); }
   } catch { show(RunvisT('form.neterr', 'Network error. Please try again in a moment.'), false); }
   finally { btn.disabled = false; btn.textContent = original; }

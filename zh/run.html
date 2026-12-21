@@ -37,7 +37,9 @@ window.RunvisPageLang="zh";window.RunvisBase="/";
 <link rel="alternate" hreflang="es" href="https://runvis.app/es/run.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://runvis.app/zh/run.html">
 <link rel="alternate" hreflang="de" href="https://runvis.app/de/run.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="/assets/icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -289,16 +291,16 @@ window.RunvisPageLang="zh";window.RunvisBase="/";
     </div>
     <div class="dsign rv">
       <h3 data-i18n="r.signup.h">你跑完整整 5 公里了</h3>
-      <p data-i18n="r.signup.p">想在手腕上親耳聽到剛剛讀到的這些提示，就在這裡直接報名。開放日期確定後，會寄信到這個信箱，邀請照報名順序寄出。</p>
+      <p data-i18n="r.signup.p">想在手腕上親耳聽到剛剛讀到的這些提示，就在這裡直接報名。Beta 測試員招募中，邀請照報名順序寄出。</p>
       <form action="https://formspree.io/f/xnjeyalr" id="demoForm" method="POST">
         <label class="flabel" for="demoEmail" data-i18n="ph.email">電子郵件地址</label>
         <input id="demoEmail" name="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required type="email">
         <input type="hidden" name="entry" value="run">
         <input type="hidden" name="lang" value="ko">
         <div class="consent">
-          <div>· <b data-i18n="t161">蒐集目的</b><span data-i18n="cs.purpose">：通知 Beta 開放日期並寄送 TestFlight Beta 邀請</span></div>
+          <div>· <b data-i18n="t161">蒐集目的</b><span data-i18n="cs.purpose">：寄送 Beta 相關通知和 TestFlight Beta 邀請</span></div>
           <div>· <b data-i18n="t162">保存期限</b><span data-i18n="cs.retain">：於達成收集目的（如寄出 Beta 邀請）後即刻銷毀，最遲於收集日起一年內</span></div>
-          <label><input name="privacy_consent" type="checkbox" value="yes" required> <span data-i18n="n.beta.required">（必填）我同意為通知 Beta 開放日期並寄送 Beta 邀請而蒐集並使用我的電子郵件。</span></label>
+          <label><input name="privacy_consent" type="checkbox" value="yes" required> <span data-i18n="n.beta.required">（必填）我同意為寄送 Beta 相關通知和 Beta 邀請而蒐集並使用我的電子郵件。</span></label>
           <label><input name="marketing_consent" type="checkbox" value="yes"> <span data-i18n="cs.marketing">（選填）我同意接收上線消息與更新等行銷資訊。</span></label>
           <div style="margin-top:8px">· <a href="privacy.html" style="color:var(--green)" data-i18n="n.priv.link">隱私權政策</a></div>
         </div>
@@ -453,7 +455,7 @@ if (demoForm) demoForm.addEventListener('submit', async e => {
   btn.textContent = RunvisT('form.sending', '送出中…');
   try {
     const res = await fetch(demoForm.action, { method: 'POST', body: new FormData(demoForm), headers: { Accept: 'application/json' } });
-    if (res.ok) { show(RunvisT('form.ok', '報名完成。開放日期確定後，我們會寄信到這個信箱；Beta 開放時，會照報名順序寄出邀請。我們不會另外寄確認信，請再看一眼上面的信箱有沒有打錯。想刪除資料，隨時寫信到 help@runvis.app。等待的時候，先試跑一下 5 公里示範吧。'), true); demoForm.reset(); }
+    if (res.ok) { show(RunvisT('form.ok', '報名完成。我們會照報名順序，把 TestFlight 邀請寄到這個信箱。我們不會另外寄確認信，請再看一眼上面的信箱有沒有打錯。想刪除資料，隨時寫信到 help@runvis.app。等待的時候，先試跑一下 5 公里示範吧。'), true); demoForm.reset(); }
     else { const d = await res.json().catch(() => null); show(d?.errors?.[0]?.message || RunvisT('form.fail', '送出失敗，請稍後再試一次。'), false); }
   } catch { show(RunvisT('form.neterr', '網路連線出錯，請稍後再試一次。'), false); }
   finally { btn.disabled = false; btn.textContent = original; }

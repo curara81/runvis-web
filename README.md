@@ -118,6 +118,16 @@ python3 tools/og_cards.py      # 6개 시장 공유 카드 (n.hero.h1 을 고쳤
 (?lang= 로 언어를 바꿀 때 JSON-LD를 다시 쓰는 런타임 사본), 그리고 그 페이지의
 `<head>`에 hreflang 7줄. 나머지(프리렌더 사본·sitemap·검사)는 따라온다.
 
+코스 GPX(`gpx/*.gpx`)나 `course-catalog.json`을 건드렸을 때는 이것도 돌린다:
+
+```
+node tools/check-gpx.mjs      # 13개: GPX 1.1 형식 · 점 간격 50 m 이하 · 표기 거리와 실측 0.1 km 이내 · 상승고도 · 편도 표시
+```
+
+앱은 고도를 **5점 이동평균**으로 다듬은 뒤 상승을 세기 때문에, 점을 더하거나 빼면 같은 경로라도
+앱이 보여 주는 상승고도가 달라진다. 그래서 GPX를 고치면 카탈로그 `ascentM`과 히어로의 남산 정상
+업힐 숫자(`src/index.html`의 `data-count`)를 이 스크립트가 말하는 값으로 다시 맞춘다.
+
 앱 저장소가 움직였을 때(테스트·문자열 개수가 바뀌었을 때)는 그 앞에 한 번 더:
 
 ```
@@ -339,6 +349,20 @@ python3 -m http.server 8000
   합성 탭을 받지 않는다는 `regenerate-screens.md`의 메모가 틀렸다(절차:
   `tools/watch-capture.md`). 6화면 × 6언어 36장이 있고 `i18n.js`의 `SHOTS`와
   `tools/i18n-lib.mjs`의 `SHOTS`가 워치 6종을 포함한다.
+
+## 출시·홍보 시점에 할 일 (2026-12-21 홈페이지 점검에서 넘긴 것)
+지금은 하지 않는다. 조건이 생겼을 때 한 번에 처리한다.
+- [ ] **SNS 계정이 생기면**: 푸터에 인스타그램·페이스북 링크를 넣고, JSON-LD의 `sameAs`에 같은 주소를 넣는다
+  (`tools/i18n-lib.mjs`의 `PAGE_META`와 `i18n.js`의 런타임 사본 두 곳).
+- [ ] **App Store 출시 때**: JSON-LD `SoftwareApplication`에 `offers`(확정 원화 가격만), `<head>`에
+  `apple-itunes-app` 메타(앱 ID 6849243036), 필요하면 `/.well-known/apple-app-site-association`
+  (유니버설 링크를 쓸 때만). 베타 폼 자리에 App Store 버튼.
+- [ ] **sitemap `lastmod`**: 지금 sitemap.xml에는 `lastmod`가 없다(42개 URL만). 넣으려면 `tools/prerender.mjs`의
+  sitemap 생성부에서 페이지별 실제 변경일을 쓴다 — 빌드할 때마다 오늘 날짜로 바뀌는 값은 넣지 않는다.
+- [ ] **"첫 1개월 무료" 문구**: App Store Connect에서 도입 할인(introductory offer)을 실제로 설정한 뒤에만
+  유지한다. 설정하지 않고 출시하면 6개 사전에서 그 문구를 지운다.
+- [ ] **개인정보처리방침 버전**: 지금 2.0(2026-12-21 — 정보주체의 권리·보호책임자 절 추가, 국외 이전 항목 보강).
+  절 번호 1~9는 앱과 문서가 가리키므로 바꾸지 않는다. 새 절은 9 뒤에 넣는다.
 
 ## 에셋 현황
 - **아이폰 프레임 30장**: 실기기(시뮬레이터) 캡처 완료. 언어별 5벌 + 한국어 기본.

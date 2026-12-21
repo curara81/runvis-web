@@ -3,6 +3,7 @@
 <metadata><name>남산 정상 업힐</name><desc>Route: OpenStreetMap paths. Elevation: Copernicus DEM / NASA SRTMGL1 (public domain).</desc><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/1-0/</license></copyright><link href="https://www.openstreetmap.org/copyright"><text>© OpenStreetMap contributors · ODbL 1.0</text></link></metadata>
 <trk><name>남산 정상 업힐</name><trkseg>
 <trkpt lat="37.555925" lon="126.976973"><ele>67.7</ele></trkpt>
+<trkpt lat="37.555685" lon="126.976756"><ele>69.2</ele></trkpt>
 <trkpt lat="37.555445" lon="126.976539"><ele>70.7</ele></trkpt>
 <trkpt lat="37.555237" lon="126.976624"><ele>73.0</ele></trkpt>
 <trkpt lat="37.555136" lon="126.976740"><ele>74.3</ele></trkpt>
@@ -49,6 +50,7 @@
 <trkpt lat="37.550742" lon="126.984861"><ele>141.2</ele></trkpt>
 <trkpt lat="37.550648" lon="126.985017"><ele>142.8</ele></trkpt>
 <trkpt lat="37.550542" lon="126.985094"><ele>142.8</ele></trkpt>
+<trkpt lat="37.550280" lon="126.985000"><ele>146.5</ele></trkpt>
 <trkpt lat="37.550019" lon="126.984905"><ele>150.2</ele></trkpt>
 <trkpt lat="37.549851" lon="126.984910"><ele>152.6</ele></trkpt>
 <trkpt lat="37.549751" lon="126.985013"><ele>152.9</ele></trkpt>
@@ -134,6 +136,7 @@
 <trkpt lat="37.549709" lon="126.985079"><ele>152.7</ele></trkpt>
 <trkpt lat="37.549788" lon="126.984959"><ele>152.4</ele></trkpt>
 <trkpt lat="37.549941" lon="126.984885"><ele>151.3</ele></trkpt>
+<trkpt lat="37.550193" lon="126.984977"><ele>148.9</ele></trkpt>
 <trkpt lat="37.550446" lon="126.985069"><ele>146.4</ele></trkpt>
 <trkpt lat="37.550618" lon="126.985065"><ele>143.9</ele></trkpt>
 <trkpt lat="37.550742" lon="126.984861"><ele>142.2</ele></trkpt>
@@ -180,6 +183,7 @@
 <trkpt lat="37.555136" lon="126.976740"><ele>72.5</ele></trkpt>
 <trkpt lat="37.555237" lon="126.976624"><ele>71.2</ele></trkpt>
 <trkpt lat="37.555445" lon="126.976539"><ele>68.9</ele></trkpt>
+<trkpt lat="37.555657" lon="126.976705"><ele>67.4</ele></trkpt>
 <trkpt lat="37.555870" lon="126.976870"><ele>65.9</ele></trkpt>
 <trkpt lat="37.555925" lon="126.976973"><ele>65.9</ele></trkpt>
 </trkseg></trk></gpx>

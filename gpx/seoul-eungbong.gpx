@@ -4,13 +4,16 @@
 <trk><name>응봉산 계단</name><trkseg>
 <trkpt lat="37.550342" lon="127.034581"><ele>18.8</ele></trkpt>
 <trkpt lat="37.550136" lon="127.034435"><ele>20.7</ele></trkpt>
+<trkpt lat="37.549936" lon="127.034298"><ele>21.7</ele></trkpt>
 <trkpt lat="37.549736" lon="127.034161"><ele>22.7</ele></trkpt>
+<trkpt lat="37.549354" lon="127.033919"><ele>24.6</ele></trkpt>
 <trkpt lat="37.548971" lon="127.033678"><ele>26.5</ele></trkpt>
 <trkpt lat="37.548936" lon="127.033520"><ele>27.3</ele></trkpt>
 <trkpt lat="37.549107" lon="127.033287"><ele>28.6</ele></trkpt>
 <trkpt lat="37.549181" lon="127.033176"><ele>31.3</ele></trkpt>
 <trkpt lat="37.549060" lon="127.033067"><ele>33.0</ele></trkpt>
 <trkpt lat="37.548971" lon="127.032988"><ele>34.5</ele></trkpt>
+<trkpt lat="37.548754" lon="127.032813"><ele>37.7</ele></trkpt>
 <trkpt lat="37.548537" lon="127.032637"><ele>40.9</ele></trkpt>
 <trkpt lat="37.548575" lon="127.032487"><ele>42.0</ele></trkpt>
 <trkpt lat="37.548614" lon="127.032353"><ele>42.0</ele></trkpt>
@@ -72,7 +75,10 @@
 <trkpt lat="37.549107" lon="127.033287"><ele>28.6</ele></trkpt>
 <trkpt lat="37.548994" lon="127.033456"><ele>27.3</ele></trkpt>
 <trkpt lat="37.548926" lon="127.033575"><ele>26.5</ele></trkpt>
+<trkpt lat="37.549196" lon="127.033770"><ele>25.2</ele></trkpt>
+<trkpt lat="37.549466" lon="127.033966"><ele>24.0</ele></trkpt>
 <trkpt lat="37.549736" lon="127.034161"><ele>22.7</ele></trkpt>
+<trkpt lat="37.549936" lon="127.034298"><ele>21.6</ele></trkpt>
 <trkpt lat="37.550136" lon="127.034435"><ele>20.6</ele></trkpt>
 <trkpt lat="37.550342" lon="127.034581"><ele>18.8</ele></trkpt>
 </trkseg></trk></gpx>

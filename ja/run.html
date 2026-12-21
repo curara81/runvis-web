@@ -37,7 +37,9 @@ window.RunvisPageLang="ja";window.RunvisBase="/";
 <link rel="alternate" hreflang="es" href="https://runvis.app/es/run.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://runvis.app/zh/run.html">
 <link rel="alternate" hreflang="de" href="https://runvis.app/de/run.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="/assets/icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -289,16 +291,16 @@ window.RunvisPageLang="ja";window.RunvisBase="/";
     </div>
     <div class="dsign rv">
       <h3 data-i18n="r.signup.h">5km、最後まで走りきりましたね</h3>
-      <p data-i18n="r.signup.p">いま読んだ案内を自分の手首で聞いてみたくなったら、ここからそのまま申し込めます。開始日が決まったら、このアドレスにお知らせし、招待は申し込み順にお送りします。</p>
+      <p data-i18n="r.signup.p">いま読んだ案内を自分の手首で聞いてみたくなったら、ここからそのまま申し込めます。ただいまベータテスターを募集中で、招待は申し込み順にお送りします。</p>
       <form action="https://formspree.io/f/xnjeyalr" id="demoForm" method="POST">
         <label class="flabel" for="demoEmail" data-i18n="ph.email">メールアドレス</label>
         <input id="demoEmail" name="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required type="email">
         <input type="hidden" name="entry" value="run">
         <input type="hidden" name="lang" value="ko">
         <div class="consent">
-          <div>· <b data-i18n="t161">収集目的</b><span data-i18n="cs.purpose">：ベータ開始日のお知らせとTestFlightベータ招待の送付</span></div>
+          <div>· <b data-i18n="t161">収集目的</b><span data-i18n="cs.purpose">：ベータに関するお知らせとTestFlightベータ招待の送付</span></div>
           <div>· <b data-i18n="t162">保管期間</b><span data-i18n="cs.retain">：ベータ招待の送付など収集目的を達成した時点で遅滞なく破棄・遅くとも収集日から1年以内</span></div>
-          <label><input name="privacy_consent" type="checkbox" value="yes" required> <span data-i18n="n.beta.required">（必須）ベータ開始日のお知らせと招待の送付のためにメールアドレスを収集・利用することに同意します。</span></label>
+          <label><input name="privacy_consent" type="checkbox" value="yes" required> <span data-i18n="n.beta.required">（必須）ベータに関するお知らせと招待の送付のためにメールアドレスを収集・利用することに同意します。</span></label>
           <label><input name="marketing_consent" type="checkbox" value="yes"> <span data-i18n="cs.marketing">（任意）リリース情報やアップデートなどのお知らせを受け取ることに同意します。</span></label>
           <div style="margin-top:8px">· <a href="privacy.html" style="color:var(--green)" data-i18n="n.priv.link">プライバシーポリシー</a></div>
         </div>
@@ -453,7 +455,7 @@ if (demoForm) demoForm.addEventListener('submit', async e => {
   btn.textContent = RunvisT('form.sending', '送信中…');
   try {
     const res = await fetch(demoForm.action, { method: 'POST', body: new FormData(demoForm), headers: { Accept: 'application/json' } });
-    if (res.ok) { show(RunvisT('form.ok', 'お申し込みを受け付けました。ベータの開始日が決まったら、このアドレスにお知らせします。ベータが始まったら、申し込み順に招待状をお送りします。確認メールは届きませんので、上に表示されたアドレスに間違いがないか、念のためもう一度ご確認ください。登録の削除をご希望のときは、いつでも help@runvis.app までご連絡ください。お待ちいただく間に、5kmデモを走ってみてください。'), true); demoForm.reset(); }
+    if (res.ok) { show(RunvisT('form.ok', 'お申し込みを受け付けました。申し込み順に、このアドレスへTestFlightの招待状をお送りします。確認メールは届きませんので、上に表示されたアドレスに間違いがないか、念のためもう一度ご確認ください。登録の削除をご希望のときは、いつでも help@runvis.app までご連絡ください。お待ちいただく間に、5kmデモを走ってみてください。'), true); demoForm.reset(); }
     else { const d = await res.json().catch(() => null); show(d?.errors?.[0]?.message || RunvisT('form.fail', '送信できませんでした。少し時間をおいて、もう一度お試しください。'), false); }
   } catch { show(RunvisT('form.neterr', 'ネットワークエラーです。少し時間をおいて、もう一度お試しください。'), false); }
   finally { btn.disabled = false; btn.textContent = original; }
