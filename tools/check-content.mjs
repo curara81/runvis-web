@@ -2205,9 +2205,13 @@ console.log('\n[37] recorded example-coaching voice == Korean dictionary sentenc
     }
     const named = new Set([...map.values()].map((n) => n + '.mp3'));
     if (named.size !== map.size) bad.push('src/index.html: two sentences of the RECORDED map point at the same file — one of the chips would say the other one\'s words');
+    // The 5 km demo (src/run.html) keeps its own map of the same shape, checked in [38]; a file either page
+    // names is in use.
+    const runBlock = fs.readFileSync(path.join(ROOT, 'src/run.html'), 'utf8').match(/const RECORDED=\{ko:\{([\s\S]*?)\}\};/);
+    const runNamed = new Set(runBlock ? [...runBlock[1].matchAll(/'((?:[^'\\]|\\.)*)'\s*:\s*'([^']+)'/g)].map((m) => m[2] + '.mp3') : []);
     const dir = path.join(ROOT, 'assets/voice');
     for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
-      if (!f.startsWith('.') && !named.has(f)) bad.push(`assets/voice/${f} is not named by the RECORDED map`);
+      if (!f.startsWith('.') && !named.has(f) && !runNamed.has(f)) bad.push(`assets/voice/${f} is not named by a RECORDED map (src/index.html or src/run.html)`);
     }
     // Every built copy must carry the same map: the Korean page plays it, and a visitor who lands on another
     // language and switches to Korean in the page reads the map of THAT copy.
@@ -2221,6 +2225,95 @@ console.log('\n[37] recorded example-coaching voice == Korean dictionary sentenc
     if (says.length !== keys.length) bad.push(`src/index.html: ${says.length} chips carry data-say, expected ${keys.length}`);
     says.forEach((sentence, i) => { if (sentence !== want[i]) bad.push(`src/index.html: chip ${i + 1} data-say differs from t-ko.js ${keys[i]}`); });
     if (!bad.length) ok(`${map.size} sentences, ${named.size} files, ${(bytes / 1024).toFixed(0)} KB — loaded only when a chip is pressed`);
+  }
+  if (bad.length) fail(bad.join('\n       '));
+}
+
+// [38] The 5 km demo (run.html) lets every voice box be heard: a 들어 보기 button per box, a RECORDING in Korean
+// and the browser's voice in the other five languages. Same lookup-by-exact-sentence as [37], so the same quiet
+// failure: change a line in t-ko.js and that box goes back to the browser voice without anyone noticing. Held here:
+//   - every .voice box has exactly one button, and the button names the key of the quote in its own box
+//   - every such key has a recording for its CURRENT Korean wording, and the map keeps no line no box says
+//   - the files exist and are a plausible size (the briefing is ~18 s, hence the higher ceiling than [37])
+//   - a file this page shares with index.html (the hill line) carries the same sentence there
+//   - all six built copies carry this map, the buttons and the live region
+console.log('\n[38] 5 km demo voice boxes == Korean dictionary sentences == assets/voice files');
+{
+  const html = fs.readFileSync(path.join(ROOT, 'src/run.html'), 'utf8');
+  const RE = /const RECORDED=\{ko:\{([\s\S]*?)\}\};/;
+  const parse = (body) => new Map([...body.matchAll(/'((?:[^'\\]|\\.)*)'\s*:\s*'([^']+)'/g)]
+    .map((m) => [m[1].replace(/\\'/g, "'").replace(/\\\\/g, '\\'), m[2]]));
+  const block = html.match(RE);
+  const bad = [];
+  if (!block) bad.push('src/run.html: the RECORDED map is gone — every box would speak in the browser voice');
+  else {
+    const map = parse(block[1]);
+    const lines = block[1].split('\n').map((l) => l.trim()).filter(Boolean);
+    if (lines.length !== map.size) bad.push(`src/run.html: the RECORDED map has ${lines.length} lines but ${map.size} readable entries — one sentence per line, single-quoted, no repeats`);
+    // The boxes, in page order: <div class="voice …"> … <button class="vplay" data-say="K"> … <p id="say-K" data-i18n="K">
+    // Read the same way from src and from each built copy (below), so a copy whose button points at another box's
+    // quote, or whose quote is gone, cannot hide behind a matching button count.
+    const readBoxes = (page, label) => {
+      // A box ends at its WHY line. One without it would run to the end of the page and borrow the next box's button.
+      const chunks = page.split(/<div class="voice rv"/).slice(1);
+      chunks.forEach((chunk, i) => { if (!chunk.includes('<div class="why"')) bad.push(`${label}: voice box ${i + 1} has no <div class="why"> — its end cannot be found`); });
+      const boxes = chunks.map((chunk) => (chunk.includes('<div class="why"') ? chunk.slice(0, chunk.indexOf('<div class="why"')) : ''));
+      // …and no box may sit outside that split: a <div class="voice"> without `rv`, or with the classes the other way
+      // round, would have no button and nothing above would notice.
+      const anyVoice = [...page.matchAll(/<div\b[^>]*\bclass="([^"]*)"/g)].filter((m) => m[1].split(/\s+/).includes('voice')).length;
+      if (anyVoice !== boxes.length) bad.push(`${label}: ${anyVoice} elements carry the voice class but ${boxes.length} are written as <div class="voice rv" — the others are unchecked`);
+      const found = [];
+      boxes.forEach((box, i) => {
+        const says = [...box.matchAll(/<button class="vplay"[^>]*\sdata-say="([^"]+)"[^>]*\saria-describedby="([^"]+)"/g)];
+        const quote = box.match(/<p id="([^"]+)" data-i18n="([^"]+)">/);
+        if (says.length !== 1) { bad.push(`${label}: voice box ${i + 1} has ${says.length} 들어 보기 buttons, expected 1`); return; }
+        if (!quote) { bad.push(`${label}: voice box ${i + 1} has no <p id=… data-i18n=…> quote`); return; }
+        // The page plays the FIRST <p data-i18n> of the box; a second one ahead of the quote would be read instead.
+        const lines = (box.match(/<p\b[^>]*\sdata-i18n="/g) || []).length;
+        if (lines !== 1) bad.push(`${label}: voice box ${i + 1} has ${lines} <p data-i18n> lines, expected 1`);
+        if (says[0][1] !== quote[2]) bad.push(`${label}: voice box ${i + 1}: the button says ${says[0][1]} but the quote in the box is ${quote[2]}`);
+        if (says[0][2] !== quote[1]) bad.push(`${label}: voice box ${i + 1}: aria-describedby="${says[0][2]}" is not the quote's id "${quote[1]}"`);
+        found.push(quote[2]);
+      });
+      if (new Set(found).size !== found.length) bad.push(`${label}: two voice boxes carry the same quote key`);
+      return found;
+    };
+    const keys = readBoxes(html, 'src/run.html');
+    if (!keys.length) bad.push('src/run.html: no voice box was found — the page and an empty map would agree about nothing');
+    const want = keys.map((k) => dicts.ko[k]);
+    want.forEach((sentence, i) => {
+      if (sentence == null) bad.push(`t-ko.js has no ${keys[i]}`);
+      else if (/<[a-z]/i.test(sentence) || /&[#a-z0-9]+;/i.test(sentence) || sentence !== sentence.trim()) bad.push(`${keys[i]} carries markup, an entity or outer spaces — the page looks the recording up by the line's trimmed text`);
+      else if (!map.has(sentence)) bad.push(`${keys[i]} has no recording for its current wording, so the box plays the browser voice: ${sentence}`);
+    });
+    const indexBlock = fs.readFileSync(path.join(ROOT, 'src/index.html'), 'utf8').match(RE);
+    const indexMap = indexBlock ? parse(indexBlock[1]) : new Map();
+    const bare = (s) => s.replace(/^[\s"“”]+|[\s"“”]+$/g, '');
+    let bytes = 0;
+    for (const [sentence, name] of map) {
+      if (!want.includes(sentence)) bad.push(`a recording is kept for a sentence no voice box says: ${sentence}`);
+      const file = path.join(ROOT, 'assets/voice', name + '.mp3');
+      if (!fs.existsSync(file)) { bad.push(`assets/voice/${name}.mp3 is missing`); continue; }
+      const size = fs.statSync(file).size;
+      bytes += size;
+      // Three to twenty seconds at 96 kbps.
+      if (size < 8 * 1024 || size > 280 * 1024) bad.push(`assets/voice/${name}.mp3 is ${(size / 1024).toFixed(0)} KB (expected 8–280 KB)`);
+      for (const [other, otherName] of indexMap) {
+        if (otherName === name && bare(other) !== bare(sentence)) bad.push(`assets/voice/${name}.mp3 is one sentence on index.html and another on run.html`);
+      }
+    }
+    if (new Set(map.values()).size !== map.size) bad.push('src/run.html: two sentences of the RECORDED map point at the same file');
+    if (!/<p id="voiceStatus"[^>]*aria-live="polite"/.test(html)) bad.push('src/run.html: the #voiceStatus live region is gone — playing / stopped would not be announced');
+    for (const rel of ALL.filter((x) => x.file === 'run.html' || x.file.endsWith('/run.html')).map((x) => x.file)) {
+      const file = path.join(ROOT, rel);
+      const page = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+      const built = page.match(RE);
+      if (!built || built[1] !== block[1]) bad.push(`${rel} (built) does not carry the RECORDED map of src/run.html — run tools/prerender.mjs`);
+      const builtKeys = readBoxes(page, `${rel} (built)`);
+      if (builtKeys.join(' ') !== keys.join(' ')) bad.push(`${rel} (built) has the boxes ${builtKeys.join(' ') || '(none)'}, src has ${keys.join(' ')}`);
+      if (!/<p id="voiceStatus"[^>]*aria-live="polite"/.test(page)) bad.push(`${rel} (built) has no #voiceStatus live region`);
+    }
+    if (!bad.length) ok(`${keys.length} boxes (${keys.join(' ')}), ${map.size} files, ${(bytes / 1024).toFixed(0)} KB — loaded only when a box is pressed`);
   }
   if (bad.length) fail(bad.join('\n       '));
 }
