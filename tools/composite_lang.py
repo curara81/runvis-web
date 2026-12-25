@@ -61,7 +61,7 @@ WATCH = dict(donor="framed-watch-hero.png", box=(79, 178, 404, 574), radius=58,
              lighten_to=None, mask="watch-glass-mask.png", palette="smooth")
 
 # startscreen = 아이폰 설정의 '워치 시작 화면' 선택 목록, goal = 워치 준비 완료 화면의 '오늘 얼마나 달리세요?'
-# (2026-12-18, tools/watch-capture.md 8절).
+# (2026-12-18, tools/_docs/watch-capture.md 8절).
 PHONE_SCREENS = ["dash", "detail", "glance", "plan", "race", "startscreen"]
 WATCH_SCREENS = ["hero", "evidence", "start", "pace", "hr", "map", "goal"]
 # capture-side locale -> site language code (t-*.js / ?lang=). The site calls

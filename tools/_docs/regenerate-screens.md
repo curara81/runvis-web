@@ -4,7 +4,7 @@
 앱 화면을 합성한 것. 앱 화면 데이터/디자인이 바뀌면 아래 순서로 재생성.
 
 ## ✅ 워치 재촬영 (2026-10-19 오후, 앱 v3.1 · 46mm 시뮬레이터)
-- 랜딩이 쓰는 워치 4종(hero·pace·hr·map)과 evidence 를 6개 언어로 다시 찍었다. 절차는 `tools/watch-capture.md`(전면 개정).
+- 랜딩이 쓰는 워치 4종(hero·pace·hr·map)과 evidence 를 6개 언어로 다시 찍었다. 절차는 `tools/_docs/watch-capture.md`(전면 개정).
   이제 심박 캡처도 앱과 같은 세로 존 기둥이고, `alt.watch.*` 6개 언어를 새 화면 설명으로 바꿨다.
 - 아이폰 30장은 그대로다. v3.1에서 바뀐 표시 이름(부하 증가 경고→부하 증가 속도 · 신선도→회복 여유 ·
   운동 부하 단위 '심박 기준')이 30장 어디에도 보이지 않는다 — detail 시트의 지표 설명은 'CTL·ATL·TSB 정의'
@@ -118,7 +118,7 @@ v3에서 화면 구성과 이동 경로가 바뀌어 아래 옛 좌표 메모 �
   다른 언어와 같은 위치에서 자를 것.
 - **워치 6종도 6개 언어 전부 실캡처 완료(2026-09-06).** 파일명 규칙은 폰과 같다
   (`framed-watch-hero.png` = 한국어, `framed-watch-hero.en.png` …). 절차는
-  **`tools/watch-capture.md`** 에 있다.
+  **`tools/_docs/watch-capture.md`** 에 있다.
 - **alt 텍스트는 캡처가 바뀌면 같이 늙는다.** `t-*.js`의 `alt.phone.*` 6개 언어가
   화면 내용을 문장으로 적어 두기 때문에, 화면이 바뀌면 alt 가 먼저 거짓이 된다.
   2026-09-06 재촬영 시점에 어긋난 것 한 건: `alt.phone.glance`가 첫 타일을
@@ -141,7 +141,7 @@ v3에서 화면 구성과 이동 경로가 바뀌어 아래 옛 좌표 메모 �
   경로"를 쓸 것. SVG 목업은 앱과 어긋나기 시작했다(탭 3개 vs 실제 4개).
 - **워치 6종(hero=오늘의 결정·evidence=오늘의 근거·start=운동 시작·pace·hr·map)도
   2026-09-05부터 워치 시뮬레이터 실캡처.** (2026-09-06 에 6개 언어로 재촬영했다 —
-  위 "현재 상태"와 `tools/watch-capture.md` 참고.) Ultra 3 시뮬 `xcrun simctl io <UDID> screenshot`
+  위 "현재 상태"와 `tools/_docs/watch-capture.md` 참고.) Ultra 3 시뮬 `xcrun simctl io <UDID> screenshot`
   (422×514) → 기존 framed-watch-*.png를 도너로 스크린 구멍(79,178)-(403,590)에 cover-fit 합성
   (PIL, 마스크는 도너 4장의 픽셀 차이로 추출). 러닝 중 화면은
   `xcrun simctl location <UDID> start --speed=3.2 37.52,126.93 37.523,126.932 …`로 이동 시뮬 후

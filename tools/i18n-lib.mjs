@@ -49,7 +49,7 @@ export const OG_LOCALE = { ko: 'ko_KR', en: 'en_US', ja: 'ja_JP', es: 'es_ES', z
  *  Five iPhone + four Apple Watch on the page (six were captured; the evidence
  *  and start frames left the landing page on 2026-10-03, their files stay in
  *  assets/). The watch set stopped being Korean-only once
- *  tools/watch-capture.md's procedure was proven to work. */
+ *  tools/_docs/watch-capture.md's procedure was proven to work. */
 export const SHOTS = new Set([
   'framed-phone-dash', 'framed-phone-detail', 'framed-phone-glance',
   'framed-phone-plan', 'framed-phone-race',

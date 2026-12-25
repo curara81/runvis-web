@@ -135,7 +135,7 @@
   // All eleven device frames — five iPhone, six Apple Watch — now exist in all
   // six languages: the app was run on the simulator under -AppleLanguages "(xx)"
   // and re-composited into the same Apple bezel
-  // (tools/regenerate-screens.md → tools/watch-capture.md → composite_lang.py).
+  // (tools/_docs/regenerate-screens.md → tools/_docs/watch-capture.md → composite_lang.py).
   // Korean is the file with no suffix; the others are `<base>.<code>.png`.
   //
   // The watch set was Korean-only through round 11 because a wrong note in

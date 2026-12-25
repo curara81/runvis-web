@@ -333,11 +333,11 @@ python3 -m http.server 8000
 - [x] 실기기 스크린샷으로 SVG 목업 교체 (`assets/framed-phone-*.{,en,ja,es,zh,de}.png` 30장)
 - [ ] 히어로 15초 워치 구동 영상 삽입 (현재는 CSS 배경 + 실기기 캡처)
 - [ ] App Store 버튼 (출시 후)
-- [x] **아이폰 캡처 30장 재촬영** — 2026-10-19 앱 v3(redesign/v3) 빌드로 다시 찍었다(절차: `tools/regenerate-screens.md` 맨 위). 아래는 그 전 기록이다. 옛 30장은 2026-09-06 07:30 빌드였다.
+- [x] **아이폰 캡처 30장 재촬영** — 2026-10-19 앱 v3(redesign/v3) 빌드로 다시 찍었다(절차: `tools/_docs/regenerate-screens.md` 맨 위). 아래는 그 전 기록이다. 옛 30장은 2026-09-06 07:30 빌드였다.
   그 뒤 `Shared/Views/RunvisDesignSystem.swift`의 상태 라벨에
   `.lineLimit(1).minimumScaleFactor(0.8)`이 들어가 줄바꿈 버그가 고쳐졌는데,
   독일어·스페인어 캡처에는 `Achtung` / `Atención`이 두 줄로 접힌 채 남아 있을 수 있다.
-  절차: `tools/regenerate-screens.md` → `tools/composite_lang.py`.
+  절차: `tools/_docs/regenerate-screens.md` → `tools/composite_lang.py`.
   재촬영하면 `tools/app-facts.json`의 `screensCapturedAt`을 올릴 것.
   **화면 문구는 손댈 것이 없다** — 라운드 12에서 `sc.build`(특정 결함을 사과하고
   '다시 촬영해서 교체할 자리'라고 적던 문단)를 6개 사전에서 지웠다. 방문자에게
@@ -347,7 +347,7 @@ python3 -m http.server 8000
   최신일 수 있다" — 이고, 이 문장은 누가 언제 재촬영하든 참이다.
 - [x] **애플워치 캡처 6장의 언어별 변형** — 2026-09-06 완료. 워치 시뮬레이터가
   합성 탭을 받지 않는다는 `regenerate-screens.md`의 메모가 틀렸다(절차:
-  `tools/watch-capture.md`). 6화면 × 6언어 36장이 있고 `i18n.js`의 `SHOTS`와
+  `tools/_docs/watch-capture.md`). 6화면 × 6언어 36장이 있고 `i18n.js`의 `SHOTS`와
   `tools/i18n-lib.mjs`의 `SHOTS`가 워치 6종을 포함한다.
 
 ## 출시·홍보 시점에 할 일 (2026-12-21 홈페이지 점검에서 넘긴 것)
