@@ -1047,9 +1047,10 @@ if (demoForm) demoForm.addEventListener('submit', async e => {
 // sentence, so a wording change in t-ko.js cannot play the wrong words: the
 // lookup misses and the box falls back to the browser voice. check-content
 // [38] makes that loud — map == Korean dictionary == files == six built pages.
-// The briefing recording leaves out "현재 여의도동 날씨입니다." exactly as the
-// app does when it speaks with its recorded voice: a place name cannot be
-// recorded ahead of time. The text keeps it, as the app's screen does.
+// The briefing recording says "지금 계신 곳의 날씨입니다." where the text has
+// "현재 여의도동 날씨입니다." — exactly what the app does when it speaks with its
+// recorded voice: a place name cannot be recorded ahead of time. The text
+// keeps the place name, as the app's screen does.
 (() => {
 const RECORDED={ko:{
   '"안녕하세요, 런비스입니다. 오늘도 함께 달려볼까요? 현재 여의도동 날씨입니다. 현재 기온 26도, 습도 78퍼센트입니다. 덥고 습해서 땀 증발이 잘 안 되는 날이에요. 수분은 15분쯤, 약 3킬로미터마다 서너 모금씩 나눠 마시는 걸 출발점으로 삼고, 목마름과 땀 양에 맞춰 조절하세요. 준비운동 시작을 눌러 주세요."':'ko-eunhye-briefing',
