@@ -9,7 +9,14 @@
 # sitemap. It was hand-counted until round 13 and still said 24 long after
 # how-it-works.html made it 30 — a number kept by hand is a number that rots.
 # Pages: 42 (7 root x 6 languages)
+# One exception: the printable copy of the user guide. A PDF cannot carry a
+# noindex tag and GitHub Pages has no setting for response headers, so the file
+# is kept out of crawling here; the guide page itself (/guide/) stays crawlable
+# and states its own indexing. This stops crawling only: a link from another
+# site can still get the bare address listed. tools/check-guide.mjs [7] checks
+# this line.
 User-agent: *
 Allow: /
+Disallow: /guide/runvis-guide-ko.pdf
 
 Sitemap: https://runvis.app/sitemap.xml

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<!-- 만든 파일 — 손으로 고치지 마세요. 원문: guide/_src/ko.md · 틀: tools/guide-lib.mjs · 다시 만들기: node tools/build-guide.mjs -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Runvis 처음 2주 사용 설명서</title>
+<meta name="description" content="Runvis를 처음 쓰는 2주 동안 무엇을 보고 무엇을 누르면 되는지 하루에 한 쪽씩 알려 주는 사용 설명서.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://runvis.app/guide/">
+<meta property="og:title" content="Runvis 처음 2주 사용 설명서">
+<meta property="og:description" content="Runvis를 처음 쓰는 2주 동안 무엇을 보고 무엇을 누르면 되는지 하루에 한 쪽씩 알려 주는 사용 설명서.">
+<meta property="og:url" content="https://runvis.app/guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Runvis">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://runvis.app/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+:root{
+--bg:#07090a;--card:#101316;--card2:#161a1e;--line:#24282e;--line2:#343a41;
+--text:#f2f3f5;--dim:#a8aeb5;--dim2:#828990;--green:#3DDC84;--ink-on-green:#04130a;
+--ui-bg:rgba(61,220,132,.14);--ui-ink:#d9f7e6;--dev:#000;--pill:#1b2025;
+color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:12px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;
+-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:var(--green);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--green);color:var(--ink-on-green);padding:8px 14px;border-radius:0 0 10px 0;font-weight:700}
+.skip:focus{left:0}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 72px}
+.topbar{margin-bottom:10px}
+.back{color:var(--dim);font-size:.9rem;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.back:hover{color:var(--text)}
+h1,h2,h3{text-wrap:balance;line-height:1.32}
+h1{font-size:1.75rem;margin:0 0 6px;letter-spacing:-.01em}
+.lead{margin:0;color:var(--text);font-size:1.05rem}
+.stamp{margin:6px 0 0;color:var(--dim2);font-size:.85rem}
+.intro{margin-top:18px}
+.intro p{margin:0 0 10px;color:var(--dim)}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:1.35em}
+li{margin:0 0 6px}
+li::marker{color:var(--dim2)}
+strong{font-weight:700}
+.ui{font-weight:650;background:var(--ui-bg);color:var(--ui-ink);border-radius:.36em;padding:.06em .28em;
+box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.acts{margin:22px 0 6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.act{appearance:none;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-weight:700;font-size:.95rem;
+padding:10px 16px;border-radius:12px;text-decoration:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.act:hover{border-color:var(--green)}
+.act:active{transform:translateY(1px)}
+.act-sub{color:var(--dim);font-size:.88rem;display:inline-flex;align-items:center;min-height:44px}
+.acts-note{flex-basis:100%;margin:2px 0 0;color:var(--dim2);font-size:.85rem}
+.toc{margin:26px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 8px}
+.toc-h{margin:0 0 8px;font-size:1rem;color:var(--dim)}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0;border-top:1px solid var(--line)}
+.toc li:first-child{border-top:0}
+.toc a{display:grid;grid-template-columns:3.2em 1fr;gap:2px 8px;align-items:baseline;padding:10px 2px;color:var(--text);text-decoration:none;min-height:44px}
+.toc a:hover .tt{color:var(--green)}
+.toc .no{color:var(--green);font-weight:700;font-size:.9rem;font-variant-numeric:tabular-nums}
+.toc .tt{font-weight:600;line-height:1.4}
+.toc .wh{grid-column:2;color:var(--dim2);font-size:.82rem}
+.pg{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.pg-h{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.pg-no{color:var(--ink-on-green);background:var(--green);font-weight:800;font-size:.82rem;border-radius:999px;padding:2px 10px;font-variant-numeric:tabular-nums}
+.pg-wh{color:var(--dim);font-size:.88rem}
+.pg h2{font-size:1.4rem;margin:0 0 14px;letter-spacing:-.01em}
+.pg h3{font-size:1.02rem;margin:22px 0 8px;color:var(--green)}
+.note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;padding:10px 14px;color:var(--dim)}
+.up{margin:8px 0 0;font-size:.85rem}
+.up a{color:var(--dim2);display:inline-flex;align-items:center;min-height:44px}
+.words{margin:0}
+.words>div{padding:12px 0;border-top:1px solid var(--line);scroll-margin-top:12px}
+.words>div:first-child{border-top:0}
+.words dt{font-weight:700}
+.words dd{margin:2px 0 0;color:var(--dim)}
+.words>div:target dt{color:var(--green)}
+.scr{margin:18px 0 20px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scr figcaption{color:var(--dim2);font-size:.78rem}
+.scr-dev{width:min(100%,304px);background:var(--dev);border:1px solid var(--line2);border-radius:30px;padding:18px 15px;
+display:flex;flex-direction:column;gap:9px;font-size:14px;line-height:1.45;word-break:keep-all}
+.scr-watch .scr-dev{width:min(100%,214px);border-radius:40px;padding:18px 14px;font-size:13px;gap:8px}
+.scr-dev>div{position:relative}
+.s-bar{font-weight:800;font-size:1.3em;letter-spacing:-.01em}
+.s-label{color:var(--dim);font-size:.82em;font-weight:650}
+.s-headline{font-weight:800;font-size:1.32em;line-height:1.3;letter-spacing:-.01em}
+.s-text{color:var(--dim);font-size:.92em}
+.s-btn{border-radius:13px;padding:11px 12px;text-align:center;font-weight:700}
+.s-primary{background:var(--green);color:var(--ink-on-green)}
+.s-secondary{background:var(--pill);color:var(--text)}
+.s-choice{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.s-choice span{background:var(--pill);border-radius:13px;padding:10px 6px;text-align:center;font-weight:650;font-size:.92em}
+.s-link{color:var(--green);font-weight:650;text-align:center;font-size:.95em;padding:2px 0}
+.s-card{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:2px}
+.s-card b{font-size:.88em;color:var(--dim);font-weight:650}
+.s-card .v{font-weight:800;font-size:1.15em}
+.s-card .s{color:var(--dim);font-size:.85em}
+.s-row{background:var(--card2);border-radius:12px;padding:9px 12px;display:grid;gap:1px}
+.s-row b{font-weight:700}
+.s-row span{color:var(--dim);font-size:.85em}
+.s-lock{background:var(--card2);border-radius:12px;padding:9px 12px 9px 36px;color:var(--dim)}
+.s-lock::before{content:"";position:absolute;left:12px;top:50%;width:15px;height:15px;transform:translateY(-50%);background:currentColor;
+-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 9V7a5 5 0 0 0-10 0v2H5v13h14V9h-2Zm-8 0V7a3 3 0 0 1 6 0v2H9Z'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 9V7a5 5 0 0 0-10 0v2H5v13h14V9h-2Zm-8 0V7a3 3 0 0 1 6 0v2H9Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.s-ring{display:flex;align-items:center;gap:12px;font-weight:650}
+.s-ring .num{flex:none;width:58px;height:58px;border-radius:50%;border:5px solid var(--green);display:grid;place-items:center;font-weight:800;font-size:1.25em;font-variant-numeric:tabular-nums}
+.s-badge span{display:inline-block;border:1px solid var(--line2);border-radius:999px;padding:2px 10px;font-size:.84em;color:var(--dim)}
+.s-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:1px solid var(--line);margin-top:4px;padding-top:9px;text-align:center;font-size:.8em;color:var(--dim2)}
+.s-tabs .on{color:var(--green);font-weight:700}
+.s-gap{height:6px}
+.scr .n{position:absolute;right:-9px;top:-9px;width:22px;height:22px;border-radius:50%;background:var(--text);color:#000;
+font-size:12px;font-weight:800;font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 2px var(--dev)}
+.s-badge .n{position:static;display:inline-grid;margin-left:6px;vertical-align:middle}
+.s-link>.n,.s-label>.n,.s-text>.n,.s-headline>.n{top:50%;transform:translateY(-50%)}
+.foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim2);font-size:.84rem}
+.foot p{margin:0 0 6px}
+.foot a{color:var(--dim)}
+.cover{display:none}
+@media (max-width:420px){
+body{font-size:16px}
+.wrap{padding:22px 16px 64px}
+h1{font-size:1.55rem}
+.pg h2{font-size:1.28rem}
+}
+@page{size:A4;margin:15mm 16mm 15mm;
+@bottom-left{font:7.5pt/1.3 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;color:#8a8a8a;white-space:nowrap;vertical-align:top;padding-top:5.5mm}
+@bottom-right{font:7.5pt/1.3 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;color:#8a8a8a;white-space:nowrap;vertical-align:top;padding-top:5.5mm}
+}
+@media print{
+:root{--bg:#fff;--card:#f5f6f7;--card2:#f0f2f3;--line:#d9dcdf;--line2:#bfc4c9;--text:#14171a;--dim:#454b52;--dim2:#6b727a;
+--green:#11834a;--ink-on-green:#fff;--ui-bg:#e4f4eb;--ui-ink:#0b5c33;--dev:#fff;--pill:#e9ecee;color-scheme:light}
+html{scroll-behavior:auto}
+body{font-size:10.4pt;line-height:1.56;background:#fff}
+.noprint{display:none!important}
+.wrap{max-width:none;padding:0}
+a{color:inherit;text-decoration:none}
+p{margin:0 0 2.4mm}
+ul,ol{margin:0 0 2.6mm}
+li{margin:0 0 1.1mm}
+h1{font-size:19pt}
+.intro{margin-top:4mm}
+.cover{display:flex;flex-direction:column;justify-content:center;min-height:255mm;break-after:page;page-break-after:always}
+.cover p{margin:0}
+.cover-brand{font-size:15pt;font-weight:800;color:var(--green);letter-spacing:.02em}
+.cover-title{font-size:34pt;font-weight:800;line-height:1.2;margin-top:6mm!important;letter-spacing:-.02em}
+.cover-sub{font-size:14pt;color:var(--dim);margin-top:5mm!important}
+.cover-meta{font-size:11pt;color:var(--dim2);margin-top:14mm!important}
+.cover-url{font-size:12pt;margin-top:22mm!important;border-top:1px solid var(--line2);padding-top:6mm;line-height:1.6}
+.cover-url b{font-size:17pt}
+.cover-foot{font-size:9.5pt;color:var(--dim2);margin-top:8mm!important;max-width:120mm;line-height:1.6}
+.toc{border:0;padding:0;margin:7mm 0 0;background:none;break-after:page;page-break-after:always}
+.toc-h{font-size:11pt;margin-bottom:1mm}
+.toc a{min-height:0;padding:2.5mm 0;grid-template-columns:3.4em 1fr auto;gap:0 4mm}
+.toc .no{color:var(--green)}
+.toc .wh{grid-column:3;font-size:8.6pt;text-align:right}
+.pg{margin-top:0;padding-top:0;border-top:0;break-before:page;page-break-before:always;display:flow-root}
+.pg-h{margin-bottom:1.5mm}
+.pg h2{font-size:16pt;margin-bottom:4mm}
+.pg h3{font-size:10.6pt;margin:4.4mm 0 1.6mm;break-after:avoid}
+.scr,.note,.words>div,li{break-inside:avoid}
+.scr{float:right;clear:right;width:66mm;margin:0.5mm 0 5mm 8mm;gap:1.5mm}
+.scr-watch{width:52mm}
+.scr figcaption{font-size:7.4pt;text-align:center}
+.scr-dev{width:100%;font-size:8.6pt;border-color:#9aa1a8;border-radius:7mm;padding:4mm 3.4mm;gap:1.9mm}
+.scr-watch .scr-dev{width:100%;font-size:8.3pt;border-radius:9mm;padding:4mm 3.2mm;gap:1.7mm}
+.s-btn{padding:2.3mm 2.4mm;border-radius:2.8mm}
+.s-choice span{padding:2.1mm 1.2mm;border-radius:2.8mm}
+.s-card{padding:2.1mm 2.6mm;border-radius:3mm}
+.s-row{padding:1.9mm 2.6mm;border-radius:2.6mm}
+.s-lock{padding:1.9mm 2.6mm 1.9mm 8mm;border-radius:2.6mm}
+.s-lock::before{left:2.6mm;width:3.4mm;height:3.4mm}
+.s-ring .num{width:13mm;height:13mm;border-width:1.2mm;border-color:var(--green)}
+.s-tabs{padding-top:1.9mm}
+.scr .n{background:#14171a;color:#fff;box-shadow:0 0 0 2px #fff;width:4.6mm;height:4.6mm;font-size:7.4pt;right:-2mm;top:-2mm}
+.note{display:flow-root;padding:2mm 3mm}
+.up{display:none}
+.words{columns:2;column-gap:9mm;break-inside:avoid}
+.words>div{padding:2mm 0;border-top:0}
+.words dd{margin:0}
+.foot{break-inside:avoid;margin-top:9mm;font-size:8.4pt}
+}
+@page{@bottom-left{content:"Runvis 처음 2주 사용 설명서 · 앱 3.7.0 기준 · 2026년 12월 25일 고침"}@bottom-right{content:"최신판 runvis.app/guide/"}}
+@page:first{@bottom-left{content:none}@bottom-right{content:none}}
+</style>
+</head>
+<body>
+<a class="skip noprint" href="#main">본문으로 건너뛰기</a>
+<div class="cover" aria-hidden="true">
+<p class="cover-brand">Runvis</p>
+<p class="cover-title">처음 2주 사용 설명서</p>
+<p class="cover-sub">달리기가 처음이어도, 하루에 한 쪽씩</p>
+<p class="cover-meta">앱 3.7.0 기준 · 2026년 12월 25일 고침</p>
+<p class="cover-url">늘 최신판은 여기에 있어요<br><b>runvis.app/guide/</b></p>
+<p class="cover-foot">이 PDF는 받은 날의 내용이에요. 앱이 바뀌면 설명서도 바뀌니, 화면과 다르면 위 주소의 최신판을 보세요.</p>
+</div>
+<main class="wrap" id="main">
+<div class="topbar noprint"><a class="back" href="/">← Runvis 홈으로</a></div>
+<h1>Runvis 처음 2주 사용 설명서</h1>
+<p class="lead">달리기가 처음이어도, 하루에 한 쪽씩</p>
+<p class="stamp">앱 3.7.0 기준 · 2026년 12월 25일 고침</p>
+<div class="intro">
+<p>Runvis에는 화면도 숫자도 많아요. 처음 2주 동안은 이 설명서에 나온 것만 보면 돼요. 한 쪽에 한 가지씩, 그날 볼 것과 누를 것만 적었어요. 순서대로 읽지 않아도 되고, 그날 해당하는 쪽만 펴면 돼요.</p>
+<p><b class="ui">오늘의 결정</b>처럼 칠해진 글자는 화면에 보이는 글자 그대로예요. ○○은 날마다 달라지는 숫자나 이름이 들어가는 자리예요. 그림 속 번호는 그 쪽에 있는 번호 목록의 번호와 같아요.</p>
+</div>
+<div class="acts noprint">
+<a class="act" href="runvis-guide-ko.pdf" download>PDF로 받기</a>
+<button class="act" type="button" id="send">나에게 보내기</button>
+<a class="act-sub" href="mailto:?subject=Runvis%20%EC%B2%98%EC%9D%8C%202%EC%A3%BC%20%EC%82%AC%EC%9A%A9%20%EC%84%A4%EB%AA%85%EC%84%9C&amp;body=https%3A%2F%2Frunvis.app%2Fguide%2F">메일 쓰기 화면으로 보내기</a>
+<p class="acts-note" id="sendmsg" role="status">보내기는 내 기기의 공유 화면과 메일 앱이 해요. Runvis는 메일 주소나 연락처를 받지 않아요.</p>
+</div>
+<nav class="toc" id="toc" aria-label="차례">
+<h2 class="toc-h">차례</h2>
+<ol><li><a href="#p0"><span class="no">0쪽</span><span class="tt">이 설명서 쓰는 법 — 매일 볼 것은 한 문장</span><span class="wh">설치한 날</span></a></li><li><a href="#p1"><span class="no">1쪽</span><span class="tt">한 문장 읽고, 버튼 하나만</span><span class="wh">첫날</span></a></li><li><a href="#p2"><span class="no">2쪽</span><span class="tt">달리는 동안 — 워치 화면과 목소리</span><span class="wh">첫 러닝</span></a></li><li><a href="#p3"><span class="no">3쪽</span><span class="tt">달리고 나서 — 숫자 세 개만</span><span class="wh">첫 러닝 뒤</span></a></li><li><a href="#p4"><span class="no">4쪽</span><span class="tt">&quot;오늘은 쉬어요&quot;가 나왔을 때</span><span class="wh">쉬는 날이 처음 나온 날</span></a></li><li><a href="#p5"><span class="no">5쪽</span><span class="tt">워치를 차고 자면 생기는 일</span><span class="wh">2~3일째</span></a></li><li><a href="#p6"><span class="no">6쪽</span><span class="tt">20분밖에 없는 날</span><span class="wh">바쁜 날</span></a></li><li><a href="#p7"><span class="no">7쪽</span><span class="tt">이번 주 플랜 읽는 법</span><span class="wh">첫 주말</span></a></li><li><a href="#p8"><span class="no">8쪽</span><span class="tt">덥거나 춥거나 공기가 나쁜 날</span><span class="wh">날씨가 궂은 날</span></a></li><li><a href="#p9"><span class="no">9쪽</span><span class="tt">점수가 생겼어요 — 러닝 준비도</span><span class="wh">점수가 처음 보인 날</span></a></li><li><a href="#p10"><span class="no">10쪽</span><span class="tt">무료로 되는 것, 구독하면 더해지는 것</span><span class="wh">자물쇠를 처음 만난 날</span></a></li><li><a href="#p11"><span class="no">11쪽</span><span class="tt">이제 봐도 되는 것 — 평소와 비교</span><span class="wh">2주째</span></a></li><li><a href="#p12"><span class="no">12쪽</span><span class="tt">워치만 차고 나갈 때</span><span class="wh">아무 때나</span></a></li><li><a href="#p13"><span class="no">13쪽</span><span class="tt">이럴 땐 — 자주 막히는 여덟 곳</span><span class="wh">막혔을 때</span></a></li><li><a href="#words"><span class="no">부록</span><span class="tt">낱말 풀이</span></a></li></ol>
+</nav>
+<section class="pg" id="p0">
+<header class="pg-h"><span class="pg-no">0쪽</span><span class="pg-wh">설치한 날</span></header>
+<h2>이 설명서 쓰는 법 — 매일 볼 것은 한 문장</h2>
+<p>Runvis에는 화면이 많지만, 매일 볼 것은 하나예요. 홈 맨 위 <b class="ui">오늘의 결정</b> 아래에 있는 큰 글씨 한 문장이에요. 이 설명서는 이것을 '홈의 큰 문장'이라고 불러요.</p>
+<p>이 문장은 이번 주 플랜에 어젯밤 잠, 쉴 때의 심박, 지난 러닝 뒤 워치에 남긴 답을 더해 정해요. 아직 없는 기록은 빼고 정하니 첫날에도 문장이 나와요. 아래 그림은 평소 날의 예시이고, 첫날에는 보통 <b class="ui">첫 러닝 — 편하게 ○○분</b>이라고 나와요.</p>
+<figure class="scr scr-iphone"><div class="scr-dev" role="group" aria-label="아이폰 화면 그림"><div class="s-bar">오늘</div><div class="s-label">오늘의 결정<span class="n" role="img" aria-label="1번">1</span></div><div class="s-headline">가볍게 ○○분 달려요</div><div class="s-btn s-primary">기록만 하는 러닝 시작 — 워치에서 열려요<span class="n" role="img" aria-label="2번">2</span></div><div class="s-choice"><span>시간 맞춤 러닝</span><span>이번 주 플랜</span></div><div class="s-tabs"><span class="on">홈</span><span>플랜</span><span>기록</span><span>더보기</span></div></div><figcaption>아이폰 화면을 단순하게 옮긴 그림</figcaption></figure>
+<h3>처음 여는 준비 화면 여섯 쪽</h3>
+<p><b class="ui">시작하기</b>와 <b class="ui">계속</b>을 눌러 넘기고, 마지막에 <b class="ui">홈으로 가기</b>를 누르면 끝나요. 그 아래의 다른 버튼은 구독 화면을 열어요. 열렸다면 <b class="ui">닫기</b>를 누르면 돼요. 건강 데이터를 묻는 창이 뜨면 허용해 주세요. 잠과 심박을 여기서 읽어요. <b class="ui">내 정보</b>에서는 출생연도와 성별만 맞게 골라 주세요. 최대 심박수처럼 모르는 숫자는 그대로 두고 넘겨도 되고, 나중에 바꿀 수 있어요. 워치에서 처음 열 때 한 번 나오는 <b class="ui">Runvis 설정</b>은 <a href="#p1">1쪽</a>의 '이럴 땐'에 있어요.</p>
+<h3>오늘 처음이라면 이것만</h3>
+<ol><li>홈의 큰 문장을 읽어요.</li><li>그 아래 초록 버튼을 눌러요. 워치가 있으면 이어서 워치에서도 <b class="ui">러닝</b>을 눌러야 해요. 버튼만으로는 시작되지 않아요. 아이폰만 있으면 버튼이 <b class="ui">iPhone으로 운동 기록</b>이고, 이어서 <b class="ui">러닝</b>을 누르면 바로 시작돼요.</li><li>다 달리면 <b class="ui">종료</b>, 그다음 <b class="ui">저장</b>을 눌러요. <strong>저장을 눌러야 기록이 남아요.</strong> 자세한 것은 <a href="#p1">1쪽</a>, <a href="#p2">2쪽</a>, <a href="#p3">3쪽</a>에 있어요.</li></ol>
+<h3>워치 없이 아이폰만 쓴다면</h3>
+<p><a href="#p1">1쪽</a>의 '워치가 없다면'과 <a href="#p2">2쪽</a>의 '아이폰만으로 달릴 때'부터 봐요. 3·4·6·7·8·10쪽은 그대로 읽으면 돼요. 5·9·12쪽은 워치가 있어야 하는 이야기라 건너뛰어도 돼요.</p>
+<h3>아래쪽 탭 네 개</h3>
+<ul><li><b class="ui">홈</b>: 오늘 할 일 한 문장</li><li><b class="ui">플랜</b>: 이번 주에 달릴 날과 쉬는 날</li><li><b class="ui">기록</b>: 저장한 러닝</li><li><b class="ui">더보기</b>: 아이폰으로 기록하기, 신발, 설정</li></ul>
+<h3>오늘 안 봐도 되는 것</h3>
+<p>홈을 아래로 내리면 나오는 카드는 전부 나중에 봐도 돼요.</p>
+<h3>이럴 땐</h3>
+<ul><li>막혔어요 → <a href="#p13">13쪽</a>을 펴요.</li><li>모르는 낱말이 나와요 → <a href="#words">낱말 풀이</a>를 봐요.</li><li><b class="ui">일요일 저녁에 이번 주를 정리해 드릴까요?</b> 창이 떠요 → <b class="ui">알림 켜기</b>와 <b class="ui">나중에</b> 가운데 무엇을 눌러도 달리는 데는 상관없어요.</li><li>자물쇠가 안 보이거나 버튼 이름이 그림과 달라요 → 그림은 구독하기 전 화면이에요. 베타(TestFlight)에서는 코치 기능이 열려 있으니, 이 설명서에서 '구독 중이면'이라고 적힌 쪽을 따라 하면 돼요(<a href="#p10">10쪽</a>).</li></ul>
+<p class="up noprint"><a href="#toc">차례로</a></p>
+</section>
+<section class="pg" id="p1">
+<header class="pg-h"><span class="pg-no">1쪽</span><span class="pg-wh">첫날</span></header>
+<h2>한 문장 읽고, 버튼 하나만</h2>
+<p>첫 러닝을 하기 전에는 홈의 큰 문장이 보통 <b class="ui">첫 러닝 — 편하게 ○○분</b>이에요. 옆 사람과 말할 수 있을 만큼 천천히 달리면 되고, 힘들면 걸어도 돼요.</p>
+<figure class="scr scr-iphone"><div class="scr-dev" role="group" aria-label="아이폰 화면 그림"><div class="s-bar">오늘</div><div class="s-label">오늘의 결정</div><div class="s-headline">첫 러닝 — 편하게 ○○분</div><div class="s-text">플랜의 쉬는 요일이지만 첫 러닝은 미루지 않아요 — ○○분을 대화할 수 있는 속도로만</div><div class="s-link">이렇게 정했어요</div><div class="s-btn s-primary">첫 러닝 시작 — 워치에서 열려요<span class="n" role="img" aria-label="1번">1</span></div><div class="s-choice"><span>시간 맞춤 러닝</span><span>이번 주 플랜</span></div><div class="s-btn s-secondary">가이드와 함께 달리기<span class="n" role="img" aria-label="3번">3</span></div></div><figcaption>아이폰 화면을 단순하게 옮긴 그림</figcaption></figure>
+<h3>누를 것</h3>
+<ol><li>초록 버튼을 눌러요. 글자는 날에 따라 <b class="ui">첫 러닝 시작 — 워치에서 열려요</b>, <b class="ui">기록만 하는 러닝 시작 — 워치에서 열려요</b>, 구독 중이면 <b class="ui">이 세션으로 달리기</b>예요. 셋 다 워치에 시작 화면을 열어 줄 뿐, 달리기는 아직이에요.</li><li>워치의 <b class="ui">운동 시작</b> 목록에서 <b class="ui">러닝</b>을 눌러요. 1번 버튼이 <b class="ui">이 세션으로 달리기</b>였다면 그 위의 <b class="ui">오늘의 훈련 · ○○</b>을 누르고, 구간 목록이 나오면 <b class="ui">준비운동부터 시작</b>을 눌러요. 그다음은 <a href="#p2">2쪽</a>에 있어요.</li><li>달리기가 처음이라면 1번 대신 <b class="ui">가이드와 함께 달리기</b>를 눌러요. <b class="ui">오늘 추천</b> 가이드의 <b class="ui">워치에서 시작</b>을 누르고, 워치 목록 맨 위의 가이드를 눌러요. 셋을 센 뒤 바로 시작하고, 언제 달리고 걸을지 목소리로 알려 줘요. 무료예요.</li></ol>
+<h3>워치가 없다면</h3>
+<p>초록 버튼이 <b class="ui">iPhone으로 운동 기록</b>으로 나와요. 누르고 <b class="ui">러닝</b>을 고르면 바로 기록이 시작돼요. 달리기가 처음이면 그 대신 <b class="ui">가이드와 함께 달리기</b>를 누르고, <b class="ui">오늘 추천</b> 가이드의 <b class="ui">iPhone으로 달리기</b>를 눌러요. 바로 시작되고, 언제 달리고 걸을지 목소리로 알려 줘요. 위치를 물으면 허용해야 거리가 기록돼요.</p>
+<h3>오늘 안 봐도 되는 것</h3>
+<p><b class="ui">시간 맞춤 러닝</b>, <b class="ui">이번 주 플랜</b>, 그 아래 카드들이요.</p>
+<h3>이럴 땐</h3>
+<ul><li><b class="ui">워치에 도착했어요…</b> → 손목을 보고 2번을 해요.</li><li>워치에 <b class="ui">Runvis 설정</b>이 먼저 나와요 → 처음 한 번만 나와요. <b class="ui">다음</b>을 누르고 <b class="ui">알림 켜고 시작</b>이나 <b class="ui">알림 없이 시작</b>을 누르면 시작 화면이 이어서 열려요.</li><li><b class="ui">워치가 깨어나면 도착해요…</b> → 워치에서 Runvis를 직접 열어요.</li><li><b class="ui">워치로 보내지 못했어요…</b> → 홈에서는 바로 아래 <b class="ui">iPhone으로 운동 기록</b>을, 가이드 화면에서는 <b class="ui">iPhone으로 달리기</b>를 눌러요.</li><li>워치가 있는데 <b class="ui">iPhone으로 운동 기록</b>만 보여요 → 워치에 Runvis가 깔려 있는지 확인해요.</li><li>가이드 버튼이 안 보여요 → 첫 러닝 전이나 2주 이상 쉬었다 달리는 날에만 나와요. 다른 날에는 워치의 <b class="ui">운동 시작</b> 목록이나 아이폰 <b class="ui">더보기</b>의 <b class="ui">iPhone으로 운동 기록</b>에서 <b class="ui">입문 가이드</b>를 찾아요.</li><li>홈의 큰 문장이 <b class="ui">오늘은 쉬어요</b>예요 → <a href="#p4">4쪽</a>을 봐요.</li></ul>
+<p class="up noprint"><a href="#toc">차례로</a></p>
+</section>
+<section class="pg" id="p2">
+<header class="pg-h"><span class="pg-no">2쪽</span><span class="pg-wh">첫 러닝</span></header>
+<h2>달리는 동안 — 워치 화면과 목소리</h2>
+<p>워치에서 할 일은 네 가지예요. 러닝 고르기, 준비운동, 종료, 저장이에요. 아이폰의 초록 버튼은 워치 화면을 열어 줄 뿐이라, 러닝은 워치에서 시작해요. 아이폰만 쓴다면 아래 '아이폰만으로 달릴 때'를 봐요.</p>
+<figure class="scr scr-watch"><div class="scr-dev" role="group" aria-label="워치 화면 그림"><div class="s-card"><b>현재 페이스</b><span class="v">7:30</span></div><div class="s-card"><b>시간</b><span class="v">12:40</span></div><div class="s-card"><b>거리</b><span class="v">1.72</span></div><div class="s-card"><b>평균</b><span class="v">7:22</span></div></div><figcaption>워치 화면을 단순하게 옮긴 그림</figcaption></figure>
+<h3>누를 것</h3>
+<ol><li><b class="ui">운동 시작</b> 목록에서 <b class="ui">러닝</b>을 눌러요. 날씨를 보여 주는 <b class="ui">오늘의 브리핑</b>이 나와요. 위치를 묻는 창이 뜨면 허용해 주세요. 날씨와 달린 길에 써요.</li><li><b class="ui">준비운동 시작</b>을 눌러 동작을 따라 해요. <b class="ui">준비 완료!</b>가 뜨면 그냥 달려요. 기록이 저절로 시작돼요. 시작되지 않으면 <b class="ui">바로 시작</b>을 눌러요.</li><li>다 달렸으면 크라운(옆면의 돌리는 단추)을 끝까지 돌려요. <b class="ui">제어</b> 화면에서 <b class="ui">종료</b>를 누르면 바로 끝나요.</li><li>요약 화면 아래쪽에 늘 떠 있는 <b class="ui">저장</b>을 눌러요. <strong>눌러야 기록이 남아요.</strong> 누르면 따로 알림 없이 <b class="ui">운동 시작</b> 목록으로 돌아가요.</li></ol>
+<figure class="scr scr-watch"><div class="scr-dev" role="group" aria-label="워치 화면 그림"><div class="s-card"><b>마무리 운동 하시겠어요?</b></div><div class="s-choice"><span>시작</span><span>건너뛰기</span></div><div class="s-label">운동 요약</div><div class="s-text">러닝</div><div class="s-btn s-primary">저장<span class="n" role="img" aria-label="4번">4</span></div></div><figcaption>워치 화면을 단순하게 옮긴 그림</figcaption></figure>
+<h3>목소리와 잠깐 멈춤</h3>
+<p>1km마다 목소리가 이번 1km의 페이스와 평균 페이스를 읽어 줘요. 무료예요. 멈춰 서면 기록도 저절로 멈추고, 다시 달리면 이어져요. 직접 멈추려면 오른쪽 위의 노란 단추를 눌러요. 목소리를 끄는 곳은 <a href="#p13">13쪽</a>의 4번에 있어요.</p>
+<h3>아이폰만으로 달릴 때</h3>
+<p><b class="ui">더보기</b>의 <b class="ui">iPhone으로 운동 기록</b>에서 <b class="ui">러닝</b>을 누르면 바로 시작돼요. 위치를 허용했다면, 시작한 뒤에는 화면을 끄고 주머니에 넣어도 기록이 이어져요. 잠깐 쉬려면 <b class="ui">일시정지</b>, 다 달렸으면 <b class="ui">종료</b>, 그다음 <b class="ui">저장</b>을 눌러요. 1km 목소리도 똑같이 나와요. 입문 가이드로 달렸다면 <b class="ui">모든 구간 완료</b>가 떠도 기록은 이어지니, 그때도 <b class="ui">종료</b>와 <b class="ui">저장</b>을 눌러요.</p>
+<h3>오늘 안 봐도 되는 것</h3>
+<p>크라운을 돌리면 나오는 페이스 상세, 심박수, 심박존, 지도 화면이에요. 요약 맨 위의 마무리 운동도 건너뛰어도 돼요. 요약 화면의 <b class="ui">30초 체크인</b>은 얼마나 힘들었는지, 아픈 곳은 없는지 묻는 칸이에요. 둘 다 답해 두면 다음 날 할 일을 정할 때 함께 봐요. 힘들었거나 아픈 곳이 있었다면 더 가벼운 날이 될 수 있어요. 답하지 않아도 되고, 답했더라도 러닝은 <b class="ui">저장</b>을 눌러야 남아요.</p>
+<h3>이럴 땐</h3>
+<ul><li>워치에 <b class="ui">Runvis 설정</b>이 먼저 나와요 → 처음 한 번만 나오는 화면이에요. <b class="ui">다음</b>을 누르고, <b class="ui">알림 켜고 시작</b>이나 <b class="ui">알림 없이 시작</b>을 눌러요. 아이폰에서 보낸 시작 화면은 그 뒤에 열려요.</li><li>준비운동 없이 달리고 싶어요 → <b class="ui">준비운동 시작</b> 옆의 달리는 사람 그림을 눌러요. 누르면 바로 기록이 시작돼요.</li><li>준비운동을 하다가 바로 달리고 싶어요 → 동작 화면 아래의 <b class="ui">건너뛰기</b>를 눌러요. 그 자리에서 기록이 시작돼요.</li><li><b class="ui">음성 안내는 코치 구독에서</b>가 보여요 → 브리핑과 준비운동을 읽어 주는 목소리는 구독 기능이에요(<a href="#p10">10쪽</a>). 화면은 그대로 쓸 수 있어요.</li><li>페이스가 --:--로 나와요 → 아직 재는 중이에요. 조금 더 달려 보세요.</li></ul>
+<p class="up noprint"><a href="#toc">차례로</a></p>
+</section>
+<section class="pg" id="p3">
+<header class="pg-h"><span class="pg-no">3쪽</span><span class="pg-wh">첫 러닝 뒤</span></header>
+<h2>달리고 나서 — 숫자 세 개만</h2>
+<p>달리고 나면 숫자가 많이 보여요. 오늘은 거리, 시간, 평균 페이스 세 개만 보면 돼요.</p>
+<figure class="scr scr-iphone"><div class="scr-dev" role="group" aria-label="아이폰 화면 그림"><div class="s-bar">러닝</div><div class="s-card"><b>거리</b><span class="v">2.41 km</span></div><div class="s-card"><b>시간</b><span class="v">18:05</span></div><div class="s-card"><b>평균 페이스</b><span class="v">7:30 /km</span></div><div class="s-label">경로</div><div class="s-label">모든 지표</div><div class="s-tabs"><span>홈</span><span>플랜</span><span class="on">기록</span><span>더보기</span></div></div><figcaption>아이폰 화면을 단순하게 옮긴 그림</figcaption></figure>
+<h3>누를 것</h3>
+<ol><li>아이폰 아래쪽의 <b class="ui">기록</b> 탭을 눌러요.</li><li>화면을 내려 목록에서 방금 달린 <b class="ui">러닝</b>을 눌러요. 날짜와 시각이 함께 적혀 있어요.</li><li>위쪽의 큰 숫자 세 개를 읽어요.</li></ol>
+<h3>페이스 읽는 법</h3>
+<p>페이스는 1km를 가는 데 걸린 시간이에요. 7:30 /km는 1km에 7분 30초가 걸렸다는 뜻이에요. 숫자가 작을수록 빨리 달린 거예요. 처음에는 빠르기보다, 옆 사람과 말할 수 있을 만큼 편하게 달렸는지를 떠올려 보세요. 오늘 숫자는 좋고 나쁨이 아니라 다음에 견줘 볼 첫 기록이에요.</p>
+<h3>오늘 안 봐도 되는 것</h3>
+<p>세 숫자 아래의 <b class="ui">경로</b>, <b class="ui">모든 지표</b>, <b class="ui">구간</b>, <b class="ui">훈련 자극</b> 같은 카드예요. 러닝마다 나오는 카드가 조금씩 달라요. 몇 번 더 달린 뒤에 봐도 늦지 않아요. 자물쇠가 붙은 카드는 구독 기능이에요(<a href="#p10">10쪽</a>).</p>
+<h3>이럴 땐</h3>
+<ul><li>방금 달린 러닝이 없어요 → 워치에서 <b class="ui">저장</b>을 눌렀는지 먼저 봐요. 워치의 <b class="ui">운동 시작</b> 목록에 <b class="ui">저장되지 않은 운동이 있습니다</b>가 떠 있으면 Runvis를 끄지 말고 그 아래 <b class="ui">저장</b>을 눌러요. 없다면 워치 기록이 아이폰으로 넘어오는 중일 수 있으니 조금 뒤에 다시 열어 보세요. 아이폰으로 달렸다면 <b class="ui">더보기</b>의 <b class="ui">iPhone으로 운동 기록</b>을 열어, 같은 글자가 보이면 그 아래 <b class="ui">저장</b>을 눌러요.</li><li><b class="ui">첫 러닝을 기록하면 여기에 쌓여요</b>가 보여요 → 아직 읽은 러닝이 없다는 뜻이에요. 저장했는데도 계속 보이면 건강 데이터 읽기가 꺼져 있을 수 있어요. <a href="#p13">13쪽</a>의 8번을 보세요.</li><li>다른 곳에서도 보고 싶어요 → 저장한 러닝은 아이폰의 건강 앱에도 있어요. Runvis에서 그 러닝을 지우면 건강 앱에서도 지워지고, 되돌릴 수 없어요.</li></ul>
+<p class="up noprint"><a href="#toc">차례로</a></p>
+</section>
+<section class="pg" id="p4">
+<header class="pg-h"><span class="pg-no">4쪽</span><span class="pg-wh">쉬는 날이 처음 나온 날</span></header>
+<h2>&quot;오늘은 쉬어요&quot;가 나왔을 때</h2>
+<p>어떤 날은 홈의 큰 문장이 <b class="ui">오늘은 쉬어요</b>예요. 고장이 아니에요. 쉬는 날도 이번 주 플랜에 들어 있는 하루예요. 보통 그 아래에 다음에 달릴 날도 적혀 있어요.</p>
+<figure class="scr scr-iphone"><div class="scr-dev" role="group" aria-label="아이폰 화면 그림"><div class="s-bar">오늘</div><div class="s-label">오늘의 결정</div><div class="s-headline">오늘은 쉬어요</div><div class="s-text">오늘은 계획된 휴식일이에요 — 다음 세션을 위해 아껴 두세요</div><div class="s-text">다음 세션: 내일 이지 런</div><div class="s-link">이렇게 정했어요<span class="n" role="img" aria-label="3번">3</span></div><div class="s-btn s-secondary">오늘은 쉬기<span class="n" role="img" aria-label="1번">1</span></div><div class="s-choice"><span>시간 맞춤 러닝</span><span>이번 주 플랜</span></div><div class="s-link">그래도 달린다면 — 기록만 하는 러닝 시작<span class="n" role="img" aria-label="2번">2</span></div></div><figcaption>아이폰 화면을 단순하게 옮긴 그림</figcaption></figure>
+<h3>누를 것</h3>
+<ol><li><b class="ui">오늘은 쉬기</b>를 누르면 <b class="ui">좋아요 — 내일 아침 다시 정할게요</b>로 바뀌어요. 그게 전부예요. 기록도 플랜도 바뀌지 않고, 안 눌러도 괜찮아요.</li><li>그래도 달리고 싶으면 <b class="ui">그래도 달린다면 — 기록만 하는 러닝 시작</b>을 눌러요. 워치에 시작 화면이 열리면 <b class="ui">러닝</b>을 눌러요. 끝나고 <b class="ui">저장</b>을 누르면 기록은 평소처럼 남아요. 워치가 없으면 <b class="ui">그래도 달린다면 — iPhone으로 기록</b>이에요.</li><li>이유가 궁금하면 <b class="ui">이렇게 정했어요</b>를 눌러요.</li></ol>
+<h3>달리는 날인데 쉬거나 줄이라고 할 때</h3>
+<p>어젯밤 잠이 짧았거나, 쉴 때의 심박이 평소보다 높았거나, 지난 러닝 뒤 워치에 힘들었거나 아팠다고 답한 것 같은 이유가 있는 날이에요. 빠르게 또는 길게 달릴 날이면 <b class="ui">한 단계 가볍게 ○○분 달려요</b>로, 원래 가볍게 달리거나 걷기를 섞는 날이면 <b class="ui">오늘은 쉬어요</b>로 바뀌어요. 큰 문장 아래에 이유가 적혀 있어요. 따르고 싶지 않으면 <b class="ui">그래도 원래 훈련대로 할래요</b>를 누르면 돼요.</p>
+<h3>오늘 안 봐도 되는 것</h3>
+<p><b class="ui">이렇게 정했어요</b> 안의 숫자들이요. 큰 문장만 따라도 충분해요.</p>
+<h3>이럴 땐</h3>
+<ul><li>쉬기를 눌렀더니 '그래도 달린다면' 줄이 없어졌어요 → 워치의 <b class="ui">운동 시작</b>이나 아이폰 <b class="ui">더보기</b>의 <b class="ui">iPhone으로 운동 기록</b>으로 달려요.</li><li>달리는 날인데 몸이 무거워요 → <b class="ui">이렇게 정했어요</b> 안의 <b class="ui">오늘 몸이 안 좋아요</b>를 눌러요. 오늘 달릴 시간이 줄거나 쉬는 날로 바뀌어요.</li><li>쉬는 날이 너무 많거나 적어요 → <b class="ui">플랜</b> 탭 오른쪽 위 단추로 <b class="ui">플랜 설정</b>을 열고 <b class="ui">주 ○○회 달리기</b>를 바꿔요. 달리기와 걷기를 번갈아 하는 처음 몇 주에는 횟수를 올려도 달리는 날은 주 3일까지예요. <a href="#p7">7쪽</a>에 있어요.</li></ul>
+<p class="up noprint"><a href="#toc">차례로</a></p>
+</section>
+<section class="pg" id="p5">
+<header class="pg-h"><span class="pg-no">5쪽</span><span class="pg-wh">2~3일째</span></header>
+<h2>워치를 차고 자면 생기는 일</h2>
+<p>홈을 조금 내리면 <b class="ui">오늘의 근거</b>가 있어요. 어젯밤 잠과 회복을 보여 주는 곳이고, 앱이 홈의 큰 문장을 정할 때도 읽어요. 워치를 차고 자면 다음 날 아침부터 채워지고, 무료예요.</p>
+<figure class="scr scr-iphone"><div class="scr-dev" role="group" aria-label="아이폰 화면 그림"><div class="s-bar">오늘</div><div class="s-label">오늘의 결정</div><div class="s-headline">가볍게 ○○분 달려요</div><div class="s-gap"></div><div class="s-label">오늘의 근거</div><div class="s-card"><b>잘 잤나요?</b><span class="v">7.2시간</span><span class="s">기준 범위 학습 중 · ○○/○○일</span></div><div class="s-card"><b>회복됐나요?</b><span class="v">48ms</span><span class="s">어젯밤 · 기준 범위 학습 중 · 3/7일</span></div></div><figcaption>아이폰 화면을 단순하게 옮긴 그림</figcaption></figure>
+<ul><li><strong><b class="ui">잘 잤나요?</b></strong> 어젯밤 잔 시간이에요. 5시간 30분보다 짧으면 오늘 달리기를 한 단계 줄여요. 원래 가볍게 달릴 날이면 <b class="ui">오늘은 쉬어요</b>가 돼요.</li><li><strong><b class="ui">회복됐나요?</b></strong> 밤사이 잰 HRV(심장 박동 간격의 흔들림)예요. 남과 견주지 말고 내 평소 범위 안인지만 봐요.</li></ul>
+<p>워치를 차고 자기 시작한 처음 며칠은 <b class="ui">기준 범위 학습 중 · ○○/○○일</b>이라고 나와요. 일곱 밤이 모이면 내 평소 범위가 적혀요.</p>
+<h3>누를 것</h3>
+<ol><li>워치를 차고 자요. 워치의 수면 추적이 켜져 있어야 해요. Runvis가 아니라 애플 쪽 설정이에요.</li><li>워치가 있는데 못 차고 잔 날은 비어 있는 <b class="ui">잘 잤나요?</b> 카드를 눌러요. <b class="ui">잠든 시각</b>과 <b class="ui">일어난 시각</b>을 넣고 <b class="ui">저장</b>을 누르면 돼요.</li></ol>
+<h3>오늘 안 봐도 되는 것</h3>
+<p>맨 위 카드 오른쪽의 ‘0/7’ 같은 숫자예요. 아래 카드의 학습 중 숫자와는 따로 세요. 워치에는 <b class="ui">준비도 학습 중 · ○○/7일</b>로 나와요. 고장이 아니라 내 평소를 모으는 중이에요. 밤 기록은 일주일쯤 지나야 세어져서, 처음 한 주는 0에 머물 수 있어요. 워치를 차고 자는 것이 처음이면 첫 점수까지 2주쯤 걸려요(<a href="#p9">9쪽</a>).</p>
+<h3>이럴 땐</h3>
+<ul><li><b class="ui">오늘은 아직 수면 기록이 없어요 — 탭해서 직접 입력</b>이 떠요 → 위 2번대로 적어요. 안 적어도 달릴 수 있어요.</li><li>차고 잤는데도 비어 있어요 → 수면 추적이 켜져 있는지 보고, 그래도 비면 <a href="#p13">13쪽</a>을 보세요.</li><li>워치가 없어요 → <b class="ui">잘 잤나요?</b> 칸에 <b class="ui">준비도·수면·HRV는 워치가 필요해요…</b>라고 나와요. 이 두 칸과 맨 위 카드의 0/7은 워치를 차고 자야 채워져요. 홈의 큰 문장은 이번 주 플랜으로 정해지니 달리는 데는 지장이 없어요.</li></ul>
+<p class="up noprint"><a href="#toc">차례로</a></p>
+</section>
+<section class="pg" id="p6">
+<header class="pg-h"><span class="pg-no">6쪽</span><span class="pg-wh">바쁜 날</span></header>
+<h2>20분밖에 없는 날</h2>
+<p>달릴 시간이 정해져 있는 날에는 홈의 <b class="ui">시간 맞춤 러닝</b>을 써요. 가진 시간을 고르면 천천히 시작해서 천천히 끝내는 것까지 그 안에 들어가는 구성을 만들어 줘요. 초록 버튼 바로 아래, 왼쪽에 있어요. 쉬는 날에는 초록 버튼 자리에 <b class="ui">오늘은 쉬기</b>가 있고, 그 아래예요.</p>
+<figure class="scr scr-iphone"><div class="scr-dev" role="group" aria-label="아이폰 화면 그림"><div class="s-bar">지금 몇 분 있어요?</div><div class="s-text">고르면 개인 페이스로 구간을 짜서 워치의 '내 워크아웃'에 넣어요</div><div class="s-row"><b>시간</b><span>20분 · 30분 · 45분 · 60분</span><span class="n" role="img" aria-label="1번">1</span></div><div class="s-row"><b>강도</b><span>가볍게 · 적당히 · 세게</span><span class="n" role="img" aria-label="2번">2</span></div><div class="s-row"><b>시간 맞춤 20분 · 가볍게</b><span>워밍업 5분 · 가볍게 10분 · 쿨다운 5분</span></div><div class="s-btn s-primary">이 구성으로 만들기<span class="n" role="img" aria-label="3번">3</span></div></div><figcaption>아이폰 화면을 단순하게 옮긴 그림</figcaption></figure>
+<h3>누를 것</h3>
+<ol><li><b class="ui">시간</b>에서 20분을 골라요. 처음에는 30분이 골라져 있어요.</li><li><b class="ui">강도</b>는 <b class="ui">가볍게</b>면 충분해요. 바로 아래에서 구성을 미리 볼 수 있어요.</li><li><b class="ui">이 구성으로 만들기</b>를 눌러요. 러닝이 시작되는 것은 아니고, 워치의 목록에 넣어 두는 거예요.</li><li>워치에서 Runvis의 <b class="ui">운동 시작</b> 화면을 열고 <b class="ui">내 워크아웃</b>까지 내려가 골라요. 구독 중이면 구간 목록이 나오고, <b class="ui">준비운동부터 시작</b>이나 <b class="ui">바로 시작</b>을 누르면 구간마다 안내해 줘요.</li></ol>
+<h3>구독이 없다면</h3>
+<p>만들고 보는 것까지 무료예요. 워치 목록에도 보이지만 자물쇠가 붙고, 구간 안내는 시작되지 않아요(구독 기능이에요, <a href="#p10">10쪽</a>). 대신 <b class="ui">운동 시작</b> 화면의 <b class="ui">러닝</b>을 눌러요. 준비운동을 건너뛰려면 아래쪽 달리는 사람 그림을 눌러요. 그다음 미리 본 구성대로 시간을 보며 달리면 돼요. 달린 기록은 똑같이 남아요.</p>
+<h3>오늘 안 봐도 되는 것</h3>
+<p>목표 페이스 숫자와 <b class="ui">세게</b>. 20분은 편하게 달리는 것으로 충분해요.</p>
+<h3>이럴 땐</h3>
+<ul><li><b class="ui">세게</b>가 안 눌려요 → 쉬는 날이거나 오늘 강도를 낮춘 날이에요. 이유가 바로 아래에 보여요.</li><li>워치 목록에 없어요 → <b class="ui">운동 시작</b> 화면을 나갔다가 다시 열어 봐요.</li><li>워치가 없어요 → 저장만 돼요. <b class="ui">더보기</b>의 <b class="ui">iPhone으로 운동 기록</b>으로 달리며 시간을 직접 봐요.</li><li>홈에 버튼이 없어요 → 오늘 몫을 이미 달린 날에는 나오지 않아요.</li></ul>
+<p class="up noprint"><a href="#toc">차례로</a></p>
+</section>
+<section class="pg" id="p7">
+<header class="pg-h"><span class="pg-no">7쪽</span><span class="pg-wh">첫 주말</span></header>
+<h2>이번 주 플랜 읽는 법</h2>
+<p><b class="ui">플랜</b> 탭에는 월요일부터 일요일까지 언제 무엇을 달릴지 적혀 있어요. Runvis가 아이폰 안에서 레벨, 한 주에 달릴 횟수, 최근 러닝을 보고 짜요. 목표 대회가 없어도 생겨요. 꼭 지켜야 하는 숙제는 아니에요. 못 달린 날에는 <b class="ui">지나감</b>이라고만 적혀요.</p>
+<p>위쪽에는 오늘 할 것이 나와요. 조금 내리면 <b class="ui">이번 주</b>가 있어요.</p>
+<figure class="scr scr-iphone"><div class="scr-dev" role="group" aria-label="아이폰 화면 그림"><div class="s-bar">플랜</div><div class="s-link">기본 훈련 · 레벨 ○○ · 주 ○회<span class="n" role="img" aria-label="2번">2</span></div><div class="s-card"><b>이번 주</b><span class="v">1 / 3</span><span class="s">세션 · 약 ○○</span></div><div class="s-row"><b>휴식</b><span>완전 휴식 또는 가벼운 산책</span></div><div class="s-row"><b>달리기·걷기 반복</b><span>5분 걷기 준비 후 — 1분 달리기 + 1분 30초 걷기 × 8회</span><span class="n" role="img" aria-label="1번">1</span></div><div class="s-row"><b>휴식</b><span>완전 휴식 또는 가벼운 산책</span></div><div class="s-tabs"><span>홈</span><span class="on">플랜</span><span>기록</span><span>더보기</span></div></div><figcaption>아이폰 화면을 단순하게 옮긴 그림</figcaption></figure>
+<h3>누를 것</h3>
+<ol><li><b class="ui">이번 주</b>에서 달리는 날 하나를 눌러요. 몇 분을 어떻게 달리는지와 <b class="ui">왜 이 세션인가</b>가 나와요.</li><li>횟수가 안 맞으면 맨 위 줄을 눌러 <b class="ui">플랜 설정</b>을 열고 <b class="ui">주 ○회 달리기</b>를 바꿔요. 플랜이 바로 다시 짜여요. <b class="ui">달리기·걷기 반복</b>으로 시작한 동안에는 횟수를 올려도 달리는 날은 주 3일까지예요.</li></ol>
+<h3>세션 이름</h3>
+<p>세션은 하루에 할 달리기 한 번이에요. 그림은 막 시작한 사람의 한 주이고, 꾸준히 달려 온 사람에게는 아래 이름이 섞여 나와요.</p>
+<ul><li><b class="ui">달리기·걷기 반복</b>: 달리다 걷다를 번갈아 해요. 막 시작했다면 달리는 날이 모두 이것일 수 있어요.</li><li><b class="ui">이지 런</b>: 말할 수 있을 만큼 편하게 달려요. 스트라이드가 붙은 날은 끝에 20초씩 다섯 번, 가볍고 빠르게 달려요.</li><li><b class="ui">롱 런</b>: 편한 속도로 길게 달려요.</li><li><b class="ui">템포 런</b>: 조금 힘든 속도를 이어 가요.</li><li><b class="ui">인터벌</b>: 빠르게 달리기와 회복을 되풀이해요.</li></ul>
+<p>초급이고 대회 날짜를 정하지 않았다면 템포 런과 인터벌은 나오지 않아요.</p>
+<h3>달리러 갈 때</h3>
+<p>무료면 홈의 초록 버튼으로 워치를 열고(<a href="#p1">1쪽</a>), 오늘 세션의 시간만 기억해요. <b class="ui">달리기·걷기 반복</b> 날에는 무료 <b class="ui">입문 가이드</b>가 편해요. 그림처럼 1분 달리고 1분 30초 걷는 주라면 <b class="ui">첫 러닝</b> 가이드가 같은 구성을 목소리로 불러 줘요(<a href="#p12">12쪽</a>). 구독 중이면 오늘 세션의 <b class="ui">워치에서 시작</b>을 누르고, 워치 목록에서 <b class="ui">오늘의 훈련 · ○○</b>을 눌러요. 구간마다 안내해 줘요(<a href="#p10">10쪽</a>). 첫 러닝 전이나 오래 쉬고 돌아온 날에는 구독 중이어도 그 자리에 홈과 같은 초록 버튼이 나올 수 있어요(<a href="#p1">1쪽</a>).</p>
+<h3>오늘 안 봐도 되는 것</h3>
+<p><b class="ui">이번 주</b> 아래쪽 카드와 목표 대회. 나중에 정해도 돼요.</p>
+<h3>이럴 땐</h3>
+<ul><li><b class="ui">플랜 만드는 중</b>이 보여요 → 러닝 기록을 읽는 중이에요. 잠시 기다려요.</li><li><b class="ui">워치에서 시작</b>에 자물쇠가 있어요 → 홈의 초록 버튼으로 달리면 돼요.</li><li>워치가 없어요 → 달리는 날을 눌러 <b class="ui">iPhone으로 운동 기록</b>으로 달려요. 무료예요. <b class="ui">입문 가이드</b>도 그 화면 아래쪽에 있어요.</li></ul>
+<p class="up noprint"><a href="#toc">차례로</a></p>
+</section>
+<section class="pg" id="p8">
+<header class="pg-h"><span class="pg-no">8쪽</span><span class="pg-wh">날씨가 궂은 날</span></header>
+<h2>덥거나 춥거나 공기가 나쁜 날</h2>
+<p>나가기 전에 홈을 내려 <b class="ui">야외 러닝 날씨</b> 카드를 봐요. 맨 윗줄 한 문장이 날씨를 정리해 줘요.</p>
+<figure class="scr scr-iphone"><div class="scr-dev" role="group" aria-label="아이폰 화면 그림"><div class="s-label">야외 러닝 날씨</div><div class="s-headline">더위 부담 큼 — 짧게, 새벽·저녁 추천</div><div class="s-card"><b>기온</b><span class="v">30°C</span></div><div class="s-card"><b>습도</b><span class="v">70%</span></div><div class="s-text">미세먼지 보통 · 초미세먼지 보통</div><div class="s-text">종로구 측정소 · 오후 2:00 기준 · 자료: 한국환경공단 에어코리아</div><div class="s-text">오늘은 평소보다 약 6% 느려지는 날씨예요 — 이지 7:30 → 7:56/km, 페이스 대신 심박으로 맞추세요</div></div><figcaption>아이폰 화면을 단순하게 옮긴 그림</figcaption></figure>
+<h3>누를 것</h3>
+<ol><li>처음이면 카드의 <b class="ui">탭하면 오늘 날씨와 동네를 보여드려요 (위치 사용)</b>를 눌러요. 위치를 허용해야 날씨가 나와요.</li></ol>
+<h3>줄마다 읽는 법</h3>
+<ul><li><strong>더운 날</strong>: 22°C 이상이고 느려질 만한 날이면 <b class="ui">오늘은 평소보다 약 ○○% 느려지는 날씨예요…</b>가 나와요. 그림의 '7:30 → 7:56'은 평소 1km를 7분 30초에 가볍게 달렸다면 오늘은 7분 56초가 비슷하게 힘들다는 뜻이에요. 숫자보다 옆 사람과 말할 수 있을 만큼만 달리면 돼요.</li><li><strong>공기</strong>: 한국에서는 미세먼지와 초미세먼지가 <b class="ui">좋음</b>, <b class="ui">보통</b>, <b class="ui">나쁨</b>, <b class="ui">매우나쁨</b>으로 나와요. 아래에 <b class="ui">자료: 한국환경공단 에어코리아</b>라고 적혀 있어요.</li><li><strong>실내를 권하는 날</strong>: 달리는 날에 0°C 이하이거나, 비나 눈이 올 가능성이 높거나, 공기가 <b class="ui">나쁨</b> 이상이면 홈의 큰 문장 아래에 <b class="ui">영하예요 — 오늘은 실내 달리기를 먼저 권해요</b> 같은 줄이 생겨요. 덥다는 이유로는 나오지 않아요.</li></ul>
+<h3>실내에서 달린다면</h3>
+<p>워치의 <b class="ui">운동 시작</b>이나 아이폰 <b class="ui">더보기</b>의 <b class="ui">iPhone으로 운동 기록</b>에서 <b class="ui">실내 러닝</b>을 눌러요. 누르면 곧 기록이 시작돼요(워치는 셋을 센 뒤, 아이폰은 바로). 무료예요. 아이폰은 실내 거리를 재지 못하니, <b class="ui">저장</b>을 누르기 전에 <b class="ui">트레드밀 거리 (선택)</b>에 러닝머신의 숫자를 적어요. 러닝머신 속도를 알려 주는 줄은 구독 기능이에요(<a href="#p10">10쪽</a>).</p>
+<h3>오늘 안 봐도 되는 것</h3>
+<p>바람과 습도 숫자, 더운 날 자물쇠가 붙어 나오는 <b class="ui">내 더위 노출 반영</b>이요.</p>
+<h3>이럴 땐</h3>
+<ul><li><b class="ui">위치 권한이 꺼져 있어 날씨를 불러올 수 없어요</b> → <b class="ui">설정 열기</b>를 눌러 위치를 허용해요.</li><li><b class="ui">날씨를 가져오지 못했어요</b> → <b class="ui">다시 시도</b>를 눌러요.</li><li>미세먼지 줄이 없어요 → 한국 밖이거나 가까운 측정소의 최근 값이 없으면 나오지 않아요.</li></ul>
+<p class="up noprint"><a href="#toc">차례로</a></p>
+</section>
+<section class="pg" id="p9">
+<header class="pg-h"><span class="pg-no">9쪽</span><span class="pg-wh">점수가 처음 보인 날</span></header>
+<h2>점수가 생겼어요 — 러닝 준비도</h2>
+<p>어느 날 맨 위 카드 오른쪽의 ‘5/7’ 같은 숫자가 동그란 점수로 바뀌어요. 이것이 <b class="ui">러닝 준비도</b>예요. 어젯밤 수면, HRV(심장 박동 간격의 흔들림), 안정시 심박(쉴 때의 심박)을 내 평소와 견줘 0~100으로 줄인 참고 점수이고, 무료예요.</p>
+<p>워치를 차고 자기 시작한 뒤 적어도 2주쯤 지나야 나와요. 전부터 차고 자던 사람은 더 일찍 볼 수 있어요. 워치가 없으면 이 점수는 나오지 않아요. 아직 없다면 이 쪽은 나중에 읽어도 돼요.</p>
+<figure class="scr scr-iphone"><div class="scr-dev" role="group" aria-label="아이폰 화면 그림"><div class="s-bar">오늘</div><div class="s-label">오늘의 결정</div><div class="s-ring"><span class="num">72</span><span>좋음</span></div><div class="s-headline">가볍게 ○○분 달려요</div><div class="s-text">준비도 ○○점 — 평소 하던 대로 가요</div><div class="s-link">이렇게 정했어요<span class="n" role="img" aria-label="1번">1</span></div></div><figcaption>아이폰 화면을 단순하게 옮긴 그림</figcaption></figure>
+<h3>점수 읽는 법</h3>
+<ul><li><strong>60점 이상</strong> <b class="ui">좋음</b>이라고 나와요. 점수 때문에 플랜이 바뀌지는 않아요.</li><li><strong>60점 미만</strong> 40점부터는 <b class="ui">보통</b>, 그 아래는 <b class="ui">주의</b>예요. 빠르게 또는 길게 달릴 날이면 <b class="ui">한 단계 가볍게 ○○분 달려요</b>로, 원래 가볍게 달릴 날이면 <b class="ui">오늘은 쉬어요</b>로 바뀌어요.</li></ul>
+<p>쉬는 날 아이폰에는 낱말 없이 숫자만 보여요. 점수를 외울 필요는 없어요. 이미 홈의 큰 문장에 들어가 있어요. 워치에서도 <b class="ui">오늘 준비도</b>로 볼 수 있어요.</p>
+<h3>누를 것</h3>
+<ol><li><b class="ui">이렇게 정했어요</b>를 눌러요. 큰 문장을 정할 때 본 것이 세 줄까지 펼쳐져요. <b class="ui">이 값 때문에 낮췄어요</b>가 붙은 줄이 있으면 그것이 이유예요.</li></ol>
+<h3>오늘 안 봐도 되는 것</h3>
+<p>어제보다 몇 점 올랐는지요. 큰 문장 하나만 따라가면 돼요.</p>
+<h3>이럴 땐</h3>
+<ul><li>점수 자리에 <b class="ui">판단 보류</b>나 <b class="ui">어젯밤 측정 없음</b>이 떠요 → 어젯밤 기록이 모자란 날이에요. 워치를 차고 자서 기록이 모이면 다음 날 다시 계산해요.</li><li>점수는 높은데 가볍게 달리래요 → <b class="ui">가볍게 ○○분 달려요</b>는 플랜이 원래 가볍게 달리는 날이라는 뜻이에요. <b class="ui">한 단계 가볍게 ○○분 달려요</b>라면 잠이 짧았던 것처럼 다른 이유가 있는 날이니 1번을 눌러 봐요.</li><li>점수는 좋은데 몸이 무거워요 → 달리기 전이라면 1번을 펼친 맨 아래 <b class="ui">오늘 몸이 안 좋아요</b>를 눌러요. 오늘 할 일을 줄여 줘요.</li></ul>
+<p class="up noprint"><a href="#toc">차례로</a></p>
+</section>
+<section class="pg" id="p10">
+<header class="pg-h"><span class="pg-no">10쪽</span><span class="pg-wh">자물쇠를 처음 만난 날</span></header>
+<h2>무료로 되는 것, 구독하면 더해지는 것</h2>
+<p>자물쇠는 코치가 구간마다 이끌어 주는 일과 깊은 분석에 붙어요. 달리고, 기록하고, 플랜을 보는 일은 무료예요. 자물쇠를 만나면 아래의 무료 길로 가면 돼요.</p>
+<figure class="scr scr-watch"><div class="scr-dev" role="group" aria-label="워치 화면 그림"><div class="s-bar">운동 시작</div><div class="s-row"><b>러닝</b><span>날씨 · 준비운동 · 자동 시작</span><span class="n" role="img" aria-label="1번">1</span></div><div class="s-lock"><span class="vh">잠김: </span>오늘의 훈련 · ○○</div><div class="s-text">코치가 진행 — 구독 필요</div></div><figcaption>워치 화면을 단순하게 옮긴 그림</figcaption></figure>
+<h3>자물쇠 옆의 무료 길</h3>
+<ol><li>워치의 <b class="ui">오늘의 훈련 · ○○</b>과 <b class="ui">내 워크아웃</b> → 같은 화면의 <b class="ui">러닝</b>을 눌러요.</li><li>플랜 탭의 <b class="ui">워치에서 시작</b> → 홈의 초록 버튼을 눌러요. 쉬는 날이 아니면 기록하는 러닝을 워치에 열어 줘요(<a href="#p1">1쪽</a>).</li><li><b class="ui">더보기</b>의 <b class="ui">몸·러닝 리포트</b>에서 <b class="ui">지구력 훈련량</b>, <b class="ui">다리 부하</b> 같은 칸 → 안 봐도 달리는 데 지장 없어요. <b class="ui">수면</b>, <b class="ui">안정시 심박</b> 칸은 기록이 있으면 무료로 보여요.</li></ol>
+<h3>무료</h3>
+<ul><li>달린 길·거리·시간 기록, 건강 앱 저장, 지난 기록 보기</li><li>플랜 보기, 운동 상세 리포트, 준비운동 화면</li><li>1km마다 걸린 시간을 알려 주는 음성</li><li>워치로 달릴 때 심박존·목표 페이스·코스 언덕 예고·경로 이탈 음성</li><li>달리기·걷기를 불러 주는 입문 가이드 음성 3가지</li></ul>
+<h3>구독하면</h3>
+<ul><li>워치가 플랜을 구간마다 안내하고, 계획 대비 점수를 매겨요.</li><li>심층 분석 8가지, 레이스 전략, 주간 코치 요약이 열려요.</li><li>자세·언덕 주행법·회복·격려 음성이 나오고, 브리핑과 준비운동도 목소리로 읽어 줘요.</li></ul>
+<p>플랜 구간 안내와 자세 음성은 애플워치가 있어야 해요. 아이폰만 쓴다면 구독하기 전에 꼭 확인해요.</p>
+<h3>구독 화면 여는 곳</h3>
+<p>아이폰 Runvis의 <b class="ui">더보기</b> → <b class="ui">설정</b> → <b class="ui">구독 상태</b>를 눌러요. 가격은 그 화면에서 볼 수 있어요. 무료로 몇 번 달려 보고 정해도 돼요.</p>
+<h3>이럴 땐</h3>
+<ul><li>자물쇠가 하나도 안 보여요 → TestFlight 베타에서는 결제 없이 코치 기능이 열려 있어요. 이 설명서의 '구독 중이면' 쪽을 따라 하면 돼요. 달리는 날 홈의 초록 버튼은 보통 <b class="ui">이 세션으로 달리기</b>로 보이고, 워치 목록에서는 <b class="ui">오늘의 훈련 · ○○</b>이 <b class="ui">러닝</b> 위에 있어요.</li><li>베타의 구독 화면에 <b class="ui">이 기기에서는 베타 개방을 끄고 결제 화면 그대로 보기</b>가 있어요 → 누르지 않아도 돼요. 눌렀다면 같은 자리의 <b class="ui">베타 개방 다시 켜기</b>를 눌러요.</li><li>구독했는데 워치에 자물쇠가 남아요 → 아이폰 Runvis의 <b class="ui">더보기</b> → <b class="ui">설정</b>에서 <b class="ui">워치로 구독 상태 다시 보내기</b>를 눌러요.</li></ul>
+<p class="up noprint"><a href="#toc">차례로</a></p>
+</section>
+<section class="pg" id="p11">
+<header class="pg-h"><span class="pg-no">11쪽</span><span class="pg-wh">2주째</span></header>
+<h2>이제 봐도 되는 것 — 평소와 비교</h2>
+<p>홈을 아래로 내리면 <b class="ui">평소와 비교</b>가 있어요. 오늘 할 일은 이미 홈의 큰 문장이 정했으니, 여기는 궁금할 때만 봐요. 다섯 칸 모두 무료예요.</p>
+<figure class="scr scr-iphone"><div class="scr-dev" role="group" aria-label="아이폰 화면 그림"><div class="s-bar">오늘</div><div class="s-label">평소와 비교</div><div class="s-link">몸·러닝 리포트<span class="n" role="img" aria-label="1번">1</span></div><div class="s-card"><b>안정시 심박</b><span class="v">58 bpm</span><span class="s">평소 55–60</span></div><div class="s-card"><b>VO₂max</b><span class="v">38.5</span><span class="s">4주 전과 비슷</span></div><div class="s-card"><b>회복 시간</b><span class="v">12시간 남음 · 추정</span></div><div class="s-card"><b>훈련 부하 흐름</b><span class="v">14 / 28일 수집 중</span></div><div class="s-card"><b>부하 증가 속도</b><span class="v">14 / 28일 수집 중</span></div></div><figcaption>아이폰 화면을 단순하게 옮긴 그림</figcaption></figure>
+<ul><li><strong><b class="ui">안정시 심박</b></strong> 쉬고 있을 때 1분 동안 뛰는 심박수예요.</li><li><strong><b class="ui">VO₂max</b></strong> 워치가 야외 러닝과 걷기로 어림한 값이에요. 오래 달리는 힘을 가늠할 때 봐요.</li><li><strong><b class="ui">회복 시간</b></strong> 다시 세게 달리기까지 권하는 대기 시간이에요. 남아 있어도 가볍게는 달릴 수 있어요.</li><li><strong><b class="ui">훈련 부하 흐름</b></strong> 요즘 운동량이 느는지 주는지예요.</li><li><strong><b class="ui">부하 증가 속도</b></strong> 러닝과 걷기의 최근 7일 양을 28일과 견준 값이에요.</li></ul>
+<h3>누를 것</h3>
+<ol><li>더 궁금하면 제목 옆 <b class="ui">몸·러닝 리포트</b>를 눌러요. <b class="ui">더보기</b> 탭에도 있어요.</li></ol>
+<h3>리포트의 다리 부하</h3>
+<p>리포트를 내리면 <b class="ui">다리 부하</b>가 있어요. 같은 거리라도 세게, 오르막이나 내리막으로 달리면 더 크게 세는 러닝 양이에요. 구독 기능이라 자물쇠가 붙어 있을 수 있어요(<a href="#p10">10쪽</a>). 몰라도 달리는 데 지장이 없어요.</p>
+<h3>오늘 안 봐도 되는 것</h3>
+<p>전부 안 봐도 돼요. 하나만 고른다면 <b class="ui">안정시 심박</b>이 평소 범위 안인지만 봐요.</p>
+<h3>이럴 땐</h3>
+<ul><li><b class="ui">○○ / 28일 수집 중</b>이 떠요 → 첫 러닝이나 걷기 기록부터 4주가 차야 나와요. 날마다 달릴 필요는 없고, 기다리면 돼요. 다만 심박으로 계산하는 값이라, 워치나 심박 밴드 없이 아이폰만으로 달리면 <b class="ui">부하 증가 속도</b>는 4주가 지나도 나오지 않아요.</li><li><b class="ui">야외 러닝을 몇 번 하면 워치가 추정해요</b>가 떠요 → 워치를 차고 밖에서 달리다 보면 채워져요.</li><li><b class="ui">워치가 밤사이 측정해요</b>가 떠요 → 워치를 차고 자면 채워져요. 워치가 없으면 <b class="ui">안정시 심박</b>과 <b class="ui">VO₂max</b>는 비어 있는 것이 정상이에요.</li><li><b class="ui">첫 러닝 후 계산돼요</b>가 떠요 → 심박이 함께 기록된 러닝을 한 번 하면 남은 시간이나 <b class="ui">고강도 훈련 가능 (추정)</b>이 나와요. 워치나 심박 밴드 없이 아이폰만으로 달리면 계속 비어 있어요. 고장이 아니에요.</li></ul>
+<p class="up noprint"><a href="#toc">차례로</a></p>
+</section>
+<section class="pg" id="p12">
+<header class="pg-h"><span class="pg-no">12쪽</span><span class="pg-wh">아무 때나</span></header>
+<h2>워치만 차고 나갈 때</h2>
+<p>아이폰을 열지 않아도 워치에서 바로 달릴 수 있어요. 워치에서 Runvis를 열고 화면을 조금 내리면 큰 버튼 <b class="ui">운동 시작</b>과 작은 버튼 세 개가 있어요. 맨 위 카드를 눌러도 같은 시작 화면이 열려요. 잘 모르겠으면 <b class="ui">운동 시작</b>을 누르고 <b class="ui">러닝</b>을 고르면 돼요.</p>
+<figure class="scr scr-watch"><div class="scr-dev" role="group" aria-label="워치 화면 그림"><div class="s-bar">운동 시작</div><div class="s-row"><b>러닝</b><span>날씨 · 준비운동 · 자동 시작</span><span class="n" role="img" aria-label="1번">1</span></div><div class="s-lock"><span class="vh">잠김: </span>오늘의 훈련 · ○○</div><div class="s-row"><b>실내 러닝</b><span>트레드밀 · 거리는 걸음 수로 · 지도·고도 없음</span></div><div class="s-row"><b>걷기</b><span>자유 모드</span></div><div class="s-row"><b>입문 가이드</b><span>달리기·걷기 구령 음성 · 3가지 · 무료</span><span class="n" role="img" aria-label="2번">2</span></div><div class="s-row"><b>다른 방식으로 달리기</b><span>레이스 모드 · 입단 테스트 · 페이스 러닝 · 인터벌 · 운동 화면</span></div><div class="s-row"><b>사이클</b><span>자유 모드</span></div></div><figcaption>워치 화면을 단순하게 옮긴 그림</figcaption></figure>
+<h3>누를 것</h3>
+<ol><li>보통 날에는 <b class="ui">러닝</b>이에요. 날씨를 보고 준비운동을 한 뒤 달려요.</li><li>달리기가 처음이면 <b class="ui">입문 가이드</b>예요. <b class="ui">첫 러닝</b>, <b class="ui">달리기·걷기 30분</b>, <b class="ui">편하게 20분 달리기</b> 가운데 하나를 누르면 셋을 센 뒤 바로 시작해요. 언제 달리고 언제 걸을지 목소리로 알려 줘요. 무료예요. 가이드가 끝나도 기록은 이어지니 <b class="ui">종료</b>와 <b class="ui">저장</b>은 직접 눌러요.</li></ol>
+<h3>같은 '러닝'인데 달라요</h3>
+<p>첫 화면의 작은 <b class="ui">러닝</b>은 날씨와 준비운동 없이 셋을 세고 바로 시작해요. 목록 안의 <b class="ui">러닝</b>은 날씨와 준비운동을 먼저 보여 줘요. 급하면 작은 버튼, 여유가 있으면 목록이에요.</p>
+<h3>오늘 안 봐도 되는 것</h3>
+<ul><li><b class="ui">오늘의 훈련 · ○○</b>: 달리는 날에 보여요. 오늘 플랜을 구간마다 안내하는 구독 기능이에요(<a href="#p10">10쪽</a>).</li><li><b class="ui">실내 러닝</b>, <b class="ui">걷기</b>, <b class="ui">사이클</b>: 트레드밀에서 달리거나, 걷거나, 자전거를 탈 때 써요. 누르면 날씨와 준비운동 없이 셋을 세고 바로 시작해요.</li><li><b class="ui">다른 방식으로 달리기</b>: 대회나 빠른 연습용이에요. 지금은 열지 않아도 돼요.</li></ul>
+<h3>이럴 땐</h3>
+<ul><li>잘못 눌러서 숫자를 세기 시작했어요 → 세는 동안 <b class="ui">취소</b>를 누르면 시작하지 않아요.</li><li><b class="ui">오늘의 훈련 · ○○</b>이 맨 위에 있고 자물쇠가 없어요 → 구독 중이거나 베타라서 그래요. 플랜대로 구간 안내를 받으려면 그것을, 그냥 달리려면 <b class="ui">러닝</b>을 눌러요.</li><li>아이폰에서 입문 가이드를 찾아요 → 홈의 <b class="ui">가이드와 함께 달리기</b>는 첫 러닝 날과 오래 쉬고 돌아온 날에만 보여요. 다른 날에는 <b class="ui">더보기</b>의 <b class="ui">iPhone으로 운동 기록</b> 안에 있어요. 거기서 누르면 바로 아이폰으로 기록이 시작돼요.</li></ul>
+<p class="up noprint"><a href="#toc">차례로</a></p>
+</section>
+<section class="pg" id="p13">
+<header class="pg-h"><span class="pg-no">13쪽</span><span class="pg-wh">막혔을 때</span></header>
+<h2>이럴 땐 — 자주 막히는 여덟 곳</h2>
+<p>화면에 뜬 문장을 아래에서 찾아 그대로 따라 하면 돼요.</p>
+<figure class="scr scr-iphone"><div class="scr-dev" role="group" aria-label="아이폰 화면 그림"><div class="s-bar">오늘</div><div class="s-label">오늘의 결정</div><div class="s-btn s-primary">기록만 하는 러닝 시작 — 워치에서 열려요</div><div class="s-choice"><span>시간 맞춤 러닝</span><span>이번 주 플랜</span></div><div class="s-text">워치로 보내지 못했어요 — 연결된 워치가 없거나 워치에 Runvis가 없어요</div><div class="s-btn s-secondary">iPhone으로 운동 기록</div></div><figcaption>아이폰 화면을 단순하게 옮긴 그림</figcaption></figure>
+<h3>이럴 땐</h3>
+<ol><li><strong>워치에서 시작이 안 돼요.</strong> <b class="ui">워치가 깨어나면 도착해요…</b>가 뜨면 워치에서 Runvis를 열어요. <b class="ui">워치에 도착했어요…</b>가 떠도 워치에서 <b class="ui">러닝</b>을 눌러야 시작돼요. 구독 중이면 <b class="ui">오늘의 훈련 · ○○</b>을 눌러도 돼요. 워치에 지난 러닝의 요약이 떠 있으면 시작 화면이 열리지 않으니 먼저 <b class="ui">저장</b>을 눌러요.</li><li><strong><b class="ui">워치로 보내지 못했어요…</b>가 떠요.</strong> 아이폰의 Watch 앱에서 Runvis가 설치됐는지 봐요. 오늘은 바로 아래 <b class="ui">iPhone으로 운동 기록</b>으로 달려도 돼요.</li><li><strong>수면이 안 보여요.</strong> 워치의 수면 추적을 켜고 차고 자요. <b class="ui">오늘은 아직 수면 기록이 없어요…</b> 카드를 눌러 직접 적어도 돼요(<a href="#p5">5쪽</a>). 워치가 없으면 이 칸은 비어 있는 것이 정상이고, 달리는 데는 지장이 없어요.</li><li><strong>소리가 안 나요.</strong> 아이폰은 Runvis의 <b class="ui">더보기</b> → <b class="ui">설정</b> → <b class="ui">음성 안내</b>, 워치는 Runvis <b class="ui">설정</b>의 <b class="ui">실시간 음성 안내</b>가 켜져 있는지 봐요. 그다음 음량과 이어폰을 봐요. 구독이 없으면 브리핑과 준비운동은 원래 소리가 없어요(베타에서는 소리가 나요). 반대로 1km 목소리를 끄려면 아이폰의 같은 설정에서 <b class="ui">항목별로 고르기</b>를 펴고 <b class="ui">스플릿 안내</b>를 <b class="ui">끔</b>으로 바꿔요.</li><li><strong>달리다가 앱이 꺼졌어요.</strong> 워치는 Runvis를 다시 열면 달리던 화면으로 이어져요. 아이폰은 <b class="ui">더보기</b>의 <b class="ui">iPhone으로 운동 기록</b>을 열어 <b class="ui">저장되지 않은 운동이 있습니다</b> 아래 <b class="ui">저장</b>을 눌러요. 하루가 지나거나 새 운동을 시작하면 사라지고, 밖에서 100m도 못 가서 꺼졌다면 나오지 않아요.</li><li><strong>날씨가 안 보여요.</strong> <b class="ui">탭하면 오늘 날씨와 동네를 보여드려요 (위치 사용)</b>를 누르고 위치를 허용해요. 전에 거절했다면 <b class="ui">설정 열기</b>를 눌러 켜요.</li><li><strong>달렸는데 홈의 큰 문장이 그대로예요.</strong> 오늘 계획한 시간의 절반은 달려야 끝난 것으로 봐요. 짧게 달려도 기록은 <b class="ui">기록</b> 탭에 남아요.</li><li><strong>숫자가 계속 비어 있어요.</strong> <b class="ui">건강 데이터가 들어오지 않아요</b> 카드가 뜨면 눌러요. 건강 앱이 열리면 프로필 → 앱 → Runvis에서 켜요.</li></ol>
+<h3>그래도 안 되면</h3>
+<p><b class="ui">더보기</b> → <b class="ui">설정</b> → <b class="ui">의견 보내기</b>를 눌러요. 앱 버전과 기기 종류가 미리 적힌 메일이 열려요. 무엇을 눌렀고 무엇이 보였는지 한 줄이면 충분해요. 주소는 help@runvis.app이에요.</p>
+<p class="up noprint"><a href="#toc">차례로</a></p>
+</section>
+<section class="pg" id="words">
+<header class="pg-h"><span class="pg-no">부록</span></header>
+<h2>낱말 풀이</h2>
+<p>화면에서 만나는 낱말을 한 줄씩 풀었어요. 몰라도 달리는 데는 지장이 없어요.</p>
+<h3>홈과 플랜</h3>
+<dl class="words"><div id="w-today"><dt>오늘의 결정</dt><dd>홈 맨 위의 큰 문장이에요. 이번 주 플랜과 어젯밤 잠 같은 기록을 보고 오늘 할 일을 한 줄로 말해 줘요.</dd></div><div id="w-plan"><dt>플랜</dt><dd>이번 주에 어느 날 달리고 어느 날 쉴지 적어 둔 계획표예요. 주 몇 회 달릴지는 플랜 설정에서 바꿔요.</dd></div><div id="w-session"><dt>세션</dt><dd>플랜에 적힌 하루치 달리기 한 번이에요. '다음 세션'은 다음에 달릴 날의 달리기를 말해요.</dd></div><div id="w-segment"><dt>구간</dt><dd>세션을 나눈 토막이에요. 워밍업, 본운동, 회복, 쿨다운처럼 순서대로 이어져요.</dd></div><div id="w-warmup"><dt>워밍업 · 쿨다운</dt><dd>본운동 앞뒤에 천천히 달리거나 걷는 시간이에요. 앞은 워밍업, 뒤는 쿨다운이라고 해요.</dd></div><div id="w-level"><dt>레벨</dt><dd>초급·중급·고급으로 지금 달리기 수준을 나타내요. 플랜의 페이스와 세션 종류가 여기에 맞춰져요.</dd></div><div id="w-quick"><dt>시간 맞춤 러닝</dt><dd>가진 시간을 고르면 그 안에 끝나는 달리기 구성을 만들어 주는 기능이에요. 홈의 초록 버튼 아래에 있어요.</dd></div><div id="w-recordonly"><dt>기록만 하는 러닝</dt><dd>구간마다 이끌어 주는 안내 없이 시간·거리·페이스를 기록하는 보통 달리기예요. 구독 없이 할 수 있어요.</dd></div><div id="w-myworkout"><dt>내 워크아웃</dt><dd>직접 만든 구성을 모아 두는 워치의 목록이에요. 시간 맞춤 러닝으로 만든 것도 여기에 들어가요.</dd></div></dl>
+<h3>세션 이름</h3>
+<dl class="words"><div id="w-runwalk"><dt>달리기·걷기 반복</dt><dd>달리기와 걷기를 번갈아 하는 세션이에요. 막 시작한 사람의 플랜에 먼저 나와요.</dd></div><div id="w-easy"><dt>이지 런</dt><dd>옆 사람과 말할 수 있을 만큼 편하게 달리는 날이에요. 화면에는 '이지'라고 짧게 나오기도 해요.</dd></div><div id="w-long"><dt>롱 런</dt><dd>빠르기보다 오래 달리는 데 뜻이 있는 날이에요. 대화할 수 있는 속도로 길게 달려요.</dd></div><div id="w-tempo"><dt>템포 런</dt><dd>조금 힘들지만 한동안 이어 갈 수 있는 속도로 달리는 날이에요.</dd></div><div id="w-interval"><dt>인터벌</dt><dd>빠르게 달리기와 천천히 달리며 쉬기를 여러 번 되풀이하는 날이에요.</dd></div><div id="w-strides"><dt>스트라이드</dt><dd>이지 런 끝에 20초씩 다섯 번, 가볍고 빠르게 달려 보는 짧은 연습이에요. 사이에는 걸어요.</dd></div><div id="w-strength"><dt>근력·모빌리티</dt><dd>달리지 않고 근력 운동과 몸 풀기를 하는 날이에요. 주 4회 이상으로 정하면 나올 수 있어요.</dd></div><div id="w-guided"><dt>입문 가이드</dt><dd>언제 달리고 언제 걸을지 목소리로 불러 주는 초보용 안내예요. 세 가지가 있고 모두 무료예요.</dd></div></dl>
+<h3>달리는 동안</h3>
+<dl class="words"><div id="w-pace"><dt>페이스</dt><dd>1km를 가는 데 걸리는 시간이에요. 7:30이면 1km에 7분 30초이고, 숫자가 작을수록 빨라요.</dd></div><div id="w-avgpace"><dt>평균 페이스</dt><dd>달린 시간을 달린 거리로 나눈 값이에요. 그 러닝 전체를 1km에 몇 분꼴로 달렸는지 보여 줘요.</dd></div><div id="w-split"><dt>스플릿</dt><dd>1km처럼 일정한 거리마다 끊어 본 기록이에요. 그때마다 목소리가 페이스를 읽어 줘요. 무료예요.</dd></div><div id="w-zone"><dt>심박존</dt><dd>심박수를 낮은 쪽부터 단계로 나눈 것이에요. 숫자가 클수록 힘들게 달리고 있다는 뜻이에요.</dd></div><div id="w-briefing"><dt>오늘의 브리핑</dt><dd>워치에서 달리기 전에 나오는 오늘 날씨 안내예요. 화면은 무료이고, 읽어 주는 목소리는 구독 기능이에요.</dd></div><div id="w-crown"><dt>크라운</dt><dd>애플워치 옆면의 돌리는 단추예요. 달리는 동안 돌리면 화면이 한 장씩 넘어가요.</dd></div><div id="w-autopause"><dt>자동 일시정지</dt><dd>달리다 멈추면 기록도 저절로 멈추고, 다시 달리면 이어지는 기능이에요. 처음부터 켜져 있어요.</dd></div><div id="w-indoor"><dt>실내 러닝</dt><dd>트레드밀(러닝머신)에서 달릴 때 고르는 종목이에요. 워치가 걸음 수로 거리를 어림하고, 지도는 남지 않아요.</dd></div><div id="w-dust"><dt>미세먼지 등급</dt><dd>가까운 측정소의 공기 상태를 좋음·보통·나쁨·매우나쁨으로 적은 거예요. 한국에서만 나와요.</dd></div><div id="w-score"><dt>계획 대비 점수</dt><dd>플랜의 구간을 계획대로 달렸는지 보여 주는 점수예요. 거의 끝까지 달려야 나오고, 구독 기능이에요.</dd></div><div id="w-checkin"><dt>30초 체크인</dt><dd>러닝을 마치고 워치 요약 화면에서 얼마나 힘들었는지, 아픈 곳은 없는지, 물은 마셨는지 답하는 칸이에요. 다음 날 할 일에 반영돼요.</dd></div></dl>
+<h3>몸의 기록</h3>
+<dl class="words"><div id="w-rhr"><dt>안정시 심박</dt><dd>가만히 쉴 때 1분 동안 심장이 뛰는 횟수예요. 평소보다 꽤 높은 날에는 오늘 달리기를 줄여서 권해요.</dd></div><div id="w-hrv"><dt>HRV</dt><dd>심장 박동 사이 간격의 흔들림을 잰 값이에요. 사람마다 크게 달라서, 남이 아니라 내 평소 범위와만 견줘요.</dd></div><div id="w-readiness"><dt>러닝 준비도</dt><dd>어젯밤 수면, HRV, 안정시 심박을 내 평소와 견줘 0~100으로 줄인 참고 점수예요. 60점 미만이면 오늘 달리기를 줄여요.</dd></div><div id="w-learning"><dt>학습 중</dt><dd>판단에 필요한 기록이 얼마나 모였는지예요. 준비도는 워치를 차고 잔 밤을, 플랜의 코치 판단은 워치에서 계획 대비 점수가 남은 러닝을 세요. 고장이 아니라 기록을 모으는 중이라는 뜻이에요.</dd></div><div id="w-baseline"><dt>평소 범위</dt><dd>최근 28일의 내 기록에서 앱이 셈한 범위예요. 오늘 값이 그 안인지, 위인지, 아래인지를 카드에 적어 줘요.</dd></div><div id="w-recovery"><dt>회복 시간</dt><dd>다시 세게 달리기까지 앱이 권하는 대기 시간이에요. 어림한 값이고, 남아 있어도 가볍게는 달릴 수 있어요.</dd></div><div id="w-vo2"><dt>VO₂max</dt><dd>1분에 몸이 쓸 수 있는 산소의 최대량이에요. 워치가 야외 러닝과 걷기로 어림하고, 오래 달리는 힘을 가늠할 때 봐요.</dd></div><div id="w-loadflow"><dt>훈련 부하 흐름</dt><dd>달린 시간과 심박으로 센 운동량이 요즘 느는지 주는지를 말로 보여 줘요. 기록이 28일 차야 나와요.</dd></div><div id="w-ramp"><dt>부하 증가 속도</dt><dd>러닝과 걷기의 최근 7일 양을 최근 28일과 견준 값이에요. 갑자기 늘렸는지 볼 때 써요.</dd></div><div id="w-stimulus"><dt>훈련 자극</dt><dd>이번 러닝이 얼마나 센 운동이었는지를 가벼운 자극·확실한 자극·큰 자극 세 단계로 적은 거예요. 심박이 기록된 러닝에만 나와요.</dd></div><div id="w-report"><dt>몸·러닝 리포트</dt><dd>몸의 기록과 러닝 기록을 칸칸이 모아 둔 화면이에요. 더보기 탭에 있고, 몇몇 칸은 구독 분석이에요.</dd></div><div id="w-legload"><dt>다리 부하</dt><dd>같은 거리라도 세게, 오르막이나 내리막으로 달리면 더 크게 세는 러닝 양이에요. 리포트에 있는 구독 분석이에요.</dd></div><div id="w-racestrategy"><dt>레이스 전략</dt><dd>대회에 맞춰 구간별 페이스와 보급 때를 짜 주는 구독 기능이에요. 대회 날짜를 정한 뒤에 봐도 늦지 않아요.</dd></div></dl>
+<p class="up noprint"><a href="#toc">차례로</a></p>
+</section>
+<footer class="foot">
+<p>문의 <a href="mailto:help@runvis.app">help@runvis.app</a> · <a href="https://runvis.app/privacy.html">개인정보 처리방침</a> · <a href="https://runvis.app/terms.html">이용약관</a></p>
+<p>Runvis는 의료기기가 아닙니다. 기록을 Runvis 서버로 보내지 않아요.</p>
+<p>쿠라라 스튜디오 (CURARA Studio) · 앱 3.7.0 기준 · 2026년 12월 25일 고침</p>
+</footer>
+</main>
+<script>
+(function(){
+  var b=document.getElementById("send"),msg=document.getElementById("sendmsg");
+  if(!b)return;
+  var url="https://runvis.app/guide/",title="Runvis 처음 2주 사용 설명서";
+  var done=function(){msg.textContent="설명서 링크를 복사했어요. 메일이나 메신저에 붙여 넣어 나에게 보내면 돼요.";};
+  var show=function(){msg.textContent="이 링크를 복사해 나에게 보내면 돼요: "+url;};
+  var copy=function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,show);}else{show();}
+  };
+  b.addEventListener("click",function(){
+    if(navigator.share){
+      navigator.share({title:title,url:url}).catch(function(e){if(e&&e.name==="AbortError")return;copy();});
+      return;
+    }
+    copy();
+  });
+})();
+</script>
+</body>
+</html>
