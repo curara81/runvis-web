@@ -90,11 +90,11 @@ window.RunvisPageLang="de";window.RunvisBase="/";
     hero:[RunvisT('hero0', 'Aktuell sind es 3 Grad bei 60 Prozent Luftfeuchtigkeit. Es ist kalt und die Muskeln werden leicht steif — wir wärmen uns heute etwas länger auf.'),
           RunvisT('hero1', 'In 300 Meter beginnt ein Anstieg über 800 Meter. Durchschnittlich 4 Prozent. Verkürze den Schritt und halte den Rhythmus.'),
           RunvisT('hero2', '25 Sekunden schneller als das Ziel'),
-          RunvisT('hero3', 'Dein Puls ist bis auf Zone 3 gefallen. Du erholst dich gut — fast geschafft.')],
+          RunvisT('hero3', 'Zone 3. Erholung läuft.')],
     vchip:[RunvisT('vchip0', '25 Sekunden schneller als das Ziel'),
            RunvisT('vchip1', 'In 300 Meter beginnt ein Anstieg über 800 Meter. Durchschnittlich 4 Prozent.'),
            RunvisT('vchip2', 'Die Schrittfrequenz liegt 5 Prozent unter deiner Basis – verkürzen wir den Schritt ein wenig?'),
-           RunvisT('vchip3', 'Dein Puls ist bis auf Zone 3 gefallen. Du erholst dich gut — fast geschafft.')]
+           RunvisT('vchip3', 'Zone 3. Erholung läuft.')]
   };
   window.RunvisShotBase = BASE+"assets/framed-phone-dash"+(code==="ko"?"":"."+code);
   var HAVE={"hevc":["",".en",".es",".de"],"v":0,"vp":0};
@@ -311,7 +311,7 @@ window.RunvisPageLang="de";window.RunvisBase="/";
 <button class="vchip" type="button" aria-pressed="false" data-say="목표보다 25초 빠릅니다"><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc1s" data-i18n="n.vc1.sensor">Wenn du länger als 20 Sekunden um mindestens 20 Sekunden von deinem Zieltempo abweichst</span></span><span class="play" id="vc1p"><span data-i18n="n.vc1.play">Tempo</span> <span class="pill free" data-i18n="n.pill.free">Gratis</span></span><span class="line" id="vc1l" data-i18n="n.vc1.line">„25 Sekunden schneller als das Ziel“</span></button>
 <button class="vchip" type="button" aria-pressed="false" data-say="300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc2s" data-i18n="n.vc2.sensor">Liest das Höhenprofil der Strecke im Voraus. Auf Strecken, die du oft läufst, erkennt Runvis den Weg nach etwa 500 m und kündigt die Anstiege an</span></span><span class="play" id="vc2p"><span data-i18n="n.vc2.play">Anstieg voraus</span> <span class="pill free" data-i18n="n.pill.free">Gratis</span></span><span class="line" id="vc2l" data-i18n="n.vc2.line">„In 300 Meter beginnt ein Anstieg über 800 Meter. Durchschnittlich 4 Prozent.“</span></button>
 <button class="vchip" type="button" aria-pressed="false" data-say="케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc3s" data-i18n="n.vc3.sensor">Schrittlängen-Hinweis · nur auf flacher Strecke bei gleichmäßigem Tempo. Er kommt, wenn deine Schrittfrequenz zwischen 130 und 160 Schritten pro Minute liegt und 30 Sekunden lang 5 % unter dem Wert vom Anfang dieses Laufs (etwa Minute 3–4) bleibt. Bodenkontaktzeit über 300 ms oder eine größere vertikale Bewegung, die 12 Sekunden anhält, lösen denselben Hinweis aus (unabhängig von der Obergrenze 160, aber nicht beim Gehen unter 130). Frühestens 6 Minuten nach dem Start, höchstens 2-mal pro Lauf. Der Schalter „Lauftechnik“ in den Einstellungen schaltet diesen Hinweis und den Technik-Hinweis gemeinsam ein und aus.</span></span><span class="play" id="vc3p"><span data-i18n="n.vc3.play">Schrittlänge</span> <span class="pill pro" data-i18n="n.pill.pro">Abo</span></span><span class="line" id="vc3l" data-i18n="n.vc3.line">„Die Schrittfrequenz liegt 5 Prozent unter deiner Basis – verkürzen wir den Schritt ein wenig?“</span></button>
-<button class="vchip" type="button" aria-pressed="false" data-say="심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc4s" data-i18n="n.vc4.sensor">Wenn dein Puls bei einem Lauf ohne Plan in der Gehpause um eine Zone sinkt, zum Beispiel auf Zone 3</span></span><span class="play" id="vc4p"><span data-i18n="n.vc4.play">Erholung</span> <span class="pill pro" data-i18n="n.pill.pro">Abo</span></span><span class="line" id="vc4l" data-i18n="n.vc4.line">„Dein Puls ist bis auf Zone 3 gefallen. Du erholst dich gut — fast geschafft.“</span></button>
+<button class="vchip" type="button" aria-pressed="false" data-say="존 쓰리 진입. 회복 순조롭습니다."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc4s" data-i18n="n.vc4.sensor">Wenn dein Puls bei einem Lauf ohne Plan in der Gehpause um eine Zone sinkt, zum Beispiel auf Zone 3</span></span><span class="play" id="vc4p"><span data-i18n="n.vc4.play">Erholung</span> <span class="pill pro" data-i18n="n.pill.pro">Abo</span></span><span class="line" id="vc4l" data-i18n="n.vc4.line">„Zone 3. Erholung läuft.“</span></button>
 </div>
 <p class="sr-only" id="voiceStatus" role="status" aria-live="polite"></p>
 <h3 class="steps-h reveal"><span data-i18n="n.steps.h">Einmal Start drücken reicht</span><span class="pill free" data-i18n="n.pill.free">Gratis</span></h3>
@@ -708,7 +708,7 @@ let hl=0, heroTimer=null, heroPause=null, heroGen=0;
 function heroCurrentLines(){
   return (window.RunvisDyn&&window.RunvisDyn.hero&&window.RunvisDyn.hero[0])
     ? window.RunvisDyn.hero
-    : ["현재 기온 3도, 습도 60퍼센트입니다. 기온이 낮아 근육이 굳기 쉬우니 준비운동을 평소보다 길게 하겠습니다.","300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트. 보폭을 줄이고 리듬을 유지하세요.","목표보다 25초 빠릅니다","심박이 존 3까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."];
+    : ["현재 기온 3도, 습도 60퍼센트입니다. 기온이 낮아 근육이 굳기 쉬우니 준비운동을 평소보다 길게 하겠습니다.","300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트. 보폭을 줄이고 리듬을 유지하세요.","목표보다 25초 빠릅니다","존 3 진입. 회복 순조롭습니다."];
 }
 function heroStop(){heroGen++;clearInterval(heroTimer);clearTimeout(heroPause);heroTimer=heroPause=null;if(capWrap)capWrap.classList.remove('typing')}
 function heroGhosts(lines){
@@ -830,7 +830,7 @@ const RECORDED={ko:{
   '목표보다 25초 빠릅니다':'ko-eunhye-pace',
   '300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트.':'ko-eunhye-hill',
   '케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요.':'ko-eunhye-stride',
-  '심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요.':'ko-eunhye-recovery'
+  '존 쓰리 진입. 회복 순조롭습니다.':'ko-eunhye-recovery'
 }};
 function recordedUrl(code, text){
   const name=(RECORDED[code]||{})[text];

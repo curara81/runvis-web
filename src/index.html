@@ -1087,11 +1087,11 @@
     hero:[RunvisT('hero0', '현재 기온 3도, 습도 60퍼센트입니다. 기온이 낮아 근육이 굳기 쉬우니 준비운동을 평소보다 길게 하겠습니다.'),
           RunvisT('hero1', '300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트. 보폭을 줄이고 리듬을 유지하세요.'),
           RunvisT('hero2', '목표보다 25초 빠릅니다'),
-          RunvisT('hero3', '심박이 존 3까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요.')],
+          RunvisT('hero3', '존 3 진입. 회복 순조롭습니다.')],
     vchip:[RunvisT('vchip0', '목표보다 25초 빠릅니다'),
            RunvisT('vchip1', '300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트.'),
            RunvisT('vchip2', '케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요.'),
-           RunvisT('vchip3', '심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요.')]
+           RunvisT('vchip3', '존 쓰리 진입. 회복 순조롭습니다.')]
   };
   // LCP image, in THIS language — one download instead of Korean-then-swap.
   // Published as a global too, so the script under the hero <img> can correct
@@ -1408,7 +1408,7 @@
 <button class="vchip" type="button" aria-pressed="false" data-say="목표보다 25초 빠릅니다"><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc1s" data-i18n="n.vc1.sensor">목표보다 20초 이상 벗어난 상태가 20초 넘게 이어질 때</span></span><span class="play" id="vc1p"><span data-i18n="n.vc1.play">페이스</span> <span class="pill free" data-i18n="n.pill.free">무료</span></span><span class="line" id="vc1l" data-i18n="n.vc1.line">"목표보다 25초 빠릅니다"</span></button>
 <button class="vchip" type="button" aria-pressed="false" data-say="300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc2s" data-i18n="n.vc2.sensor">코스의 고도를 미리 읽어요. 자주 달리는 길이면 500m쯤 달렸을 때 알아보고 언덕을 예고합니다</span></span><span class="play" id="vc2p"><span data-i18n="n.vc2.play">언덕 예고</span> <span class="pill free" data-i18n="n.pill.free">무료</span></span><span class="line" id="vc2l" data-i18n="n.vc2.line">"300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트."</span></button>
 <button class="vchip" type="button" aria-pressed="false" data-say="케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc3s" data-i18n="n.vc3.sensor">보폭 안내 · 평지에서 일정한 페이스로 달릴 때만 봐요. 케이던스가 분당 130~160보이면서 이번 러닝 초반(3~4분 무렵)보다 5% 낮은 상태가 30초 이어지면 말하고, 접지 시간이 300ms를 넘거나 수직 진폭이 커진 상태가 12초 이어져도 같은 안내를 해요(이 둘은 160 상한과 무관, 130 아래 걷기에는 나오지 않아요). 출발 6분 뒤부터, 러닝 한 번에 2번까지. 설정의 ‘자세’ 항목 하나로 이 안내와 폼 안내를 함께 켜고 끕니다.</span></span><span class="play" id="vc3p"><span data-i18n="n.vc3.play">보폭</span> <span class="pill pro" data-i18n="n.pill.pro">구독</span></span><span class="line" id="vc3l" data-i18n="n.vc3.line">"케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요."</span></button>
-<button class="vchip" type="button" aria-pressed="false" data-say="심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc4s" data-i18n="n.vc4.sensor">플랜 없이 달리다 걸으며 회복하는 동안 심박존이 한 칸 내려올 때 · 화면엔 '존 3', 워치는 '존 쓰리'로 읽어요. 한국어 음성이 '존 일'과 '존 이'를 헷갈리게 들려서 숫자만 영어로 말합니다</span></span><span class="play" id="vc4p"><span data-i18n="n.vc4.play">회복</span> <span class="pill pro" data-i18n="n.pill.pro">구독</span></span><span class="line" id="vc4l" data-i18n="n.vc4.line">"심박이 존 3까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."</span></button>
+<button class="vchip" type="button" aria-pressed="false" data-say="존 쓰리 진입. 회복 순조롭습니다."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc4s" data-i18n="n.vc4.sensor">플랜 없이 달리다 걸으며 회복하는 동안 심박존이 한 칸 내려올 때 · 화면엔 '존 3', 워치는 '존 쓰리'로 읽어요. 한국어 음성이 '존 일'과 '존 이'를 헷갈리게 들려서 숫자만 영어로 말합니다</span></span><span class="play" id="vc4p"><span data-i18n="n.vc4.play">회복</span> <span class="pill pro" data-i18n="n.pill.pro">구독</span></span><span class="line" id="vc4l" data-i18n="n.vc4.line">"존 3 진입. 회복 순조롭습니다."</span></button>
 </div>
 <p class="sr-only" id="voiceStatus" role="status" aria-live="polite"></p>
 <h3 class="steps-h reveal"><span data-i18n="n.steps.h">출발 버튼은 한 번이면 돼요</span><span class="pill free" data-i18n="n.pill.free">무료</span></h3>
@@ -2105,7 +2105,7 @@ function heroCurrentLines(){
     // CoachEngine/WorkoutManager originals. Keep them in step.
     // Third element was "12초" while hero2 and the pace chip both said "25초";
     // this array is what a crawler and a failed dictionary load actually see.
-    : ["현재 기온 3도, 습도 60퍼센트입니다. 기온이 낮아 근육이 굳기 쉬우니 준비운동을 평소보다 길게 하겠습니다.","300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트. 보폭을 줄이고 리듬을 유지하세요.","목표보다 25초 빠릅니다","심박이 존 3까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."];
+    : ["현재 기온 3도, 습도 60퍼센트입니다. 기온이 낮아 근육이 굳기 쉬우니 준비운동을 평소보다 길게 하겠습니다.","300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트. 보폭을 줄이고 리듬을 유지하세요.","목표보다 25초 빠릅니다","존 3 진입. 회복 순조롭습니다."];
 }
 // Every restart bumps `heroGen`. The typing interval and the 2.4 s pause that
 // follows a finished line both carry the generation they were started in, so a
@@ -2271,8 +2271,7 @@ const Lit=(()=>{
 // The Korean sentences play as recordings in the coach voice the watch app
 // ships as its default; every other language still speaks through the
 // browser's own voice. The files are the app's sound, not a studio take: its
-// clips joined by its own code, and for the one sentence the app has no clips
-// for yet, a take made and processed the same way.
+// clips joined by its own code.
 // Keyed by the exact sentence, not by position: when the wording in the
 // dictionary changes, the lookup misses and the chip falls back to the browser
 // voice instead of playing a recording that says something else.
@@ -2281,7 +2280,7 @@ const RECORDED={ko:{
   '목표보다 25초 빠릅니다':'ko-eunhye-pace',
   '300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트.':'ko-eunhye-hill',
   '케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요.':'ko-eunhye-stride',
-  '심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요.':'ko-eunhye-recovery'
+  '존 쓰리 진입. 회복 순조롭습니다.':'ko-eunhye-recovery'
 }};
 function recordedUrl(code, text){
   const name=(RECORDED[code]||{})[text];

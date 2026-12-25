@@ -90,11 +90,11 @@ window.RunvisPageLang="es";window.RunvisBase="/";
     hero:[RunvisT('hero0', 'Ahora mismo hace 3 grados con un 60 por ciento de humedad. Hace frío y los músculos se agarrotan con facilidad, así que hoy calentaremos un poco más de lo habitual.'),
           RunvisT('hero1', 'A 300 metros, empieza una subida de 800 metros. Pendiente media del 4 por ciento. Acorta la zancada y mantén el ritmo.'),
           RunvisT('hero2', '25 segundos más rápido que el objetivo'),
-          RunvisT('hero3', 'Tu pulso ha bajado hasta la zona 3. Te estás recuperando bien, ya casi.')],
+          RunvisT('hero3', 'Zona 3. Recuperación en marcha.')],
     vchip:[RunvisT('vchip0', '25 segundos más rápido que el objetivo'),
            RunvisT('vchip1', 'A 300 metros, empieza una subida de 800 metros. Pendiente media del 4 por ciento.'),
            RunvisT('vchip2', 'La cadencia está un 5 por ciento por debajo de tu base — ¿acortamos un poco la zancada?'),
-           RunvisT('vchip3', 'Tu pulso ha bajado hasta la zona 3. Te estás recuperando bien, ya casi.')]
+           RunvisT('vchip3', 'Zona 3. Recuperación en marcha.')]
   };
   window.RunvisShotBase = BASE+"assets/framed-phone-dash"+(code==="ko"?"":"."+code);
   var HAVE={"hevc":["",".en",".es",".de"],"v":0,"vp":0};
@@ -311,7 +311,7 @@ window.RunvisPageLang="es";window.RunvisBase="/";
 <button class="vchip" type="button" aria-pressed="false" data-say="목표보다 25초 빠릅니다"><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc1s" data-i18n="n.vc1.sensor">Cuando te desvías 20 s o más del ritmo objetivo durante más de 20 segundos</span></span><span class="play" id="vc1p"><span data-i18n="n.vc1.play">Ritmo</span> <span class="pill free" data-i18n="n.pill.free">Gratis</span></span><span class="line" id="vc1l" data-i18n="n.vc1.line">«25 segundos más rápido que el objetivo»</span></button>
 <button class="vchip" type="button" aria-pressed="false" data-say="300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc2s" data-i18n="n.vc2.sensor">Lee de antemano el desnivel del recorrido. Si es una ruta que sueles correr, la reconoce hacia los 500 m y te avisa de las cuestas</span></span><span class="play" id="vc2p"><span data-i18n="n.vc2.play">Aviso de cuesta</span> <span class="pill free" data-i18n="n.pill.free">Gratis</span></span><span class="line" id="vc2l" data-i18n="n.vc2.line">«A 300 metros, empieza una subida de 800 metros. Pendiente media del 4 por ciento.»</span></button>
 <button class="vchip" type="button" aria-pressed="false" data-say="케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc3s" data-i18n="n.vc3.sensor">Aviso de zancada · solo en llano y a ritmo constante. Salta si tu cadencia está entre 130 y 160 pasos por minuto y un 5% por debajo de la que llevabas al principio de esta carrera (hacia el minuto 3–4) durante 30 segundos. También salta si el tiempo de contacto pasa de 300 ms o la oscilación vertical aumenta durante 12 segundos (estos dos ignoran el tope de 160, pero no saltan caminando por debajo de 130). A partir del minuto 6 y como mucho 2 veces por carrera. El ajuste «Técnica» enciende y apaga a la vez este aviso y el de técnica.</span></span><span class="play" id="vc3p"><span data-i18n="n.vc3.play">Zancada</span> <span class="pill pro" data-i18n="n.pill.pro">Suscripción</span></span><span class="line" id="vc3l" data-i18n="n.vc3.line">«La cadencia está un 5 por ciento por debajo de tu base — ¿acortamos un poco la zancada?»</span></button>
-<button class="vchip" type="button" aria-pressed="false" data-say="심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc4s" data-i18n="n.vc4.sensor">Cuando, en una carrera sin plan, recuperas andando y tu zona de FC baja un escalón</span></span><span class="play" id="vc4p"><span data-i18n="n.vc4.play">Recuperación</span> <span class="pill pro" data-i18n="n.pill.pro">Suscripción</span></span><span class="line" id="vc4l" data-i18n="n.vc4.line">«Tu pulso ha bajado hasta la zona 3. Te estás recuperando bien, ya casi.»</span></button>
+<button class="vchip" type="button" aria-pressed="false" data-say="존 쓰리 진입. 회복 순조롭습니다."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc4s" data-i18n="n.vc4.sensor">Cuando, en una carrera sin plan, recuperas andando y tu zona de FC baja un escalón</span></span><span class="play" id="vc4p"><span data-i18n="n.vc4.play">Recuperación</span> <span class="pill pro" data-i18n="n.pill.pro">Suscripción</span></span><span class="line" id="vc4l" data-i18n="n.vc4.line">«Zona 3. Recuperación en marcha.»</span></button>
 </div>
 <p class="sr-only" id="voiceStatus" role="status" aria-live="polite"></p>
 <h3 class="steps-h reveal"><span data-i18n="n.steps.h">Pulsas una vez y te olvidas</span><span class="pill free" data-i18n="n.pill.free">Gratis</span></h3>
@@ -708,7 +708,7 @@ let hl=0, heroTimer=null, heroPause=null, heroGen=0;
 function heroCurrentLines(){
   return (window.RunvisDyn&&window.RunvisDyn.hero&&window.RunvisDyn.hero[0])
     ? window.RunvisDyn.hero
-    : ["현재 기온 3도, 습도 60퍼센트입니다. 기온이 낮아 근육이 굳기 쉬우니 준비운동을 평소보다 길게 하겠습니다.","300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트. 보폭을 줄이고 리듬을 유지하세요.","목표보다 25초 빠릅니다","심박이 존 3까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."];
+    : ["현재 기온 3도, 습도 60퍼센트입니다. 기온이 낮아 근육이 굳기 쉬우니 준비운동을 평소보다 길게 하겠습니다.","300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트. 보폭을 줄이고 리듬을 유지하세요.","목표보다 25초 빠릅니다","존 3 진입. 회복 순조롭습니다."];
 }
 function heroStop(){heroGen++;clearInterval(heroTimer);clearTimeout(heroPause);heroTimer=heroPause=null;if(capWrap)capWrap.classList.remove('typing')}
 function heroGhosts(lines){
@@ -830,7 +830,7 @@ const RECORDED={ko:{
   '목표보다 25초 빠릅니다':'ko-eunhye-pace',
   '300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트.':'ko-eunhye-hill',
   '케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요.':'ko-eunhye-stride',
-  '심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요.':'ko-eunhye-recovery'
+  '존 쓰리 진입. 회복 순조롭습니다.':'ko-eunhye-recovery'
 }};
 function recordedUrl(code, text){
   const name=(RECORDED[code]||{})[text];

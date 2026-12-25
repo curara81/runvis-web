@@ -1,10 +1,10 @@
 {
   "measuredAt": "2026-12-25",
   "appRepo": "SportsDashboard",
-  "tests": 2651,
+  "tests": 2658,
   "testFiles": 155,
-  "stringKeys": 3350,
-  "stringLines": 3350,
+  "stringKeys": 3351,
+  "stringLines": 3351,
   "coachTable": 456,
   "glossary": 45,
   "cueSites": 363,

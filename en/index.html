@@ -90,11 +90,11 @@ window.RunvisPageLang="en";window.RunvisBase="/";
     hero:[RunvisT('hero0', 'It’s 3 degrees Celsius with 60 percent humidity. It’s cold — muscles stiffen easily, so we’ll warm up a little longer today.'),
           RunvisT('hero1', 'In 300 meters: a climb of 800 meters, averaging 4 percent. Shorten your stride, keep the rhythm.'),
           RunvisT('hero2', '25 seconds under target pace'),
-          RunvisT('hero3', 'Heart rate is down to zone 3. You’re recovering well — almost there.')],
+          RunvisT('hero3', 'Zone 3. Recovery on track.')],
     vchip:[RunvisT('vchip0', '25 seconds under target pace'),
            RunvisT('vchip1', 'In 300 meters: a climb of 800 meters, averaging 4 percent.'),
            RunvisT('vchip2', 'Cadence is 5 percent under your baseline — let’s shorten the stride a touch.'),
-           RunvisT('vchip3', 'Heart rate is down to zone 3. You’re recovering well — almost there.')]
+           RunvisT('vchip3', 'Zone 3. Recovery on track.')]
   };
   window.RunvisShotBase = BASE+"assets/framed-phone-dash"+(code==="ko"?"":"."+code);
   var HAVE={"hevc":["",".en",".es",".de"],"v":0,"vp":0};
@@ -311,7 +311,7 @@ window.RunvisPageLang="en";window.RunvisBase="/";
 <button class="vchip" type="button" aria-pressed="false" data-say="목표보다 25초 빠릅니다"><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc1s" data-i18n="n.vc1.sensor">When you’ve been 20 seconds or more off your goal pace for over 20 seconds</span></span><span class="play" id="vc1p"><span data-i18n="n.vc1.play">Pace</span> <span class="pill free" data-i18n="n.pill.free">Free</span></span><span class="line" id="vc1l" data-i18n="n.vc1.line">“25 seconds under target pace”</span></button>
 <button class="vchip" type="button" aria-pressed="false" data-say="300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc2s" data-i18n="n.vc2.sensor">It reads the course elevation ahead. On a route you run often, it recognizes the route about 500 m in and starts calling out the hills</span></span><span class="play" id="vc2p"><span data-i18n="n.vc2.play">Hill warning</span> <span class="pill free" data-i18n="n.pill.free">Free</span></span><span class="line" id="vc2l" data-i18n="n.vc2.line">“In 300 meters: a climb of 800 meters, averaging 4 percent.”</span></button>
 <button class="vchip" type="button" aria-pressed="false" data-say="케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc3s" data-i18n="n.vc3.sensor">Stride cue · only on flat ground at a steady pace. It speaks up when your cadence is 130–160 steps per minute and 5% below where it sat early in this run (around minutes 3–4) for 30 seconds. Ground contact over 300 ms or a bigger vertical bounce held for 12 seconds triggers the same cue (those two ignore the 160 ceiling, but not walking below 130). Starts 6 minutes in, up to 2 times per run. The one “Form” switch in Settings turns this cue and the form cue on and off together.</span></span><span class="play" id="vc3p"><span data-i18n="n.vc3.play">Stride</span> <span class="pill pro" data-i18n="n.pill.pro">Subscription</span></span><span class="line" id="vc3l" data-i18n="n.vc3.line">“Cadence is 5 percent under your baseline — let’s shorten the stride a touch.”</span></button>
-<button class="vchip" type="button" aria-pressed="false" data-say="심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc4s" data-i18n="n.vc4.sensor">When your heart rate drops a zone while you walk to recover on a run without a plan</span></span><span class="play" id="vc4p"><span data-i18n="n.vc4.play">Recovery</span> <span class="pill pro" data-i18n="n.pill.pro">Subscription</span></span><span class="line" id="vc4l" data-i18n="n.vc4.line">“Heart rate is down to zone 3. You’re recovering well — almost there.”</span></button>
+<button class="vchip" type="button" aria-pressed="false" data-say="존 쓰리 진입. 회복 순조롭습니다."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc4s" data-i18n="n.vc4.sensor">When your heart rate drops a zone while you walk to recover on a run without a plan</span></span><span class="play" id="vc4p"><span data-i18n="n.vc4.play">Recovery</span> <span class="pill pro" data-i18n="n.pill.pro">Subscription</span></span><span class="line" id="vc4l" data-i18n="n.vc4.line">“Zone 3. Recovery on track.”</span></button>
 </div>
 <p class="sr-only" id="voiceStatus" role="status" aria-live="polite"></p>
 <h3 class="steps-h reveal"><span data-i18n="n.steps.h">Press start once. That’s it.</span><span class="pill free" data-i18n="n.pill.free">Free</span></h3>
@@ -708,7 +708,7 @@ let hl=0, heroTimer=null, heroPause=null, heroGen=0;
 function heroCurrentLines(){
   return (window.RunvisDyn&&window.RunvisDyn.hero&&window.RunvisDyn.hero[0])
     ? window.RunvisDyn.hero
-    : ["현재 기온 3도, 습도 60퍼센트입니다. 기온이 낮아 근육이 굳기 쉬우니 준비운동을 평소보다 길게 하겠습니다.","300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트. 보폭을 줄이고 리듬을 유지하세요.","목표보다 25초 빠릅니다","심박이 존 3까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."];
+    : ["현재 기온 3도, 습도 60퍼센트입니다. 기온이 낮아 근육이 굳기 쉬우니 준비운동을 평소보다 길게 하겠습니다.","300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트. 보폭을 줄이고 리듬을 유지하세요.","목표보다 25초 빠릅니다","존 3 진입. 회복 순조롭습니다."];
 }
 function heroStop(){heroGen++;clearInterval(heroTimer);clearTimeout(heroPause);heroTimer=heroPause=null;if(capWrap)capWrap.classList.remove('typing')}
 function heroGhosts(lines){
@@ -830,7 +830,7 @@ const RECORDED={ko:{
   '목표보다 25초 빠릅니다':'ko-eunhye-pace',
   '300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트.':'ko-eunhye-hill',
   '케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요.':'ko-eunhye-stride',
-  '심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요.':'ko-eunhye-recovery'
+  '존 쓰리 진입. 회복 순조롭습니다.':'ko-eunhye-recovery'
 }};
 function recordedUrl(code, text){
   const name=(RECORDED[code]||{})[text];

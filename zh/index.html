@@ -90,11 +90,11 @@ window.RunvisPageLang="zh";window.RunvisBase="/";
     hero:[RunvisT('hero0', '目前氣溫3度，濕度百分之60。氣溫低，肌肉容易僵硬，今天的熱身會比平常長一些。'),
           RunvisT('hero1', '前方 300 公尺開始一段 800 公尺的上坡，平均坡度 4%。縮小步幅，保持節奏。'),
           RunvisT('hero2', '比目標快25秒'),
-          RunvisT('hero3', '心率已經降到第 3 區，恢復得很好。再一下下。')],
+          RunvisT('hero3', '進入第 3 區。恢復順利。')],
     vchip:[RunvisT('vchip0', '比目標快25秒'),
            RunvisT('vchip1', '前方 300 公尺開始一段 800 公尺的上坡，平均坡度 4%。'),
            RunvisT('vchip2', '步頻比基準低5%——試著把步幅縮小一點吧。'),
-           RunvisT('vchip3', '心率已經降到第3區了，恢復得很好，再一下下。')]
+           RunvisT('vchip3', '進入第3區。恢復順利。')]
   };
   window.RunvisShotBase = BASE+"assets/framed-phone-dash"+(code==="ko"?"":"."+code);
   var HAVE={"hevc":["",".en",".es",".de"],"v":0,"vp":0};
@@ -311,7 +311,7 @@ window.RunvisPageLang="zh";window.RunvisBase="/";
 <button class="vchip" type="button" aria-pressed="false" data-say="목표보다 25초 빠릅니다"><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc1s" data-i18n="n.vc1.sensor">偏離目標配速 20 秒以上，並持續超過 20 秒時</span></span><span class="play" id="vc1p"><span data-i18n="n.vc1.play">配速</span> <span class="pill free" data-i18n="n.pill.free">免費</span></span><span class="line" id="vc1l" data-i18n="n.vc1.line">"比目標快25秒"</span></button>
 <button class="vchip" type="button" aria-pressed="false" data-say="300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc2s" data-i18n="n.vc2.sensor">事先讀取路線高度。常跑的路線，大約跑到 500 公尺就會認出來，提前預告上坡</span></span><span class="play" id="vc2p"><span data-i18n="n.vc2.play">上坡預告</span> <span class="pill free" data-i18n="n.pill.free">免費</span></span><span class="line" id="vc2l" data-i18n="n.vc2.line">"前方 300 公尺開始一段 800 公尺的上坡，平均坡度 4%。"</span></button>
 <button class="vchip" type="button" aria-pressed="false" data-say="케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc3s" data-i18n="n.vc3.sensor">步幅提示 · 只在平地、配速穩定時判斷。步頻在每分鐘 130～160 步之間，又比這趟起跑初段（約第 3～4 分鐘）低 5%，持續 30 秒就會說；觸地時間超過 300 毫秒或垂直振幅變大的狀態持續 12 秒，也會給同一句提示（這兩項不受 160 上限限制，但步頻低於 130 的走路不會提示）。起跑 6 分鐘後才開始，每趟最多 2 次。設定裡的「跑姿」一個開關，同時控制這個提示和跑姿提示。</span></span><span class="play" id="vc3p"><span data-i18n="n.vc3.play">步幅</span> <span class="pill pro" data-i18n="n.pill.pro">訂閱</span></span><span class="line" id="vc3l" data-i18n="n.vc3.line">"步頻比基準低5%——試著把步幅縮小一點吧。"</span></button>
-<button class="vchip" type="button" aria-pressed="false" data-say="심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc4s" data-i18n="n.vc4.sensor">沒有課表的跑步中走路恢復時，心率區間每下降一區就說一次</span></span><span class="play" id="vc4p"><span data-i18n="n.vc4.play">恢復</span> <span class="pill pro" data-i18n="n.pill.pro">訂閱</span></span><span class="line" id="vc4l" data-i18n="n.vc4.line">"心率已經降到第3區了，恢復得很好，再一下下。"</span></button>
+<button class="vchip" type="button" aria-pressed="false" data-say="존 쓰리 진입. 회복 순조롭습니다."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc4s" data-i18n="n.vc4.sensor">沒有課表的跑步中走路恢復時，心率區間每下降一區就說一次</span></span><span class="play" id="vc4p"><span data-i18n="n.vc4.play">恢復</span> <span class="pill pro" data-i18n="n.pill.pro">訂閱</span></span><span class="line" id="vc4l" data-i18n="n.vc4.line">"進入第3區。恢復順利。"</span></button>
 </div>
 <p class="sr-only" id="voiceStatus" role="status" aria-live="polite"></p>
 <h3 class="steps-h reveal"><span data-i18n="n.steps.h">開始鍵，按一次就好</span><span class="pill free" data-i18n="n.pill.free">免費</span></h3>
@@ -708,7 +708,7 @@ let hl=0, heroTimer=null, heroPause=null, heroGen=0;
 function heroCurrentLines(){
   return (window.RunvisDyn&&window.RunvisDyn.hero&&window.RunvisDyn.hero[0])
     ? window.RunvisDyn.hero
-    : ["현재 기온 3도, 습도 60퍼센트입니다. 기온이 낮아 근육이 굳기 쉬우니 준비운동을 평소보다 길게 하겠습니다.","300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트. 보폭을 줄이고 리듬을 유지하세요.","목표보다 25초 빠릅니다","심박이 존 3까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."];
+    : ["현재 기온 3도, 습도 60퍼센트입니다. 기온이 낮아 근육이 굳기 쉬우니 준비운동을 평소보다 길게 하겠습니다.","300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트. 보폭을 줄이고 리듬을 유지하세요.","목표보다 25초 빠릅니다","존 3 진입. 회복 순조롭습니다."];
 }
 function heroStop(){heroGen++;clearInterval(heroTimer);clearTimeout(heroPause);heroTimer=heroPause=null;if(capWrap)capWrap.classList.remove('typing')}
 function heroGhosts(lines){
@@ -830,7 +830,7 @@ const RECORDED={ko:{
   '목표보다 25초 빠릅니다':'ko-eunhye-pace',
   '300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트.':'ko-eunhye-hill',
   '케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요.':'ko-eunhye-stride',
-  '심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요.':'ko-eunhye-recovery'
+  '존 쓰리 진입. 회복 순조롭습니다.':'ko-eunhye-recovery'
 }};
 function recordedUrl(code, text){
   const name=(RECORDED[code]||{})[text];

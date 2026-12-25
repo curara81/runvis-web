@@ -90,11 +90,11 @@ window.RunvisPageLang="ja";window.RunvisBase="/";
     hero:[RunvisT('hero0', '現在の気温は3度、湿度は60パーセントです。気温が低く筋肉がこわばりやすいので、ウォームアップをいつもより長めにします。'),
           RunvisT('hero1', '300メートル先、800メートルの上りが始まります。平均勾配4パーセント。歩幅を狭めてリズムを保ちましょう。'),
           RunvisT('hero2', '目標より25秒速いです'),
-          RunvisT('hero3', '心拍がゾーン3まで下がりました。うまく回復できています。もう少しです。')],
+          RunvisT('hero3', 'ゾーン3に入りました。回復は順調です。')],
     vchip:[RunvisT('vchip0', '目標より25秒速いです'),
            RunvisT('vchip1', '300メートル先、800メートルの上りが始まります。平均勾配4パーセント。'),
            RunvisT('vchip2', 'ケイデンスが基準より5パーセント低いです — 歩幅を少し縮めてみましょう。'),
-           RunvisT('vchip3', '心拍がゾーン3まで下がりました。うまく回復できています。もう少しです。')]
+           RunvisT('vchip3', 'ゾーン3に入りました。回復は順調です。')]
   };
   window.RunvisShotBase = BASE+"assets/framed-phone-dash"+(code==="ko"?"":"."+code);
   var HAVE={"hevc":["",".en",".es",".de"],"v":0,"vp":0};
@@ -311,7 +311,7 @@ window.RunvisPageLang="ja";window.RunvisBase="/";
 <button class="vchip" type="button" aria-pressed="false" data-say="목표보다 25초 빠릅니다"><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc1s" data-i18n="n.vc1.sensor">目標から20秒以上ずれた状態が、20秒を超えて続いたとき</span></span><span class="play" id="vc1p"><span data-i18n="n.vc1.play">ペース</span> <span class="pill free" data-i18n="n.pill.free">無料</span></span><span class="line" id="vc1l" data-i18n="n.vc1.line">"目標より25秒速いです"</span></button>
 <button class="vchip" type="button" aria-pressed="false" data-say="300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc2s" data-i18n="n.vc2.sensor">コースの高低差を先に読みます。よく走る道なら、500mほど走ったところで気づいて坂を予告します</span></span><span class="play" id="vc2p"><span data-i18n="n.vc2.play">坂の予告</span> <span class="pill free" data-i18n="n.pill.free">無料</span></span><span class="line" id="vc2l" data-i18n="n.vc2.line">"300メートル先、800メートルの上りが始まります。平均勾配4パーセント。"</span></button>
 <button class="vchip" type="button" aria-pressed="false" data-say="케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc3s" data-i18n="n.vc3.sensor">歩幅の案内 · 平地を一定のペースで走っているときだけ見ます。ケイデンスが毎分130〜160歩で、このランの序盤（3〜4分ごろ）より5%低い状態が30秒続くと声をかけます。接地時間が300msを超えた状態や、上下動が大きくなった状態が12秒続いたときも同じ案内をします（この2つは160の上限に関係ありませんが、130未満の歩きでは出ません）。走りはじめて6分たってから、1回のランで2回まで。設定の「フォーム」の項目ひとつで、この案内とフォームの案内をまとめてオン・オフします。</span></span><span class="play" id="vc3p"><span data-i18n="n.vc3.play">歩幅</span> <span class="pill pro" data-i18n="n.pill.pro">サブスク</span></span><span class="line" id="vc3l" data-i18n="n.vc3.line">"ケイデンスが基準より5パーセント低いです — 歩幅を少し縮めてみましょう。"</span></button>
-<button class="vchip" type="button" aria-pressed="false" data-say="심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc4s" data-i18n="n.vc4.sensor">プランなしのランで歩いて回復している間に、心拍ゾーンが1段下がったとき（この例ではゾーン3まで）</span></span><span class="play" id="vc4p"><span data-i18n="n.vc4.play">回復</span> <span class="pill pro" data-i18n="n.pill.pro">サブスク</span></span><span class="line" id="vc4l" data-i18n="n.vc4.line">"心拍がゾーン3まで下がりました。うまく回復できています。もう少しです。"</span></button>
+<button class="vchip" type="button" aria-pressed="false" data-say="존 쓰리 진입. 회복 순조롭습니다."><span class="sensor"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="vc4s" data-i18n="n.vc4.sensor">プランなしのランで歩いて回復している間に、心拍ゾーンが1段下がったとき（この例ではゾーン3まで）</span></span><span class="play" id="vc4p"><span data-i18n="n.vc4.play">回復</span> <span class="pill pro" data-i18n="n.pill.pro">サブスク</span></span><span class="line" id="vc4l" data-i18n="n.vc4.line">"ゾーン3に入りました。回復は順調です。"</span></button>
 </div>
 <p class="sr-only" id="voiceStatus" role="status" aria-live="polite"></p>
 <h3 class="steps-h reveal"><span data-i18n="n.steps.h">スタートボタンを押すのは、一度だけです</span><span class="pill free" data-i18n="n.pill.free">無料</span></h3>
@@ -708,7 +708,7 @@ let hl=0, heroTimer=null, heroPause=null, heroGen=0;
 function heroCurrentLines(){
   return (window.RunvisDyn&&window.RunvisDyn.hero&&window.RunvisDyn.hero[0])
     ? window.RunvisDyn.hero
-    : ["현재 기온 3도, 습도 60퍼센트입니다. 기온이 낮아 근육이 굳기 쉬우니 준비운동을 평소보다 길게 하겠습니다.","300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트. 보폭을 줄이고 리듬을 유지하세요.","목표보다 25초 빠릅니다","심박이 존 3까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요."];
+    : ["현재 기온 3도, 습도 60퍼센트입니다. 기온이 낮아 근육이 굳기 쉬우니 준비운동을 평소보다 길게 하겠습니다.","300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트. 보폭을 줄이고 리듬을 유지하세요.","목표보다 25초 빠릅니다","존 3 진입. 회복 순조롭습니다."];
 }
 function heroStop(){heroGen++;clearInterval(heroTimer);clearTimeout(heroPause);heroTimer=heroPause=null;if(capWrap)capWrap.classList.remove('typing')}
 function heroGhosts(lines){
@@ -830,7 +830,7 @@ const RECORDED={ko:{
   '목표보다 25초 빠릅니다':'ko-eunhye-pace',
   '300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트.':'ko-eunhye-hill',
   '케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요.':'ko-eunhye-stride',
-  '심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요.':'ko-eunhye-recovery'
+  '존 쓰리 진입. 회복 순조롭습니다.':'ko-eunhye-recovery'
 }};
 function recordedUrl(code, text){
   const name=(RECORDED[code]||{})[text];
