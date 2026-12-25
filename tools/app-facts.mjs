@@ -580,7 +580,8 @@ export function measure(app = findAppRepo()) {
   //    copy as format arguments; the site still writes them as literals in six
   //    dictionaries, so the next best thing is to MEASURE them here and let
   //    check-content [13] fail when a dictionary stops agreeing. Every one of
-  //    these is a single literal in Shared/Services/CoachSessionProfile.swift,
+  //    these is a single literal in Shared/Services/CoachSessionProfile.swift
+  //    (the spacing between two cues is the exception — see cueMinGap below),
   //    and a miss throws rather than silently reporting 0 — a check built on a
   //    quietly-failed regex is worse than no check.
   const profile = fs.readFileSync(path.join(app, 'Shared/Services/CoachSessionProfile.swift'), 'utf8');
@@ -591,7 +592,29 @@ export function measure(app = findAppRepo()) {
   };
   const cueBudgetEasy = one('spokenBudgetPer30Min .easy', /case \.easy, \.long, \.runWalk: return (\d+)/);
   const cueBudgetTempo = one('spokenBudgetPer30Min .tempo', /case \.tempo, \.race, \.free: return (\d+)/);
-  const cueMinGap = one('CoachCueSpacing.minGap', /static let minGap: TimeInterval = (\d+)/);
+  //    cueMinGap is the one constant here that is not in that file. The app's
+  //    cue-order rework (d266e82e, 2026-12-25) deleted `CoachCueSpacing` and
+  //    declares the same number as `CoachCueOrder.minGap` in
+  //    Shared/Services/CoachCueOrder.swift. This line went on looking in the
+  //    old file, threw, and check-content [0] died before its first verdict on
+  //    every machine that can see the app. It is read from where it lives now,
+  //    and strictly: comments stripped (that file tells its history in prose),
+  //    exactly one declaration in the file, a whole number of seconds and
+  //    nothing after it. A second `minGap`, `45.5` or `45 + 15` throws — the
+  //    leading digits of whatever matched would be a guess, not a measurement.
+  //    What the number MEANS narrowed in that rework too: it is the base gap,
+  //    counted from the start of the line before, and a correction (heart rate ·
+  //    pace · form) may follow a less urgent line after `CoachCueOrder.fixQuiet`
+  //    instead. n.live.q.n1 still prints it as "the minimum"; [13] holds the
+  //    number — whether that sentence still fits the rule is a copy decision.
+  const order = swiftStrip(fs.readFileSync(path.join(app, 'Shared/Services/CoachCueOrder.swift'), 'utf8'));
+  const minGapDecls = [...order.matchAll(/\bstatic let minGap\b.*$/gm)].map(m => m[0].trim());
+  const minGapValue = minGapDecls.length === 1 ? /^static let minGap: TimeInterval = (\d+)$/.exec(minGapDecls[0]) : null;
+  if (!minGapValue) {
+    throw new Error('CoachCueOrder.minGap: expected exactly one `static let minGap: TimeInterval = <whole seconds>` '
+      + `in CoachCueOrder.swift, found ${JSON.stringify(minGapDecls)} — the declaration was reworded or moved`);
+  }
+  const cueMinGap = Number(minGapValue[1]);
   const toggleList = /static let userToggleable:[^=]*=\s*\[([^\]]*)\]/.exec(profile);
   if (!toggleList) throw new Error('CoachCueCategory.userToggleable: not found in CoachSessionProfile.swift');
   // 6b. the two cues the site kept calling by one name. The site said "자세"

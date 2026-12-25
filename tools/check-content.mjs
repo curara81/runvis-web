@@ -528,10 +528,11 @@ console.log('\n[12] claims that carry a condition');
 // The app stopped hand-copying its own constants into copy in round 7: the
 // paywall's gate paragraph takes them as String(format:) arguments. The
 // homepage cannot do that — its copy is six translated sentences — so the
-// binding is made here instead. Every number below is measured out of
-// Shared/Services/CoachSessionProfile.swift by tools/app-facts.mjs, and the
-// sentences are written with digits in all six languages precisely so this
-// check can see them ("eight cues" would have been invisible to it).
+// binding is made here instead. Every number below is measured out of the
+// app's Swift sources by tools/app-facts.mjs, which names the file each one
+// is declared in, and the sentences are written with digits in all six
+// languages precisely so this check can see them ("eight cues" would have
+// been invisible to it).
 console.log('\n[13] coach constants in the copy == the app declaration');
 {
   const facts = readFacts();
@@ -541,7 +542,7 @@ console.log('\n[13] coach constants in the copy == the app declaration');
     const BOUND = [
       { key: 'n.live.q.n4', field: 'cueToggles',
         why: 'CoachCueCategory.userToggleable is the list iOSSettingsView and the watch SettingsView render' },
-      { key: 'n.live.q.n1', field: 'cueMinGap', why: 'CoachCueSpacing.minGap' },
+      { key: 'n.live.q.n1', field: 'cueMinGap', why: 'CoachCueOrder.minGap (Shared/Services/CoachCueOrder.swift)' },
       { key: 'n.live.q.r1b', field: 'cueBudgetEasy', why: 'the easy-run row of the same table' },
       { key: 'n.live.q.r2b', field: 'cueBudgetTempo', why: 'the tempo/race row of the same table' },
       // The site printed one rule as the rule for two different cues, because

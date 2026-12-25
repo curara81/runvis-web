@@ -175,8 +175,8 @@ node tools/app-facts.mjs      # 앱 리포에서 숫자를 다시 세어 tools/a
     `PhoneCoachPlan.zoneCue`는 심박 0이면 nil을 돌려준다),
     `r20`은 코치가 실제로 말하지 않는 '2.5km'를 어느 언어에서도 담지 않는다
 13. **앱 상수를 산문으로 옮겨 적은 자리**가 아직 앱과 같은 숫자인가.
-    큐 토글 개수·30분 예산(8/6)·최소 간격(45초)은 `CoachSessionProfile.swift`의
-    리터럴이고 `app-facts.mjs`가 그것을 세어 둔다. 앱은 라운드 7에 페이월 문구를
+    큐 토글 개수·30분 예산(8/6)은 `CoachSessionProfile.swift`의, 최소 간격(45초)은
+    `CoachCueOrder.swift`의 리터럴이고 `app-facts.mjs`가 그것을 세어 둔다. 앱은 라운드 7에 페이월 문구를
     `String(format:)` 인자로 바꿔 이 사고를 없앴는데 웹은 6개 언어 문장이라
     그럴 수 없어서, 대신 이 검사로 묶었다. 그래서 여섯 언어 모두 이 숫자들을
     **아라비아 숫자로** 쓴다("eight cues"였으면 검사가 못 본다)
