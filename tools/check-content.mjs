@@ -2165,5 +2165,65 @@ console.log('\n[36] features.html: tools/features.json == dictionaries == the si
   }
 }
 
+// ───────────────────────────────────────────────────────────────────────────
+// [37] The four example-coaching chips on index play a RECORDING in Korean
+// (assets/voice/*.mp3 — the coach voice the watch app ships) and the browser's
+// own voice in the other five languages. The page looks the recording up by the
+// exact sentence, so a wording change in the Korean dictionary does not play
+// the wrong words — it silently goes back to the browser voice. That is safe
+// and also invisible: nobody would notice the recorded voice had gone. This
+// check makes it loud. When it fails, record the new sentence (or put the old
+// wording back) and update the RECORDED map in src/index.html.
+console.log('\n[37] recorded example-coaching voice == Korean dictionary sentences == assets/voice files');
+{
+  const html = fs.readFileSync(path.join(ROOT, 'src/index.html'), 'utf8');
+  const block = html.match(/const RECORDED=\{ko:\{([\s\S]*?)\}\};/);
+  const bad = [];
+  if (!block) bad.push('src/index.html: the RECORDED map is gone — every chip would speak in the browser voice');
+  else {
+    const map = new Map([...block[1].matchAll(/'((?:[^'\\]|\\.)*)'\s*:\s*'([^']+)'/g)]
+      .map((m) => [m[1].replace(/\\'/g, "'").replace(/\\\\/g, '\\'), m[2]]));
+    // Every line of the map must be one this check read. A line in another shape (double quotes, a computed key) or
+    // the same sentence twice would make the page and this check disagree about which file a chip plays.
+    const lines = block[1].split('\n').map((l) => l.trim()).filter(Boolean);
+    if (lines.length !== map.size) bad.push(`src/index.html: the RECORDED map has ${lines.length} lines but ${map.size} readable entries — one sentence per line, single-quoted, no repeats`);
+    const keys = ['vchip0', 'vchip1', 'vchip2', 'vchip3'];
+    const want = keys.map((k) => dicts.ko[k]);
+    want.forEach((sentence, i) => {
+      if (sentence == null) bad.push(`t-ko.js has no ${keys[i]}`);
+      else if (!map.has(sentence)) bad.push(`${keys[i]} has no recording for its current wording, so the chip plays the browser voice: "${sentence}"`);
+    });
+    let bytes = 0;
+    for (const [sentence, name] of map) {
+      if (!want.includes(sentence)) bad.push(`a recording is kept for a sentence no chip says: "${sentence}"`);
+      const file = path.join(ROOT, 'assets/voice', name + '.mp3');
+      if (!fs.existsSync(file)) { bad.push(`assets/voice/${name}.mp3 is missing`); continue; }
+      const size = fs.statSync(file).size;
+      bytes += size;
+      // A sentence of two to five seconds at 96 kbps. Far outside this and the file is not what the map says it is.
+      if (size < 8 * 1024 || size > 120 * 1024) bad.push(`assets/voice/${name}.mp3 is ${(size / 1024).toFixed(0)} KB (expected 8–120 KB)`);
+    }
+    const named = new Set([...map.values()].map((n) => n + '.mp3'));
+    if (named.size !== map.size) bad.push('src/index.html: two sentences of the RECORDED map point at the same file — one of the chips would say the other one\'s words');
+    const dir = path.join(ROOT, 'assets/voice');
+    for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
+      if (!f.startsWith('.') && !named.has(f)) bad.push(`assets/voice/${f} is not named by the RECORDED map`);
+    }
+    // Every built copy must carry the same map: the Korean page plays it, and a visitor who lands on another
+    // language and switches to Korean in the page reads the map of THAT copy.
+    for (const rel of ALL.filter((x) => x.file === 'index.html' || x.file.endsWith('/index.html')).map((x) => x.file)) {
+      const file = path.join(ROOT, rel);
+      const built = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').match(/const RECORDED=\{ko:\{([\s\S]*?)\}\};/) : null;
+      if (!built || built[1] !== block[1]) bad.push(`${rel} (built) does not carry the RECORDED map of src/index.html — run tools/prerender.mjs`);
+    }
+    // Before the dictionary lands the chips speak their data-say; it has to be a sentence the map knows.
+    const says = [...html.matchAll(/<button class="vchip"[^>]*\sdata-say="([^"]*)"/g)].map((m) => m[1]);
+    if (says.length !== keys.length) bad.push(`src/index.html: ${says.length} chips carry data-say, expected ${keys.length}`);
+    says.forEach((sentence, i) => { if (sentence !== want[i]) bad.push(`src/index.html: chip ${i + 1} data-say differs from t-ko.js ${keys[i]}`); });
+    if (!bad.length) ok(`${map.size} sentences, ${named.size} files, ${(bytes / 1024).toFixed(0)} KB — loaded only when a chip is pressed`);
+  }
+  if (bad.length) fail(bad.join('\n       '));
+}
+
 console.log(failures ? `\nFAILED — ${failures} problem(s)` : '\nPASS — no drift');
 process.exit(failures ? 1 : 0);

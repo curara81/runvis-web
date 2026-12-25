@@ -823,18 +823,37 @@ const Lit=(()=>{
   }
   return {begin, at, clear};
 })();
+const RECORDED={ko:{
+  '목표보다 25초 빠릅니다':'ko-eunhye-pace',
+  '300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트.':'ko-eunhye-hill',
+  '케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요.':'ko-eunhye-stride',
+  '심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요.':'ko-eunhye-recovery'
+}};
+function recordedUrl(code, text){
+  const name=(RECORDED[code]||{})[text];
+  return name ? (window.RunvisBase||'')+'assets/voice/'+name+'.mp3' : null;
+}
 const Voice=(()=>{
-  let gen=0, activeChip=null;
+  let gen=0, activeChip=null, audio=null;
   const chips=()=>document.querySelectorAll('.vchip');
   const status=()=>document.getElementById('voiceStatus');
-  function announce(key,fallback){
+  let statusTimer=0;
+  function tell(msg){
     const el=status(); if(!el) return;
+    clearTimeout(statusTimer);
     el.textContent='';
-    const msg=window.RunvisT?window.RunvisT(key,fallback):fallback;
-    setTimeout(()=>{ el.textContent=msg; },50);
+    statusTimer=setTimeout(()=>{ el.textContent=msg; },50);
+  }
+  function announce(key,fallback){
+    tell(window.RunvisT?window.RunvisT(key,fallback):fallback);
+  }
+  function noVoice(){
+    const msg='This browser does not support voice playback.';
+    tell(window.RunvisT?window.RunvisT('form.novoice',msg):msg);
   }
   function stop(quiet){
     gen++;
+    if(audio){ const a=audio; audio=null; a.onended=a.onerror=a.ontimeupdate=null; try{ a.pause(); }catch(e){} }
     if('speechSynthesis' in window) speechSynthesis.cancel();
     const was=activeChip;
     chips().forEach(x=>{ x.classList.remove('playing'); x.setAttribute('aria-pressed','false'); });
@@ -842,14 +861,16 @@ const Voice=(()=>{
     Lit.clear();
     if(was && !quiet) announce('a11y.stopped', '재생을 멈췄습니다');
   }
-  function play(chip, text, tag){
+  function play(chip, text, tag, url){
     stop(true);
     const my=++gen;
     activeChip=chip; chip.classList.add('playing'); chip.setAttribute('aria-pressed','true');
     announce('a11y.playing', '예시 음성 재생 중');
-    const list=voiceCandidates(tag);
     Lit.begin(chip);
     const done=()=>{ if(my!==gen) return; chip.classList.remove('playing'); chip.setAttribute('aria-pressed','false'); activeChip=null; Lit.clear(); };
+    const speak=()=>{
+    if(!('speechSynthesis' in window)){ done(); noVoice(); return; }
+    const list=voiceCandidates(tag);
     (function attempt(i){
       if(my!==gen) return;
       const u=new SpeechSynthesisUtterance(text);
@@ -871,21 +892,35 @@ const Voice=(()=>{
       speechSynthesis.speak(u);
       setTimeout(()=>{ if(!started) next(); }, 900);
     })(0);
+    };
+    if(!url){ speak(); return; }
+    const a=new Audio(); audio=a;
+    let failed=false;
+    const fallback=()=>{
+      if(failed||my!==gen) return; failed=true;
+      if(audio===a) audio=null;
+      a.onended=a.onerror=a.ontimeupdate=null;
+      try{ a.pause(); }catch(e){}
+      speak();
+    };
+    a.ontimeupdate=()=>{ if(my===gen&&Number.isFinite(a.duration)&&a.duration>0) Lit.at(a.currentTime/a.duration); };
+    a.onended=()=>{ if(audio===a) audio=null; done(); };
+    a.onerror=fallback;
+    a.src=url;
+    const p=a.play();
+    if(p&&p.catch) p.catch(()=>fallback());
   }
-  return {stop, play, get active(){return activeChip;}};
+  return {stop, play, noVoice, get active(){return activeChip;}};
 })();
 document.querySelectorAll('.vchip').forEach((c,idx)=>{
   c.addEventListener('click',()=>{
-    if(!('speechSynthesis' in window)){
-      const msg='This browser does not support voice playback.';
-      const el=document.getElementById('voiceStatus');
-      if(el) el.textContent=window.RunvisT?window.RunvisT('form.novoice',msg):msg;
-      return;
-    }
     if(Voice.active===c){ Voice.stop(); return; }
     const dyn=window.RunvisDyn;
     const say=(dyn&&dyn.vchip&&dyn.vchip[idx])||c.dataset.say;
-    Voice.play(c, say, (dyn&&dyn.tts)||'ko-KR');
+    const code=(dyn&&dyn.code)||(document.documentElement.lang||'ko').slice(0,2);
+    const url=recordedUrl(code, say);
+    if(!url && !('speechSynthesis' in window)){ Voice.noVoice(); return; }
+    Voice.play(c, say, (dyn&&dyn.tts)||'ko-KR', url);
   });
 });
 window.addEventListener('runvis:lang', ()=>Voice.stop());

@@ -2210,7 +2210,7 @@ window.renderDynamicI18n=heroRestart;
   window.renderDynamicI18n = function () { if (prevRender) prevRender(); relabel(); face(); };
 })();
 
-// --- voice playback (Web Speech API, follows the selected language) ---
+// --- voice playback (a recording in Korean, the Web Speech API elsewhere) ---
 // One active playback at a time. Every tap bumps `gen`; anything the previous
 // chain still fires (onerror after cancel, the 700 ms silent-start fallback)
 // sees a stale generation and stops instead of restarting the OLD sentence
@@ -2268,20 +2268,58 @@ const Lit=(()=>{
   return {begin, at, clear};
 })();
 
+// The Korean sentences play as recordings in the coach voice the watch app
+// ships as its default; every other language still speaks through the
+// browser's own voice. The files are the app's sound, not a studio take: its
+// clips joined by its own code, and for the one sentence the app has no clips
+// for yet, a take made and processed the same way.
+// Keyed by the exact sentence, not by position: when the wording in the
+// dictionary changes, the lookup misses and the chip falls back to the browser
+// voice instead of playing a recording that says something else.
+// check-content [37] holds these keys to the Korean dictionary and the files.
+const RECORDED={ko:{
+  '목표보다 25초 빠릅니다':'ko-eunhye-pace',
+  '300미터 앞, 800미터 오르막이 시작됩니다. 평균 경사 4퍼센트.':'ko-eunhye-hill',
+  '케이던스가 기준보다 5퍼센트 낮아요 — 보폭을 조금 줄여볼까요.':'ko-eunhye-stride',
+  '심박이 존 쓰리까지 내려왔어요. 잘 회복되고 있습니다. 조금만 더요.':'ko-eunhye-recovery'
+}};
+function recordedUrl(code, text){
+  const name=(RECORDED[code]||{})[text];
+  return name ? (window.RunvisBase||'')+'assets/voice/'+name+'.mp3' : null;
+}
+
 const Voice=(()=>{
-  let gen=0, activeChip=null;
+  let gen=0, activeChip=null, audio=null;
   const chips=()=>document.querySelectorAll('.vchip');
   const status=()=>document.getElementById('voiceStatus');
   // A sighted visitor sees the chip turn green; without these two lines a
   // screen-reader user got no signal at all that anything had happened.
-  function announce(key,fallback){
+  // One pending line at a time: a later message cancels the one still on its
+  // way, and the line is emptied first so the same sentence is read again.
+  let statusTimer=0;
+  function tell(msg){
     const el=status(); if(!el) return;
+    clearTimeout(statusTimer);
     el.textContent='';
-    const msg=window.RunvisT?window.RunvisT(key,fallback):fallback;
-    setTimeout(()=>{ el.textContent=msg; },50);
+    statusTimer=setTimeout(()=>{ el.textContent=msg; },50);
+  }
+  function announce(key,fallback){
+    tell(window.RunvisT?window.RunvisT(key,fallback):fallback);
+  }
+  // No speech engine and nothing recorded to play (or the recording failed).
+  // The site speaks six languages; this warning used to speak only English.
+  // It used to be alert(), the one browser modal on a page whose every
+  // other status — form success, form failure, playing, stopped — goes to
+  // #voiceStatus. A modal leaves the dark theme, ignores the six language
+  // fonts and loses its context in a screen reader, and #voiceStatus is
+  // already aria-live (2026-09-06 라운드 15, -0.3).
+  function noVoice(){
+    const msg='This browser does not support voice playback.';
+    tell(window.RunvisT?window.RunvisT('form.novoice',msg):msg);
   }
   function stop(quiet){
     gen++;
+    if(audio){ const a=audio; audio=null; a.onended=a.onerror=a.ontimeupdate=null; try{ a.pause(); }catch(e){} }
     if('speechSynthesis' in window) speechSynthesis.cancel();
     const was=activeChip;
     chips().forEach(x=>{ x.classList.remove('playing'); x.setAttribute('aria-pressed','false'); });
@@ -2289,14 +2327,16 @@ const Voice=(()=>{
     Lit.clear();
     if(was && !quiet) announce('a11y.stopped', '재생을 멈췄습니다');
   }
-  function play(chip, text, tag){
+  function play(chip, text, tag, url){
     stop(true);
     const my=++gen;
     activeChip=chip; chip.classList.add('playing'); chip.setAttribute('aria-pressed','true');
     announce('a11y.playing', '예시 음성 재생 중');
-    const list=voiceCandidates(tag);
     Lit.begin(chip);
     const done=()=>{ if(my!==gen) return; chip.classList.remove('playing'); chip.setAttribute('aria-pressed','false'); activeChip=null; Lit.clear(); };
+    const speak=()=>{
+    if(!('speechSynthesis' in window)){ done(); noVoice(); return; }
+    const list=voiceCandidates(tag);
     (function attempt(i){
       if(my!==gen) return;                                   // superseded by a newer tap
       const u=new SpeechSynthesisUtterance(text);
@@ -2319,28 +2359,43 @@ const Voice=(()=>{
       speechSynthesis.speak(u);
       setTimeout(()=>{ if(!started) next(); }, 900);
     })(0);
+    };
+    if(!url){ speak(); return; }
+    // The recording. Whatever keeps it from playing — a file that did not
+    // arrive, a browser that will not decode it — hands the same sentence to
+    // the browser's own voice, so a chip never just goes quiet. Every
+    // rejection goes to fallback(): the one our own stop() causes (AbortError)
+    // belongs to an older generation, which fallback() drops by itself, and an
+    // abort the browser decides on its own must not leave the chip lit.
+    const a=new Audio(); audio=a;
+    let failed=false;
+    const fallback=()=>{
+      if(failed||my!==gen) return; failed=true;
+      if(audio===a) audio=null;
+      a.onended=a.onerror=a.ontimeupdate=null;
+      try{ a.pause(); }catch(e){}
+      speak();
+    };
+    a.ontimeupdate=()=>{ if(my===gen&&Number.isFinite(a.duration)&&a.duration>0) Lit.at(a.currentTime/a.duration); };
+    a.onended=()=>{ if(audio===a) audio=null; done(); };
+    a.onerror=fallback;
+    a.src=url;
+    const p=a.play();
+    if(p&&p.catch) p.catch(()=>fallback());
   }
-  return {stop, play, get active(){return activeChip;}};
+  return {stop, play, noVoice, get active(){return activeChip;}};
 })();
 
 document.querySelectorAll('.vchip').forEach((c,idx)=>{
   c.addEventListener('click',()=>{
-    if(!('speechSynthesis' in window)){
-      // The site speaks six languages; this warning used to speak only English.
-      // It used to be alert(), the one browser modal on a page whose every
-      // other status — form success, form failure, playing, stopped — goes to
-      // #voiceStatus. A modal leaves the dark theme, ignores the six language
-      // fonts and loses its context in a screen reader, and #voiceStatus is
-      // already aria-live (2026-09-06 라운드 15, -0.3).
-      const msg='This browser does not support voice playback.';
-      const el=document.getElementById('voiceStatus');
-      if(el) el.textContent=window.RunvisT?window.RunvisT('form.novoice',msg):msg;
-      return;
-    }
     if(Voice.active===c){ Voice.stop(); return; }           // tap again = stop
     const dyn=window.RunvisDyn;
     const say=(dyn&&dyn.vchip&&dyn.vchip[idx])||c.dataset.say;
-    Voice.play(c, say, (dyn&&dyn.tts)||'ko-KR');
+    const code=(dyn&&dyn.code)||(document.documentElement.lang||'ko').slice(0,2);
+    const url=recordedUrl(code, say);
+    // A recording needs no speech engine; only a sentence without one does.
+    if(!url && !('speechSynthesis' in window)){ Voice.noVoice(); return; }
+    Voice.play(c, say, (dyn&&dyn.tts)||'ko-KR', url);
   });
 });
 // Language switch or leaving the page: silence whatever is speaking.
