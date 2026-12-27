@@ -1,13 +1,13 @@
 {
-  "measuredAt": "2026-12-26",
+  "measuredAt": "2026-12-27",
   "appRepo": "SportsDashboard",
-  "tests": 2660,
-  "testFiles": 155,
+  "tests": 2672,
+  "testFiles": 156,
   "stringKeys": 3351,
   "stringLines": 3351,
-  "coachTable": 456,
+  "coachTable": 459,
   "glossary": 45,
-  "cueSites": 363,
+  "cueSites": 368,
   "notifyKinds": 9,
   "notifyIds": [
     "coachFirstWeek",

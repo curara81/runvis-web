@@ -391,8 +391,8 @@ PDF 에는 제목으로 만든 책갈피도 들어간다(`--generate-pdf-documen
 `mailto:` 다. 페이지는 자기 자신 말고 아무것도 부르지 않는다(글꼴·스크립트·분석 도구 0 — 링크 미리보기용 `og:image` 는 받는 쪽 앱이 가져간다).
 폼을 붙이지 말 것 — 메일 주소를 받는 순간 개인정보처리방침과 App Privacy 답이 바뀐다.
 
-**지금은 링크 전용이다**(머리말 `visibility: unlisted` → `noindex`, 메뉴·사이트맵·다른 페이지에 링크 없음). 홍보 전에 사이트 문구를
-바꾸지 않기로 한 결정(2026-12)을 따랐다. 공개할 때 할 일은 아래 '출시·홍보 시점에 할 일'에 있다.
+**한국어 첫 화면의 상단 메뉴에 '사용 설명서' 링크가 있다**(2026-12-26 동호님 결정 — `src/index.html` 의 `ko-only` 묶음, 나머지 5개 언어에는 없다).
+검색에는 아직 내보내지 않는다(머리말 `visibility: unlisted` → `noindex`, 사이트맵에 없음). 검색에도 공개할 때 할 일은 아래 '출시·홍보 시점에 할 일'에 있다.
 링크 전용은 비공개가 아니다 — 주소를 아는 사람은 누구나 열고, 저장소가 공개라 원문도 GitHub 에서 보인다.
 PDF 에는 `noindex` 를 달 수 없어서(GitHub Pages 에는 응답 머리글을 바꾸는 설정이 없다) `robots.txt` 에 `Disallow: /guide/runvis-guide-ko.pdf` 한 줄을 두었다.
 페이지(`/guide/`)는 막지 않는다 — 막으면 검색 엔진이 `noindex` 를 읽지 못한다.
@@ -468,7 +468,7 @@ python3 -m http.server 8000
 - [ ] **사용 설명서 공개**: `guide/_src/ko.md` 머리말의 `visibility` 를 `public` 으로(→ `noindex` 가 빠진다) 바꾸고 다시 빌드.
   `robots.txt` 의 `Disallow: /guide/runvis-guide-ko.pdf` 는 그때 정한다 — 검색 결과를 페이지로 모으려면 두고, PDF 도 검색에 나오게 하려면 지운다
   (`check-guide.mjs` ⑦이 공개 뒤에도 막혀 있으면 알려 준다).
-  푸터나 FAQ 에 `/guide/` 링크를 넣고(6개 사전 · 한국어 페이지에만 보일지 정할 것 — 설명서는 한국어뿐이다), `sitemap.xml` 에 더한다
+  한국어 상단 메뉴의 링크는 2026-12-26 에 넣었다. 남은 것은 `sitemap.xml` 에 더하는 일이다
   (`tools/prerender.mjs` 의 sitemap 생성부 — 지금은 프리렌더 42쪽만 싣는다). 다른 언어 설명서를 만들면 `tools/guide-lib.mjs` 의
   `OUTPUTS` 에 한 줄씩 더하고 앱의 `UserGuide.isOffered` 를 넓힌다 — 그것만으로는 안 된다: `renderGuide` 의 틀 글자('쪽' · '차례' · '최신판' · 날짜 모양)가
   한국어로 박혀 있고, `check-guide.mjs` 는 한국어 표(`ko.lproj`)와 한국어 쪽 구성만 알며, `robots.txt` 에는 새 PDF 의 줄이, 앱의 `UserGuide` 에는 새 주소가 필요하다.
