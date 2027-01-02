@@ -1,8 +1,8 @@
 {
-  "measuredAt": "2027-01-01",
+  "measuredAt": "2027-01-02",
   "appRepo": "SportsDashboard",
-  "tests": 2981,
-  "testFiles": 173,
+  "tests": 2995,
+  "testFiles": 174,
   "stringKeys": 3458,
   "stringLines": 3458,
   "coachTable": 459,

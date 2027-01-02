@@ -1,10 +1,10 @@
 {
   "ko": {
     "pdf": "guide/runvis-guide-ko.pdf",
-    "pdfOf": "de4f261229c1da302746ed75a99900b81e69a449d851d9fa607f38b19dd3622f",
-    "pdfSha": "8f6564f5266fad908b62373073b6daa24a9394aa6db8b24d1bb70fa2a4dc3a0d",
+    "pdfOf": "e2b76def75b22c27a54ef99d7e4bbaf48e208d3d0b57f72bbcf2e91c8b72c1b9",
+    "pdfSha": "bb88c960da52b15acbc67a7f0b0b6367d7d0a31a22d9f000ce0ce1cfee5c56cd",
     "sheets": 19,
     "app": "3.7.0",
-    "updated": "2027-01-01"
+    "updated": "2027-01-02"
   }
 }
